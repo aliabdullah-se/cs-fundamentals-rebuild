@@ -70,6 +70,8 @@ private:
         year = static_cast<int>(first);
         totalDays -= daysBeforeYear(year);
         month = 1;
+        // Equality means the first day of the following month because the remaining offset
+        // starts at zero.
         while (totalDays >= daysInMonth(month, year))
         {
             totalDays -= daysInMonth(month, year);
