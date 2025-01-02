@@ -52,6 +52,8 @@ private:
     void fromTotalDays(long long totalDays)
     {
         long long first = 1;
+        // Widen before adding one so the exclusive upper year can exceed the largest
+        // representable int.
         long long last = 1LL + numeric_limits<int>::max();
         if (totalDays < 0 || totalDays >= daysBeforeYear(last))
             throw out_of_range("Date is outside the supported year range");
