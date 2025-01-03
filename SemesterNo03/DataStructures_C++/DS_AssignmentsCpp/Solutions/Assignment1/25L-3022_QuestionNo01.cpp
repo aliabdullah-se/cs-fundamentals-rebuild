@@ -642,6 +642,8 @@ public:
             cout << "Candidate not found." << endl;
             return;
         }
+        // Eligibility follows the stage name. Renaming this stage would also affect which
+        // scores can be edited.
         if (place->stageName != "Technical Interview")
         {
             cout << "REJECTED: Technical Score can only be updated in \"Technical Interview\" "
