@@ -10,6 +10,8 @@ private:
 
     bool isLeapYear(int y) const
     {
+        // The century exception distinguishes 1900 from 2000 even though both years are
+        // divisible by four.
         return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
     }
 
