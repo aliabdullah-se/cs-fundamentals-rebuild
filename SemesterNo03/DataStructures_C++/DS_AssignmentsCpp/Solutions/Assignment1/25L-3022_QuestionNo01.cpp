@@ -619,6 +619,8 @@ public:
         {
             Candidate leaving = holder->candidates.get(idx);
             holder->candidates.removeAt(idx);
+            // Mark the detached copy before adding it to the exit history so its archived
+            // status reflects the withdrawal.
             leaving.status = Status::WITHDRAWN;
             exitedCandidates.add(leaving);
             cout << "Candidate " << candidateID << " withdrawn from \"" << holder->stageName << "\"." << endl;
