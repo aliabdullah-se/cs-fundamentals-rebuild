@@ -602,6 +602,8 @@ public:
             cout << "Candidate " << candidateID << " is already in \"" << destinationStage << "\"." << endl;
             return false;
         }
+        // Copy by value before removal. Shifting the origin array can immediately replace the
+        // item at idx.
         Candidate moved = origin->candidates.get(idx);
         origin->candidates.removeAt(idx);
         landing->candidates.add(moved);
