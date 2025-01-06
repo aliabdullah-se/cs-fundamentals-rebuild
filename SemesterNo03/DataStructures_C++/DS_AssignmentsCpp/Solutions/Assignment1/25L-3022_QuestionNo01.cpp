@@ -597,6 +597,8 @@ public:
             cout << "ERROR: Destination stage \"" << destinationStage << "\" does not exist." << endl;
             return false;
         }
+        // Moving within the same stage would otherwise reorder the candidate by removing and
+        // appending it.
         if (origin == landing)
         {
             cout << "Candidate " << candidateID << " is already in \"" << destinationStage << "\"." << endl;
