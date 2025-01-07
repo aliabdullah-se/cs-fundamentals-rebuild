@@ -130,6 +130,8 @@ public:
         if (k < 0 || (k > 0 && (route == nullptr || !validCity(route[0]))))
             return -1;
         long long total = 0;
+        // A route of k cities has k - 1 legs when k is positive. Both an empty trip and a
+        // single valid stop cost zero.
         for (int i = 1; i < k; ++i) {
             const int d = distance(route[i - 1], route[i]);
             if (d == -1)
