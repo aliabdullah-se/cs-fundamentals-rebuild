@@ -578,6 +578,8 @@ public:
         }
         if (!corrupted)
             cout << "Pipeline integrity OK, no duplicates found." << endl;
+        // The result signals corruption. A clean scan therefore returns false despite the
+        // method's positive name.
         return corrupted;
     }
 
