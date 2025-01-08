@@ -560,6 +560,8 @@ public:
         {
             if (tracker.get(q).stagesFound.getSize() > 1)
             {
+                // Print the warning header once while continuing to list every affected
+                // candidate.
                 if (!corrupted)
                 {
                     cout << "PIPELINE CORRUPTED" << endl;
