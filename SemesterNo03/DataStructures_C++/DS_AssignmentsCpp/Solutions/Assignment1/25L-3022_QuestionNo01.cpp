@@ -544,6 +544,8 @@ public:
                 if (hitIndex == -1)
                 {
                     DuplicateRecord rec(cid);
+                    // Record even the first occurrence so the report can name the original
+                    // stage alongside any duplicates.
                     rec.stagesFound.add(scanner->stageName);
                     tracker.add(rec);
                 }
