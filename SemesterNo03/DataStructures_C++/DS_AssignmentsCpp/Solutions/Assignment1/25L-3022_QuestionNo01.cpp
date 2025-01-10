@@ -479,6 +479,8 @@ public:
             {
                 if (hunter->candidates.get(pos).id == id)
                 {
+                    // This position is local to the returned stage. Moving a candidate can
+                    // change both parts of the lookup.
                     idxOut = pos;
                     return hunter;
                 }
