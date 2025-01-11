@@ -459,6 +459,8 @@ public:
     {
         Stage *slow = head;
         Stage *fast = head;
+        // The fast pointer must have a successor for its second hop. Landing on null after
+        // that hop is valid.
         while (fast && fast->next)
         {
             slow = slow->next;
