@@ -445,6 +445,8 @@ public:
         Stage *currNode = head;
         while (currNode)
         {
+            // Cache the untouched suffix before reversing the current link toward the
+            // processed prefix.
             Stage *nextNode = currNode->next;
             currNode->next = prevNode;
             prevNode = currNode;
