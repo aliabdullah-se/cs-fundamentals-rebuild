@@ -425,6 +425,8 @@ public:
                  << victim->candidates.getSize() << " candidate(s)." << endl;
             return;
         }
+        // Removing the first stage changes the pipeline entry point. Every other removal
+        // changes a predecessor link.
         if (victim == head)
         {
             head = head->next;
