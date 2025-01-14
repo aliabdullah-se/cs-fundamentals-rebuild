@@ -405,6 +405,7 @@ public:
             return;
         }
         Stage *freshStage = new Stage(newStageName);
+        // Preserve the rest of the chain before replacing the anchor's only link to it.
         freshStage->next = anchor->next;
         anchor->next = freshStage;
         cout << "Stage \"" << newStageName << "\" inserted after \"" << afterStageName << "\"." << endl;
