@@ -378,6 +378,8 @@ public:
     {
         if (!head)
             return NULL;
+        // A null predecessor can mean the first stage or a missing name. Check existence
+        // separately when unlinking.
         if (head->stageName == name)
             return NULL;
         Stage *runner = head;
