@@ -354,6 +354,8 @@ public:
             head = fresh;
             return;
         }
+        // Only the head is stored. Appending requires finding the current tail even when the
+        // new stage is ready.
         Stage *trav = head;
         while (trav->next)
             trav = trav->next;
