@@ -339,6 +339,8 @@ public:
         Stage *walker = head;
         while (walker)
         {
+            // Save the next stage while this node is still alive. Its link cannot be read
+            // after deletion.
             Stage *nxt = walker->next;
             delete walker;
             walker = nxt;
