@@ -191,6 +191,8 @@ public:
         len--;
     }
 
+    // References returned here point into the current allocation. A later grow call
+    // invalidates them.
     T &get(int index) { return arr[index]; }
     const T &get(int index) const { return arr[index]; }
     void set(int index, const T &val) { arr[index] = val; }
