@@ -186,6 +186,7 @@ public:
     {
         if (index < 0 || index >= len)
             return;
+        // Stop one slot before the old end because every move reads the item on its right.
         for (int i = index; i < len - 1; i++)
             arr[i] = arr[i + 1];
         len--;
