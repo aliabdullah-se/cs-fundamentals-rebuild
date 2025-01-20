@@ -176,6 +176,8 @@ public:
     // doubles the capacity when full, so this is O(1) amortised
     void add(const T &item)
     {
+        // Doubling makes a long series of appends amortized constant time when copying an item
+        // has constant cost.
         if (len == cap)
             grow(cap * 2);
         arr[len++] = item;
