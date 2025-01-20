@@ -58,6 +58,7 @@ int readIntInRange(const string &prompt, int lo, int hi)
     do
     {
         num = readInt(prompt);
+        // Both bounds are allowed. Values equal to either endpoint finish the retry loop.
         if (num < lo || num > hi)
         {
             cout << "Value must be between " << lo << " and " << hi << endl;
