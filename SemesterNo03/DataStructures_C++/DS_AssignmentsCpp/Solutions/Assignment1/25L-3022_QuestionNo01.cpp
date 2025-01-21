@@ -44,6 +44,7 @@ int readInt(const string &prompt)
         }
         else
         {
+            // Consume the rest of this line so the next getline starts at the next response.
             cin.ignore(1000000, '\n');
             ok = true;
         }
