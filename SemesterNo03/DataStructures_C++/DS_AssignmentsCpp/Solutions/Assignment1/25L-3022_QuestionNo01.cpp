@@ -38,6 +38,8 @@ int readInt(const string &prompt)
         if (cin.fail())
         {
             cout << "Invalid input, please enter a whole number." << endl;
+            // Clear the failure state before discarding the bad line. Otherwise ignore cannot
+            // advance the input stream.
             cin.clear();
             cin.ignore(1000000, '\n');
             ok = false;
