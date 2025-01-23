@@ -761,6 +761,7 @@ bool loadSource(const string &fname, Queue<Statement> &q, bool &structuralOk, st
         splitIntoStatements(raw, lineNo, q);
     }
 
+    // Look for unclosed openers only when there is no earlier structural error to preserve.
     if (structuralOk && !delims.isEmpty())
     {
         DelimInfo top;
