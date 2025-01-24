@@ -745,6 +745,8 @@ bool loadSource(const string &fname, Queue<Statement> &q, bool &structuralOk, st
     while (getline(in, raw))
     {
         lineNo++;
+        // Strip the line comment before scanning so brackets in explanatory text cannot change
+        // nesting.
         size_t pos = raw.find("//");
         if (pos != string::npos)
             raw = raw.substr(0, pos);
