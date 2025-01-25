@@ -736,6 +736,8 @@ bool loadSource(const string &fname, Queue<Statement> &q, bool &structuralOk, st
     if (!in.is_open())
         return false;
 
+    // Keep one delimiter stack across lines. A block can open on one line and close on a later
+    // one.
     Stack<DelimInfo> delims;
     structuralOk = true;
     structMsg = "";
