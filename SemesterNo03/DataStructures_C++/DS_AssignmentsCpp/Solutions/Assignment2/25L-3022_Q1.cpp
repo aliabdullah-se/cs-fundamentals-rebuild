@@ -718,6 +718,8 @@ void splitIntoStatements(const string &s, int lineNo, Queue<Statement> &q)
             piece += c;
         }
     }
+    // Keep trailing text without a semicolon so validation can report the omission on the
+    // original line.
     string t = trimText(piece);
     if (!t.empty())
     {
