@@ -696,6 +696,8 @@ void splitIntoStatements(const string &s, int lineNo, Queue<Statement> &q)
             Statement st;
             st.line = lineNo;
             st.text = trimText(piece);
+            // Queue even an empty terminated piece. Validation must distinguish a lone
+            // semicolon from a blank line.
             st.hasSemicolon = true;
             q.enqueue(st);
             piece = "";
