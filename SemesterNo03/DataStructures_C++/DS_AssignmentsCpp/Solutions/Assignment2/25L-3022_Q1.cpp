@@ -658,6 +658,8 @@ bool scanDelimiters(const string &s, int lineNo, Stack<DelimInfo> &st, string &m
             DelimInfo d;
             d.ch = c;
             d.line = lineNo;
+            // Save the opening location so a mismatched closer can report both ends of the
+            // pair.
             d.col = col;
             st.push(d);
         }
