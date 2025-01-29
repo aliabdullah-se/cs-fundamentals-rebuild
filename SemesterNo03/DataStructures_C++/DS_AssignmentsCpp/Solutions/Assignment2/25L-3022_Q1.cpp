@@ -652,6 +652,8 @@ bool scanDelimiters(const string &s, int lineNo, Stack<DelimInfo> &st, string &m
     for (size_t k = 0; k < s.size(); k++)
     {
         char c = s[k];
+        // Convert the zero-based character offset to the one-based column shown in
+        // diagnostics.
         int col = (int)k + 1;
         if (isOpener(c))
         {
