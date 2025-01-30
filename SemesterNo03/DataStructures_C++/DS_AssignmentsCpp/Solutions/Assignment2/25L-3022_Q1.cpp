@@ -550,6 +550,8 @@ public:
 // Statement validation and execution
 bool executeStatement(const Statement &st, SymbolTableDLL &table, Queue<int> &output, Failure &f)
 {
+    // Report a missing terminator before checking tokens so an unfinished statement has one
+    // primary diagnostic.
     if (!st.hasSemicolon)
         return fail(f, ERR_SYNTAX, "missing semicolon at the end of the statement");
     if (st.text.empty())
