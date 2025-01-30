@@ -578,6 +578,8 @@ bool executeStatement(const Statement &st, SymbolTableDLL &table, Queue<int> &ou
         }
         if (next.type != TK_ASSIGN)
             return fail(f, ERR_SYNTAX, "expected '=' or end of statement after the variable name");
+        // Declare before evaluating the initializer. A self-reference now finds a name with no
+        // value yet.
         SymbolNode *sym = table.declare(name.text, st.line);
         if (sym == nullptr)
             return fail(f, ERR_SEMANTIC, "duplicate declaration of '" + name.text + "'");
