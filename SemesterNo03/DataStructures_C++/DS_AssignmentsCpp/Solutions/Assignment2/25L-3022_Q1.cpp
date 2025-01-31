@@ -532,6 +532,8 @@ public:
             }
         }
         int r;
+        // Exactly one value must survive. Extra values indicate operands left uncombined by
+        // the operators.
         if (!vals.pop(r) || !vals.isEmpty())
             return fail(f, ERR_SYNTAX, "malformed expression");
         result = r;
