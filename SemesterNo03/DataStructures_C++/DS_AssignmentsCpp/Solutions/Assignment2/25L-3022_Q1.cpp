@@ -510,6 +510,8 @@ public:
                 continue;
             }
             int a, b;
+            // The first pop is the right operand. Reversing the two would change subtraction,
+            // division and remainder.
             if (!vals.pop(b) || !vals.pop(a))
                 return fail(f, ERR_SYNTAX, "malformed expression");
             if (c == '+')
