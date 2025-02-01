@@ -482,6 +482,8 @@ public:
         Token top;
         while (ops.pop(top))
         {
+            // A leftover opener never found its matching close and cannot become a postfix
+            // operation.
             if (top.type == TK_LPAREN)
                 return fail(f, ERR_SYNTAX, "unmatched '(' in expression");
             postfix.enqueue(top);
