@@ -449,6 +449,8 @@ public:
             }
             else if (t.type == TK_LPAREN)
             {
+                // This grammar requires an explicit multiply sign between a value and a
+                // parenthesized expression.
                 if (!expectOperand)
                     return fail(f, ERR_SYNTAX, "missing operator before '('");
                 ops.push(t);
