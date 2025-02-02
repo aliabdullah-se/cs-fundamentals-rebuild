@@ -477,6 +477,8 @@ public:
                 return fail(f, ERR_SYNTAX, "unexpected '" + t.text + "' inside expression");
             }
         }
+        // After a trailing binary operator the parser still expects a value. Reject it before
+        // draining the stack.
         if (expectOperand)
             return fail(f, ERR_SYNTAX, "expression is empty or ends without an operand");
         Token top;
