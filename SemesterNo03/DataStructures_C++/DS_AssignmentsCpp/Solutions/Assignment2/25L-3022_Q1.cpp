@@ -438,6 +438,8 @@ public:
                 else
                 {
                     Token top;
+                    // Popping equal precedence makes binary operators left-associative. For
+                    // example, 8-3-2 becomes (8-3)-2.
                     while (ops.peek(top) && top.type == TK_OP && precedenceOf(top.text[0]) >= precedenceOf(c))
                     {
                         ops.pop(top);
