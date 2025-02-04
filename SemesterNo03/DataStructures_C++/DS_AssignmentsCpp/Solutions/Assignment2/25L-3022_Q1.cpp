@@ -422,6 +422,8 @@ public:
                 {
                     if (c == '-')
                     {
+                        // Keep prefix minus distinct from subtraction since it consumes only
+                        // one value during evaluation.
                         Token u = t;
                         u.text = "n";
                         ops.push(u);
