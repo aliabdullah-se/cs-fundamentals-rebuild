@@ -408,6 +408,8 @@ public:
                     return fail(f, ERR_SEMANTIC, "variable '" + t.text + "' is used before declaration");
                 if (!s->initialized)
                     return fail(f, ERR_SEMANTIC, "variable '" + t.text + "' is declared but uninitialized");
+                // Capture the current value here so postfix evaluation can work entirely with
+                // numbers and operators.
                 Token v;
                 v.type = TK_NUM;
                 v.text = t.text;
