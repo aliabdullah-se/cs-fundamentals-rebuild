@@ -406,6 +406,8 @@ public:
                 SymbolNode *s = table.find(t.text);
                 if (s == nullptr)
                     return fail(f, ERR_SEMANTIC, "variable '" + t.text + "' is used before declaration");
+                // A declaration reserves the name. Reading its value requires a successful
+                // initialization as well.
                 if (!s->initialized)
                     return fail(f, ERR_SEMANTIC, "variable '" + t.text + "' is declared but uninitialized");
                 // Capture the current value here so postfix evaluation can work entirely with
