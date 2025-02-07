@@ -392,6 +392,8 @@ public:
         {
             if (t.type == TK_NUM)
             {
+                // Two adjacent operands are invalid even when each token is a valid number by
+                // itself.
                 if (!expectOperand)
                     return fail(f, ERR_SYNTAX, "missing operator before '" + t.text + "'");
                 postfix.enqueue(t);
