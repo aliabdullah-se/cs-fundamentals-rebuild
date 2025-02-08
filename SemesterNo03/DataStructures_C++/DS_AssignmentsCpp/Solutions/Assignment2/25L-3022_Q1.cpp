@@ -372,6 +372,8 @@ bool tokenize(const string &s, Queue<Token> &out, Failure &f)
 // postfix evaluation (value stack). 'n' is used for unary minus.
 int precedenceOf(char op)
 {
+    // Negation binds more tightly than multiplication, so -a*b applies the sign before the
+    // product.
     if (op == 'n')
         return 3;
     if (op == '*' || op == '/' || op == '%')
