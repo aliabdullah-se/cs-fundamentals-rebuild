@@ -316,6 +316,7 @@ bool tokenize(const string &s, Queue<Token> &out, Failure &f)
         else if (isAlphaChar(c))
         {
             size_t j = i;
+            // Digits are allowed after the first letter. A name such as x2 remains one token.
             while (j < s.size() && (isDigitChar(s[j]) || isAlphaChar(s[j])))
                 j++;
             t.type = TK_ID;
