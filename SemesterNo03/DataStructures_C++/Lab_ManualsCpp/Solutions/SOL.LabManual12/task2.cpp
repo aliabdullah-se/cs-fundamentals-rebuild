@@ -172,6 +172,8 @@ public:
             visited[i] = false;
         int groups = 0;
         for (int i = 0; i < n; i++) {
+            // Each search marks one whole friendship group. A student with no friends still
+            // starts a group of one.
             if (!visited[i]) {
                 groups++;
                 dfsHelper(i, visited, false);
