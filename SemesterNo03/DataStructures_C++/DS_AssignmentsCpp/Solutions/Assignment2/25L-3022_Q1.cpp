@@ -298,6 +298,8 @@ bool tokenize(const string &s, Queue<Token> &out, Failure &f)
         if (isDigitChar(c))
         {
             size_t j = i;
+            // Consume the whole digit-led word so input like 12abc produces one malformed
+            // identifier error.
             while (j < s.size() && (isDigitChar(s[j]) || isAlphaChar(s[j])))
                 j++;
             string word = s.substr(i, j - i);
