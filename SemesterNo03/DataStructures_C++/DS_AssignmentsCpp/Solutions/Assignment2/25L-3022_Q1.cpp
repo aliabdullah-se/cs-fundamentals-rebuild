@@ -120,6 +120,8 @@ public:
         Node *t = frontNode;
         out = t->data;
         frontNode = t->next;
+        // Removing the only item invalidates both endpoints. The next enqueue must take the
+        // empty-queue path.
         if (frontNode == nullptr)
             rearNode = nullptr;
         delete t;
