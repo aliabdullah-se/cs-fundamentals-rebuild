@@ -778,6 +778,8 @@ void playTournament(PlayerRing &ring, ChallengeQueue &deck, MatchHistoryDLL &his
             }
         }
 
+        // Record the outcome while the current player still exists. Elimination can free this
+        // node later in the turn.
         history.append(turn, current, card, valid, result, outcome);
 
         cout << "Turn " << turn << " | " << current->id << " " << current->name << " | " << card.id
