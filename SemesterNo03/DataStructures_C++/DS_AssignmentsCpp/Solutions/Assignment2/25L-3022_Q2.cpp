@@ -761,6 +761,7 @@ void playTournament(PlayerRing &ring, ChallengeQueue &deck, MatchHistoryDLL &his
         }
         else if (result == card.submitted)
         {
+            // A correct answer earns ten points and leaves earlier strikes in place.
             current->score += 10;
             outcome = "CORRECT";
         }
