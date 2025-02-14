@@ -755,6 +755,8 @@ void playTournament(PlayerRing &ring, ChallengeQueue &deck, MatchHistoryDLL &his
         string outcome;
         bool eliminated = false;
 
+        // An invalid expression consumes the turn without awarding points or counting a strike
+        // against the player.
         if (!valid)
         {
             outcome = "INVALID_CHALLENGE";
