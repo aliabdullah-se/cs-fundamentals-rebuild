@@ -743,6 +743,8 @@ void playTournament(PlayerRing &ring, ChallengeQueue &deck, MatchHistoryDLL &his
     PlayerNode *prev = ring.getTail(); // node just before current
     int turn = 0;
 
+    // Either an empty deck or an empty ring ends the game. Each turn consumes exactly one
+    // card.
     while (!deck.isEmpty() && !ring.isEmpty())
     {
         turn++;
