@@ -723,6 +723,8 @@ bool loadChallenges(const string &fname, ChallengeQueue &deck, int &rejected)
             rejected++;
             continue;
         }
+        // Parse the submitted answer before enqueueing. The expression itself is evaluated
+        // later during play.
         if (!parseInteger(ansText, answer))
         {
             cout << "Challenges file line " << lineNo << " rejected: submitted answer '"
