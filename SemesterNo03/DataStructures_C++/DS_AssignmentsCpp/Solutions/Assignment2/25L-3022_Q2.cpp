@@ -704,6 +704,8 @@ bool loadChallenges(const string &fname, ChallengeQueue &deck, int &rejected)
             continue;
 
         size_t b1 = line.find('|');
+        // Search for the next separator only after a successful match. Adding one to npos
+        // would wrap to zero.
         size_t b2 = (b1 == string::npos) ? string::npos : line.find('|', b1 + 1);
         size_t b3 = (b2 == string::npos) ? string::npos : line.find('|', b2 + 1);
         if (b1 == string::npos || b2 == string::npos || b3 != string::npos)
