@@ -677,6 +677,8 @@ bool loadPlayers(const string &fname, PlayerRing &ring, int &rejected)
             rejected++;
             continue;
         }
+        // Check uniqueness after trimming so surrounding spaces cannot disguise a repeated
+        // player ID.
         if (ring.hasId(id))
         {
             cout << "Players file line " << lineNo << " rejected: duplicate player ID " << id << "\n";
