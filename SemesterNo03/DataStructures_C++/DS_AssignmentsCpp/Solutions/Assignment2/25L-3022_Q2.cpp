@@ -662,6 +662,8 @@ bool loadPlayers(const string &fname, PlayerRing &ring, int &rejected)
         if (line.empty())
             continue;
 
+        // Exactly one separator is required. A second separator would make the name field
+        // ambiguous.
         size_t bar = line.find('|');
         if (bar == string::npos || line.find('|', bar + 1) != string::npos)
         {
