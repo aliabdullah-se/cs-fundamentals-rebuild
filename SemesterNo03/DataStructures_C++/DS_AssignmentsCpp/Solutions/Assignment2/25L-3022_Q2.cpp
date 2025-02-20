@@ -522,6 +522,8 @@ public:
 
         PlayerNode *successor = target->next;
         prev->next = successor;
+        // Reconnect the ring before updating either endpoint so removing the head also fixes
+        // the tail's link.
         if (target == head)
             head = successor; // head removed
         if (target == tail)
