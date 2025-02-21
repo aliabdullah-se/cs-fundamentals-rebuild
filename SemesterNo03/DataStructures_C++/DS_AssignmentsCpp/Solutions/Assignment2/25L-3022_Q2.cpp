@@ -512,6 +512,8 @@ public:
         if (target == nullptr || head == nullptr)
             return nullptr;
 
+        // A self-link identifies the final player. Its successor cannot be returned after the
+        // node is freed.
         if (target->next == target)
         { // only node left
             delete target;
