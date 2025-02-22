@@ -494,6 +494,8 @@ public:
         if (head == nullptr)
         {
             head = tail = n;
+            // The first player is their own successor, preserving the circular link even with
+            // a single entrant.
             n->next = n;
         }
         else
