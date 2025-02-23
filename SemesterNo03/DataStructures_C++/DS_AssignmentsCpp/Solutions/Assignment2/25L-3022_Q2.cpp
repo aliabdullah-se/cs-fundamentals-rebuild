@@ -474,6 +474,8 @@ public:
     bool hasId(const string &id) const
     {
         PlayerNode *p = head;
+        // The ring has no null terminator. Bound the search by the player count so an absent
+        // ID cannot loop forever.
         for (int i = 0; i < count; i++)
         {
             if (p->id == id)
