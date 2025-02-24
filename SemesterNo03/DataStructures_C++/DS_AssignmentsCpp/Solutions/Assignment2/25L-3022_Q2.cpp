@@ -421,6 +421,8 @@ public:
         if (isEmpty())
             return false;
         ChallengeNode *t = frontNode;
+        // Copy only the challenge fields. The link to the remaining queue belongs to the queue
+        // itself.
         out.id = t->id;
         out.expression = t->expression;
         out.submitted = t->submitted;
