@@ -357,6 +357,8 @@ public:
     }
 
     bool isValidBST(Node* node) {
+        // Use limits just outside the 32-bit range so strict comparisons still admit both
+        // extreme int values.
         return validateFrom(node, -2147483649LL, 2147483648LL);
     }
 
