@@ -342,6 +342,8 @@ public:
             return true;
         }
 
+        // Carry bounds from every ancestor. A child can satisfy its parent and still violate
+        // the root's ordering.
         if (node->data <= lower || node->data >= upper) {
             return false;
         }
