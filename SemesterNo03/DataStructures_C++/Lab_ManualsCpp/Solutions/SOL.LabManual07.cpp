@@ -322,6 +322,8 @@ public:
 
             current = nodes.top();
             nodes.pop();
+            // Count a node only after its left subtree is exhausted. This makes the first
+            // visit rank one.
             count++;
 
             if (count == k) {
