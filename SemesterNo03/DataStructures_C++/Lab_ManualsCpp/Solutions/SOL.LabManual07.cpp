@@ -314,6 +314,7 @@ public:
         Node* current = root;
         int count = 0;
 
+        // An empty current subtree can still have unvisited ancestors waiting on the stack.
         while (current != NULL || !nodes.empty()) {
             while (current != NULL) {
                 nodes.push(current);
