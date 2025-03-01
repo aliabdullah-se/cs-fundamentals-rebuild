@@ -291,6 +291,7 @@ public:
 
             cout << current->data << " ";
 
+            // Queue left before right to preserve sibling order within the next printed level.
             if (current->left != NULL) {
                 nodes.push(current->left);
             }
