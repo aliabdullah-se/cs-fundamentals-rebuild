@@ -109,6 +109,8 @@ public:
         auto backward = make_unique<Node>(u);
         insertSorted(u, forward.release());
         insertSorted(v, backward.release());
+        // Two adjacency entries represent one physical cable. Count it only after linking both
+        // endpoints.
         ++cables;
     }
 
