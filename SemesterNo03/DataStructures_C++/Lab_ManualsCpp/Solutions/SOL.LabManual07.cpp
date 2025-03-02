@@ -282,6 +282,8 @@ public:
             return;
         }
 
+        // FIFO order keeps every remaining node of this level ahead of children added for the
+        // next level.
         queue<Node*> nodes;
         nodes.push(root);
 
