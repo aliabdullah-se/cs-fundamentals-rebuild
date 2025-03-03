@@ -189,6 +189,8 @@ Node *buildHuffman(const TextClass arr[], int n)
         heap.removeMin(first);
         heap.removeMin(second);
         Node *parent = new Node("", first.ptr->freq + second.ptr->freq, nextOrder++);
+        // The first extracted subtree becomes the zero branch when printCodes walks the
+        // finished tree.
         parent->left = first.ptr;
         parent->right = second.ptr;
         heap.insert(NodeItem(parent));
