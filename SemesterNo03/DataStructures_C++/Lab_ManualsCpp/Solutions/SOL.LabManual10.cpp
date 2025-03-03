@@ -219,6 +219,7 @@ void freeTree(Node *root)
 {
     if (root == nullptr)
         return;
+    // Release both subtrees before deleting the parent that owns their links.
     freeTree(root->left);
     freeTree(root->right);
     delete root;
