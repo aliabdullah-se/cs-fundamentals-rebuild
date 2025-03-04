@@ -183,6 +183,7 @@ Node *buildHuffman(const TextClass arr[], int n)
         heap.insert(NodeItem(new Node(arr[i].id, arr[i].freq, i)));
 
     int nextOrder = n;
+    // Removing two subtrees and inserting one reduces the heap size by one per merge.
     while (heap.size() > 1)
     {
         NodeItem first, second;
