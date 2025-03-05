@@ -85,6 +85,8 @@ public:
         out = arr[0];
         arr[0] = arr[currSize - 1];
         currSize--;
+        // A single removal can empty the heap. In that case there is no replacement root to
+        // repair.
         if (!isEmpty())
             heapifyDown(0);
         return true;
