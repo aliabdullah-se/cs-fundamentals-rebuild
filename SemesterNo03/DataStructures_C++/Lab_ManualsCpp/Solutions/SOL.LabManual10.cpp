@@ -138,6 +138,8 @@ public:
     Student(int r = 0, double g = 0.0) : rollNo(r), cgpa(g) {}
     bool operator<(const Student &other) const
     {
+        // Reverse the grade comparison so the highest CGPA leaves the min-heap first. Ties
+        // favor smaller roll numbers.
         if (cgpa != other.cgpa)
             return cgpa > other.cgpa;
         return rollNo < other.rollNo;
