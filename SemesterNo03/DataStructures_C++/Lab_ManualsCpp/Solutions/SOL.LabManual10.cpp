@@ -122,6 +122,8 @@ void heapSort(T arr[], int n)
 {
     MinHeap<T> heap(n);
     heap.buildHeap(arr, n);
+    // Each extraction returns the next smallest value. The separate heap lets the output
+    // overwrite the original input.
     for (int i = 0; i < n; i++)
     {
         T value;
