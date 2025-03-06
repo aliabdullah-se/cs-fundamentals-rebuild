@@ -82,6 +82,7 @@ public:
     {
         if (isEmpty())
             return false;
+        // Copy the minimum out before reusing the root slot for the last element.
         out = arr[0];
         arr[0] = arr[currSize - 1];
         currSize--;
