@@ -71,6 +71,8 @@ public:
     {
         if (isFull())
             return false;
+        // The insertion starts at the next leaf. Only the path toward the root can violate the
+        // minimum property.
         arr[currSize] = value;
         heapifyUp(currSize);
         currSize++;
