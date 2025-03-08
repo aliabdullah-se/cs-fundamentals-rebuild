@@ -36,6 +36,8 @@ private:
             int r = right(idx);
             if (l < currSize && arr[l] < arr[smallest])
                 smallest = l;
+            // Compare the right child with the best candidate so far to avoid passing over a
+            // smaller left child.
             if (r < currSize && arr[r] < arr[smallest])
                 smallest = r;
             if (smallest == idx)
