@@ -58,6 +58,7 @@ public:
         delete[] arr;
     }
 
+    // A shallow copy would give two destructors the same backing array.
     MinHeap(const MinHeap &) = delete;
     MinHeap &operator=(const MinHeap &) = delete;
 
