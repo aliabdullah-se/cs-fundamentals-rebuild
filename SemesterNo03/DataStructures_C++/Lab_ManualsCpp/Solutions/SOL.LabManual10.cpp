@@ -17,6 +17,7 @@ private:
     // O(log n)
     void heapifyUp(int idx)
     {
+        // Check the index first. The root has no parent to compare against.
         while (idx > 0 && arr[idx] < arr[parent(idx)])
         {
             T temp = arr[idx];
