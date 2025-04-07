@@ -99,6 +99,8 @@ public:
     void addCable(int u, int v) {
         if (u < 0 || u >= n || v < 0 || v >= n || u == v)
             return;
+        // The adjacency list is sorted. Once a neighbor exceeds v, the rest of the list cannot
+        // contain the requested cable.
         for (const Node* node = head[u]; node != nullptr && node->v <= v; node = node->next) {
             if (node->v == v)
                 return;
