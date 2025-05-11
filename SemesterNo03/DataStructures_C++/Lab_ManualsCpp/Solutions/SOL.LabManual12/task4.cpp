@@ -43,6 +43,8 @@ int countIslands(const char grid[ROWS][COLS + 1], int& largest) {
             visited[i][j] = false;
 
     int islands = 0;
+    // Reset the output on every call so an all-water grid cannot inherit a previous map's
+    // largest island.
     largest = 0;
 
     for (int r = 0; r < ROWS; r++) {
