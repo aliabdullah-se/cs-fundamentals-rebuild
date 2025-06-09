@@ -9,6 +9,8 @@ const int ROWS = 6, COLS = 8;
 int fillIsland(const char grid[ROWS][COLS + 1], bool visited[ROWS][COLS], int r, int c) {
     stack<pair<int, int>> pending;
     auto visit = [&](int row, int col) {
+        // The extra column in each grid row holds the string terminator. It has no matching
+        // entry in visited.
         if (row < 0 || row >= ROWS || col < 0 || col >= COLS)
             return;
         if (grid[row][col] != '#' || visited[row][col])
