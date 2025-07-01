@@ -200,6 +200,8 @@ void CampusMap::placesWithin(int src, int k) const {
     cout << "Within " << k << " steps of " << places[src] << ":" << endl;
     bool first = true;
     for (int i = 0; i < n; i++) {
+        // Positive distances exclude both unreachable places (-1) and the starting point (0).
+        // A radius of zero lists nothing.
         if (dist[i] > 0 && dist[i] <= k) {
             if (!first) cout << " ";
             cout << places[i] << "(" << dist[i] << ")";
