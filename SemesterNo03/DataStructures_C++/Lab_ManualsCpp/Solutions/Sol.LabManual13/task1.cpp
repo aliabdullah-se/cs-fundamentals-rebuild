@@ -170,6 +170,8 @@ void CampusMap::printPath(int src, int dst) const {
     if (dist[dst] == -1) {
         cout << "No path from " << places[src] << " to " << places[dst] << endl;
     } else {
+        // Each parent step decreases BFS distance by one. A shortest path therefore visits at
+        // most n distinct places.
         int* path = new int[n];
         int len = 0;
         for (int cur = dst; cur != -1; cur = parent[cur]) {
