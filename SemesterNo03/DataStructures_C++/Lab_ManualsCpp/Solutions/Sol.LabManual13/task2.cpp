@@ -79,6 +79,8 @@ void markRoute(char maze[ROWS][COLS + 1],
             if (!isCell(r, c))
                 return;
             maze[r][c] = '*';
+            // Read both coordinates from the same cell. Updating r first would make the column
+            // lookup use a different row.
             int pr = parentR[r][c];
             int pc = parentC[r][c];
             r = pr;
