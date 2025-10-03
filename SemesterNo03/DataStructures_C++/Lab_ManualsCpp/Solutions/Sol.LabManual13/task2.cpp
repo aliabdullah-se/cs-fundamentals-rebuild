@@ -43,6 +43,8 @@ int shortestEscape(const char maze[ROWS][COLS + 1],
         int r = cur.first;
         int c = cur.second;
 
+        // When two shortest routes meet, the first discovery sets the parent. Changing
+        // direction order can change the drawn route without changing its length.
         for (int d = 0; d < 4; d++) {
             int nr = r + dr[d];
             int nc = c + dc[d];
