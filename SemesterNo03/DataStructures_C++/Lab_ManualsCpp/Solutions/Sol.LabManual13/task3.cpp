@@ -141,6 +141,8 @@ bool CoursePlanner::studyOrder() const {
     }
 
 
+    // A cycle can leave unrelated courses ready to study. Check the full count before printing
+    // their partial order as a complete plan.
     if (count < n) {
         cout << "Not possible: the prerequisites have a cycle" << endl;
         return false;
