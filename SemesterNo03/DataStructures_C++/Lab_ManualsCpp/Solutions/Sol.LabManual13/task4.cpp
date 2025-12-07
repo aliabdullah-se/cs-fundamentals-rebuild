@@ -96,6 +96,8 @@ bool RivalryGraph::makeTeams() const {
             q.pop();
             for (Node* p = head[u]; p != nullptr; p = p->next) {
                 int v = p->v;
+                // Assign the team before enqueueing. If two rivals reach this player in the
+                // same round, the second must check the existing choice.
                 if (team[v] == -1) {
                     team[v] = 1 - team[u];  // opposite team of the one we came from
                     q.push(v);
