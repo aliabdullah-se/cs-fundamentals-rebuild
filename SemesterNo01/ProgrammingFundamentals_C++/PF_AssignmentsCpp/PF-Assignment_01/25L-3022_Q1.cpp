@@ -95,7 +95,8 @@ int main() {
     // Print in ascending order
     cout << "\nAscending order: " << num1 << " " << num2 << " " << num3 << " " << num4 << " " << num5 << endl;
     
-    // Print in descending order
+    // The five values are already ordered. Read them from the opposite end to display
+    // descending order without more swaps.
     cout << "Descending order: " << num5 << " " << num4 << " " << num3 << " " << num2 << " " << num1 << endl;
     
     return 0;
