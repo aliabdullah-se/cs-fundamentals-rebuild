@@ -23,6 +23,8 @@ cin>>numberOfCups;
 
 double bill = 0.0;
 
+// The 1.10 multiplier applies to the base drink subtotal. Later extras are added after that
+// surcharge.
 if(typeOfCoffee==1) 
 {
      bill = numberOfCups * 150 * 1.10; // Corrected: includes 10% tax
