@@ -39,7 +39,8 @@ int main() {
     
     cout << "\nOriginal number: " << original_number << endl;
     
-    // Print the number in reverse order
+    // Printing the digits individually keeps trailing zeros visible at the front. For example,
+    // 12345600 becomes 00654321.
     cout << "Number in reverse order: " << digit1 << digit2 << digit3 << digit4 << digit5 << digit6 << digit7 << digit8 << endl;
     
     // Calculate sum of digits
