@@ -85,7 +85,8 @@ int main()
         num3 = temp;
     }
     
-    // Comparing num1 and num2 again
+    // After the earlier passes only the first pair can be out of order. A late minimum can
+    // still need this final swap.
     if (num1 > num2) {
         temp = num1;
         num1 = num2;
