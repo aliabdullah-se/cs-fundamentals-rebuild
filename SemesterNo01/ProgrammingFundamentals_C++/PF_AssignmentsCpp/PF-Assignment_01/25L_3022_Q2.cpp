@@ -80,6 +80,8 @@ int main()
 
         cout << "Enter the 3 Sides of Triangle: ";
         // All three sides must be positive, and each pair must exceed the third side.
+        // Equality gives a flat triangle. Widen each sum before comparing so two large
+        // positive sides cannot overflow an int.
         if (!(cin >> Side_1 >> Side_2 >> Side_3) ||
             Side_1 <= 0 || Side_2 <= 0 || Side_3 <= 0 ||
             1LL * Side_1 + Side_2 <= Side_3 ||
