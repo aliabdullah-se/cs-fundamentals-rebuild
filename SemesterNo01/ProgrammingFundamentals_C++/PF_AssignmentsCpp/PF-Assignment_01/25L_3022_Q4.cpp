@@ -128,7 +128,8 @@ int main()
                            creditHour8 +
                            creditHour9 ;
 
-        //Calculation of the Sgpa
+        // The divisor is the sum of all course credits. This version assumes that sum is
+        // positive before dividing.
         sgpa = totalGradePoints / totalCreditHours;
         
         //Displaying the all the Results
