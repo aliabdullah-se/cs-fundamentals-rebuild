@@ -23,6 +23,8 @@ int main() {
 
     //  Getting input from user
     cout << "Enter 5-digit zip code: ";
+    // Length alone would admit letters or signs. Check all five characters before doing
+    // arithmetic on the first two.
     if (!(cin >> zipCode) || zipCode.size() != 5 ||
         zipCode.find_first_not_of("0123456789") != string::npos) {
         cerr << "Please enter a five-digit postal code.\n";
