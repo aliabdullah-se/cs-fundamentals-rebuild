@@ -45,6 +45,8 @@ cout<<"Would you like to add sugar? (y/n): ";
 cin>>addSugar;
 cout<<"Would you like to add whipped cream? (y/n): ";
 cin>>addWhippedCream;
+// The choices are independent. Selecting both adds 50 in total, regardless of the number of
+// cups in the order.
 if (addSugar=='y' || addSugar=='Y') 
 {
    bill += 20;
