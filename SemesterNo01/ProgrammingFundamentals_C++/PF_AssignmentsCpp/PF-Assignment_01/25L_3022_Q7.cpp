@@ -49,7 +49,8 @@ int main() {
     cout << "Sum of digits: " << sum << endl;
     
     // Checking if palindrome
-    // Compare first digit with last digit, second with second-last, etc.
+    // There are only four distinct mirror pairs. The innermost comparison checks the two
+    // digits on either side of the midpoint.
     if (digit1 == digit8 && digit2 == digit7 && digit3 == digit6 && digit4 == digit5) {
         cout << "The number IS a palindrome" << endl;
     } else {
