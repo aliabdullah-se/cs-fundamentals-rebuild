@@ -6,6 +6,8 @@ void printRow(int height, int level)
 {
     for (int space = level; space < height; ++space)
         cout << ' ';
+    // Multiplying by 2LL widens the expression before doubling the level, even when level
+    // itself is an int.
     for (long long star = 0; star < 2LL * level - 1; ++star)
         cout << '*';
     cout << '\n';
