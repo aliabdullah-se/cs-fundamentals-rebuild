@@ -10,6 +10,8 @@ int main()
 
     for (int i = n; i >= 1; i--)
     {
+        // Dropping one level removes two stars. One extra leading space keeps the center
+        // column fixed.
         for (int s = 1; s <= n - i; s++)
             cout << " ";
 
