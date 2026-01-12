@@ -68,6 +68,8 @@ int main() {
             rightCol = depth + sideLen - 1;
             bottomRow = rightCol;
 
+            // An odd dimension leaves a final ring with no edges to walk. Its starting value
+            // is the center value.
             if (sideLen == 1) {
                 currentVal = startVal;
             } else if (i == topRow) {
