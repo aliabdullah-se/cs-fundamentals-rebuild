@@ -72,6 +72,8 @@ int main()
         totalCreditHours += creditHour;
     }
 
+    // Individual finite inputs can still produce an infinite product or sum. Validate both
+    // totals before computing the ratio.
     if (!isfinite(totalGradePoints) || !isfinite(totalCreditHours))
     {
         cerr << "The credit totals are too large to calculate SGPA.\n";
