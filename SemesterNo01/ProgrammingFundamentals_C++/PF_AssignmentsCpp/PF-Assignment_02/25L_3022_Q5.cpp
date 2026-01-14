@@ -22,6 +22,8 @@ int main()
     {
         // Update right to left so both addends come from the previous row.
         for (int column = row; column > 0; --column)
+            // The new rightmost slot starts at zero. Adding the previous row's last
+            // coefficient gives the boundary value one.
             coefficients[column] += coefficients[column - 1];
 
         for (int space = 0; space < rows - row - 1; ++space)
