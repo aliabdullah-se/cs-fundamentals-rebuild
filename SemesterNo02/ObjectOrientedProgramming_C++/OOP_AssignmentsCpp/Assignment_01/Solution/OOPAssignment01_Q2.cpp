@@ -338,6 +338,8 @@ void avgCartValue(string **cart, string attrName)
         }
     }
 
+    // A valid column may still contain no measurements. Check the populated count before
+    // dividing.
     if (count > 0)
         cout << "\nAverage Cart Value: " << (total / count) << endl;
     else
