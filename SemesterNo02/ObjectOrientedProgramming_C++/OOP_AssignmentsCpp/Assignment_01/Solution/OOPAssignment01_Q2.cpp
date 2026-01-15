@@ -497,6 +497,8 @@ void sortCartByAttr(string **cart, string attrName)
         return;
     }
 
+    // Exclude the header from the sorted range. Each pass leaves one more item in its final
+    // position.
     for (int i = 1; i < g_rows - 1; i++)
     {
         for (int j = 1; j < g_rows - i; j++)
