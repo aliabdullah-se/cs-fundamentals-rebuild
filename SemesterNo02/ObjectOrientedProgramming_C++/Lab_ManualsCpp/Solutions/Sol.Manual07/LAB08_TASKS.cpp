@@ -50,6 +50,8 @@ public:
 
     AnpanMedBot(const char *botName, int botHealingCapacity)
     {
+        // Test the pointer first so short-circuit evaluation protects the first character
+        // lookup.
         if (botName == nullptr || botName[0] == '\0')
         {
             const char *defaultName = "UnknownBot";
