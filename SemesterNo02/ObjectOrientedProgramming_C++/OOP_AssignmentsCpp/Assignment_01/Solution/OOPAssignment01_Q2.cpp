@@ -463,6 +463,8 @@ void clearCart(string ***cartPtr)
     string **newCart = new string *[1];
     *(newCart + 0) = new string[g_cols];
 
+    // Preserve the header while clearing the items so future additions still have the existing
+    // attribute columns.
     for (int j = 0; j < g_cols; j++)
     {
         *(*(newCart + 0) + j) = *(*(cart + 0) + j);
