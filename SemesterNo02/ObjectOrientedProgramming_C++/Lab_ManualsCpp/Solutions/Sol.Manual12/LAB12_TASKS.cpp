@@ -105,6 +105,8 @@ private:
 public:
     void setResearch(string r) { researchArea = r; }
     void showInfo() override {
+        // The two base classes provide different parts of the report. Research details are
+        // added after both.
         Trainer::showInfo();
         showProfessorInfo();
         cout << "Research Area: " << researchArea << endl;
