@@ -117,6 +117,8 @@ protected:
     int level;
 public:
     Pokemon(string n, int l) : name(n), level(l) {}
+    // Every concrete subtype must supply a display implementation before it can be
+    // instantiated.
     virtual void showInfo() = 0;
     virtual ~Pokemon() {}
 };
