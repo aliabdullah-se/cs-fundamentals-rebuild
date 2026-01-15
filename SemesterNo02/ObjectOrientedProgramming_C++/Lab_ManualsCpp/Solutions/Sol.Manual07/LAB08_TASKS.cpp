@@ -129,6 +129,8 @@ public:
 
     const char *getName() const
     {
+        // This is a borrowed pointer. Renaming or destroying the bot invalidates the view
+        // returned here.
         return name;
     }
 
