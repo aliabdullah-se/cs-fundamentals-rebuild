@@ -447,6 +447,8 @@ void filterByAttribute(string **cart, string attrName, string attrValue)
     bool found = false;
     for (int i = 1; i < g_rows; i++)
     {
+        // Filtering uses exact string equality, so numeric spellings such as 2 and 2.0 remain
+        // distinct.
         if (*(*(cart + i) + colIndex) == attrValue)
         {
             cout << *(*(cart + i) + 0) << " - " << *(*(cart + i) + 1) << endl;
