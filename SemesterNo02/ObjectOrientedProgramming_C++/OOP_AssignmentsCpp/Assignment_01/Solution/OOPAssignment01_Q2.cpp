@@ -366,6 +366,7 @@ void removeItem(string ***cartPtr, string id)
 
     int newRows = g_rows - 1;
     string **newCart = new string *[newRows];
+    // The destination row advances only for retained items so the deleted row leaves no gap.
     int newRowIndex = 0;
 
     for (int i = 0; i < g_rows; i++)
