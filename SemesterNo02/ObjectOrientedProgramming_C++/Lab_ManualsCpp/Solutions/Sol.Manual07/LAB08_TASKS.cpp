@@ -29,6 +29,8 @@ private:
 
     void validateHealingCapacity(int h)
     {
+        // Out-of-range values saturate at the nearer limit. Both endpoints themselves are
+        // valid capacities.
         if (h < 0)
             healingCapacity = 0;
         else if (h > 1000)
