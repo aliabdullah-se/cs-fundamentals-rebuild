@@ -28,6 +28,7 @@ public:
     }
 
     void setAge(int a) {
+        // Validation runs before assignment. A rejected edit leaves the previous age intact.
         if (a < 0)
             throw invalid_argument("Age cannot be negative!");
         age = a;
