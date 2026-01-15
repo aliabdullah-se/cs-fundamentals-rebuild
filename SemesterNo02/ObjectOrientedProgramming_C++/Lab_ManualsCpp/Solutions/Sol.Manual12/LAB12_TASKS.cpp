@@ -84,6 +84,8 @@ private:
 public:
     void setBadge(string b) { badgeReward = b; }
     void showInfo() override {
+        // The gym trainer implementation already prints the trainer details. Calling it once
+        // avoids printing those details twice.
         GymTrainer::showInfo();
         cout << "Badge Reward: " << badgeReward << endl;
     }
