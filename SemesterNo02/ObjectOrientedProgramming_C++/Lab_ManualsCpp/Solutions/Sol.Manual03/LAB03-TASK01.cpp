@@ -73,6 +73,8 @@ int main()
             }
             if (count == capacity)
             {
+                // Reject a full inventory at the integer limit before adding one to the
+                // capacity.
                 if (capacity == numeric_limits<int>::max())
                 {
                     cout << "Inventory has reached its maximum capacity.\n";
