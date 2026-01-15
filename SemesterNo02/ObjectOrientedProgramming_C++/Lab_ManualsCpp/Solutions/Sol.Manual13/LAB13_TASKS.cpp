@@ -254,6 +254,8 @@ int main() {
 
     //  Exception Handling Demo
     cout << "=== Exception Handling Demo ===" << endl;
+    // Separate try blocks let the age and identifier examples run even after the invalid name
+    // throws.
     try {
         Human h3("", 16, "American", "Brave");
     } catch (const exception& e) {
