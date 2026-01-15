@@ -126,6 +126,8 @@ public:
 
     AnpanMedBot &setHealingCapacity(int botHealingCapacity)
     {
+        // This setter returns a reference while setName returns a pointer. The next call uses
+        // a dot after this one.
         validateHealingCapacity(botHealingCapacity);
         return *this;
     }
