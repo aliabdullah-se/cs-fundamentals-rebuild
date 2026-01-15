@@ -11,6 +11,8 @@ private:
     int myStrLen(const char *s) const
     {
         int len = 0;
+        // The pointer parameter is a local copy. Advancing it to measure the name leaves the
+        // caller's pointer unchanged.
         while (*s != '\0')
         {
             len++;
