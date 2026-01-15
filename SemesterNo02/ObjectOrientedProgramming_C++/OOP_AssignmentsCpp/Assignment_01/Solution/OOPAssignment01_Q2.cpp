@@ -227,6 +227,8 @@ void addAttribute(string ***cartPtr, string id, string attrName, string attrValu
         }
         delete[] cart;
 
+        // Refresh the local pointer as well as the caller's pointer. The item search below
+        // still runs in this function.
         cart = newCart;
         *cartPtr = newCart;
         // The new column has the old width as its index. Capture it before publishing the
