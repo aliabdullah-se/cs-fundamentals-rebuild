@@ -182,6 +182,8 @@ inline void Trainer::showInfo() {
     cout << "Age: " << age << endl;
     cout << "Total Pokemon: " << pokemonCount << endl;
     cout << "Total Badges: " << badgeCount << endl;
+    // Virtual dispatch selects each team member's display routine even when the roster mixes
+    // several Pokemon types.
     for (int i = 0; i < pokemonCount; i++)
         pokemons[i]->showInfo();
     for (int i = 0; i < badgeCount; i++)
