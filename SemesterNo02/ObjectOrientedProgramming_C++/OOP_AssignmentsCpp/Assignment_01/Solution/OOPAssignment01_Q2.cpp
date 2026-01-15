@@ -331,6 +331,8 @@ void avgCartValue(string **cart, string attrName)
     for (int i = 1; i < g_rows; i++)
     {
         string val = *(*(cart + i) + colIndex);
+        // Increment the denominator only for populated cells. A stored zero counts as a
+        // measurement while a blank does not.
         if (val != "")
         {
             total += stod(val);
