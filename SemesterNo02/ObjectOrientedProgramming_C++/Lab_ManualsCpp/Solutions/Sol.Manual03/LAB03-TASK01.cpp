@@ -89,6 +89,8 @@ int main()
             if (count == 0)
                 cout << "Inventory is empty.\n";
             else
+                // Reducing the logical length makes the last slot available for the next
+                // insertion without reallocating storage.
                 --count;
         }
         else if (choice == 3 || choice == 4)
