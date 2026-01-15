@@ -22,6 +22,8 @@ int main()
     cout << endl;
 
     cout << "Move " << turn++ << ": Frog on 3 -> 4\n";
+    // Move labels count from one while the array starts at zero. Printed positions 3 and 4
+    // correspond to indices 2 and 3.
     swap(path[2], path[3]);
     displayState(path, length);
     cout << endl;
