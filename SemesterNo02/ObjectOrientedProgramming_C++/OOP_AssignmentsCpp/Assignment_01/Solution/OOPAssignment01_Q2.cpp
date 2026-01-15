@@ -414,6 +414,8 @@ void removeAttribute(string **cart, string id, string attrName)
         }
     }
 
+    // Both searches must succeed before indexing. Either missing key leaves the table
+    // unchanged.
     if (colIndex != -1 && targetRow != -1)
     {
         *(*(cart + targetRow) + colIndex) = "";
