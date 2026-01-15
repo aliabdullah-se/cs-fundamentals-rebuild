@@ -112,6 +112,8 @@ public:
 
     AnpanMedBot *setName(const char *botName)
     {
+        // An invalid rename returns the same object so the remainder of a chained update can
+        // still run.
         if (botName == nullptr || *botName == '\0')
         {
             cout << "Invalid name! Keeping old name." << endl;
