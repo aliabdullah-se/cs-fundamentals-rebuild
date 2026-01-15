@@ -349,6 +349,8 @@ void removeItem(string ***cartPtr, string id)
     string **cart = *cartPtr;
     int targetRow = -1;
 
+    // Start at row one to keep the header out of the removal search, even if the ID resembles
+    // a column name.
     for (int i = 1; i < g_rows; i++)
     {
         if (*(*(cart + i) + 0) == id)
