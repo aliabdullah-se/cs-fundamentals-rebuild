@@ -167,6 +167,8 @@ public:
     }
 
     void setOmnitrixID(int id) {
+        // Default construction uses zero as a placeholder, but explicitly supplied identifiers
+        // must be positive.
         if (id <= 0)
             throw invalid_argument("Omnitrix ID must be positive!");
         omnitrixID = id;
