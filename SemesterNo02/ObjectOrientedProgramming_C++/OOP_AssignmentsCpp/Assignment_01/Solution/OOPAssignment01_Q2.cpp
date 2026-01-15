@@ -300,6 +300,8 @@ void totalCartValue(string **cart, string attrName)
     for (int i = 1; i < g_rows; i++)
     {
         string val = *(*(cart + i) + colIndex);
+        // Empty cells contribute nothing. Other cells reach stod directly and must contain a
+        // convertible numeric value.
         if (val != "")
         {
             total += stod(val);
