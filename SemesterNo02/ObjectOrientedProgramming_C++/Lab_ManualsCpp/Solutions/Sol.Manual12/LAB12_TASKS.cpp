@@ -249,6 +249,8 @@ int main() {
     cout << "\n--- Casting Demonstration ---" << endl;
 
     Trainer* basePtr = new GymLeader();
+    // This downcast relies on the exact type allocated above. A static cast performs no
+    // runtime type check.
     static_cast<GymLeader*>(basePtr)->setBadge("Earth Badge");
     static_cast<GymLeader*>(basePtr)->setName("Giovanni");
     static_cast<GymLeader*>(basePtr)->setAge(40);
