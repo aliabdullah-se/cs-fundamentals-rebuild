@@ -114,6 +114,8 @@ public:
             cout << "Invalid name! Keeping old name." << endl;
             return this;
         }
+        // The caller must supply storage independent of the current name. Deleting the old
+        // buffer would invalidate an alias.
         delete[] name;
         int len = myStrLen(botName);
         name = new char[len + 1];
