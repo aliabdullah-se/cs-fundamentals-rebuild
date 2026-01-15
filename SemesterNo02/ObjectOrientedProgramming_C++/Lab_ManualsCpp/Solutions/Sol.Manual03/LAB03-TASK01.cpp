@@ -46,6 +46,8 @@ int main()
             cerr << "Expected an integer item code.\n";
             return 1;
         }
+        // A zero marks a vacancy. Advance count only for real items so the occupied prefix
+        // stays contiguous.
         if (item != 0)
             items[count++] = item;
     }
