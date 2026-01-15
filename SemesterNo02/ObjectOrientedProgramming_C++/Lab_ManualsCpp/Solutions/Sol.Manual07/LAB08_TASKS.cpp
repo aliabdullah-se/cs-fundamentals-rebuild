@@ -78,6 +78,8 @@ public:
 
     AnpanMedBot(AnpanMedBot &&other)
     {
+        // Transfer the allocation without duplicating it. Clearing the source leaves exactly
+        // one destructor responsible for the buffer.
         name = other.name;
         other.name = nullptr;
         healingCapacity = other.healingCapacity;
