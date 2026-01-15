@@ -47,6 +47,8 @@ public:
 
     // Badges are stored by value, so a larger array receives copies of the existing badges.
     void addBadge(int id, string info) {
+        // Badges live directly in the array, so growing it copies the badge values before
+        // destroying the old array.
         Badge* newArr = new Badge[badgeCount + 1];
         for (int i = 0; i < badgeCount; i++)
             newArr[i] = badges[i];
