@@ -102,6 +102,8 @@ public:
 
     ~AnpanMedBot()
     {
+        // Deleting a null array pointer is safe, including after another bot has taken
+        // ownership through a move.
         delete[] name;
     }
 
