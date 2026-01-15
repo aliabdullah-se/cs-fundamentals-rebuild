@@ -191,6 +191,8 @@ public:
     }
 
     void displayAbilities() {
+        // The hybrid can call one ability from each parent without selecting between two
+        // versions of the same method.
         think();
         usePower();
     }
