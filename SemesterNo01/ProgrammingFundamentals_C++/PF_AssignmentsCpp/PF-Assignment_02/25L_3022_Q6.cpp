@@ -21,6 +21,8 @@ int main()
             cout << "Thank you for visiting Fast Hub Coffee Shop!\n";
             return 0;
         }
+        // Handle zero as the exit command first. Only choices 1 through 3 may be converted to
+        // array indices.
         if (choice < 1 || choice > 3)
         {
             cout << "Invalid choice. Please select a valid option.\n";
