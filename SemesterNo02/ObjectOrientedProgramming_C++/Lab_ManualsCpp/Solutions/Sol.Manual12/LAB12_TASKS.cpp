@@ -72,6 +72,8 @@ public:
     void setGym(string g) { gymName = g; }
     void setType(string t) { specialtyType = t; }
     void showInfo() override {
+        // Qualify the base call to print the common details without dispatching back into this
+        // override.
         Trainer::showInfo();
         cout << "Gym: " << gymName << endl;
         cout << "Specialty Type: " << specialtyType << endl;
