@@ -235,6 +235,8 @@ void addAttribute(string ***cartPtr, string id, string attrName, string attrValu
 
     bool itemFound = false;
 
+    // Attribute creation precedes this lookup. An unknown item ID can still leave a new empty
+    // column in the table.
     for (int i = 1; i < g_rows; i++)
     {
         if (*(*(cart + i) + 0) == id)
