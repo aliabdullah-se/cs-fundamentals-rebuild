@@ -69,6 +69,8 @@ public:
 
     AnpanMedBot(const AnpanMedBot &other)
     {
+        // The copy constructor assumes a non-null source name. Moving a bot below leaves its
+        // name pointer null.
         int len = myStrLen(other.name);
         name = new char[len + 1];
         myStrCpy(name, other.name);
