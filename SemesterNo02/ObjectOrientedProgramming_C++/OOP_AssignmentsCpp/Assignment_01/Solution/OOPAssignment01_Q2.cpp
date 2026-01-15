@@ -506,6 +506,8 @@ void sortCartByAttr(string **cart, string attrName)
 
             bool swapNeeded = false;
 
+            // A leading sign or decimal point selects the string comparison path even if the
+            // rest of the cell is numeric.
             if (val1 != "" && val2 != "" && isdigit(val1[0]) && isdigit(val2[0]))
             {
                 if (stod(val1) > stod(val2))
