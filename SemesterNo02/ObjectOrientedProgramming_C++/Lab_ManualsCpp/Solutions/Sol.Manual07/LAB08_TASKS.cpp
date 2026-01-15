@@ -24,6 +24,8 @@ private:
             dest[i] = src[i];
             i++;
         }
+        // The loop stops before the terminator. Write it explicitly so a later length scan
+        // stops at the new end.
         dest[i] = '\0';
     }
 
