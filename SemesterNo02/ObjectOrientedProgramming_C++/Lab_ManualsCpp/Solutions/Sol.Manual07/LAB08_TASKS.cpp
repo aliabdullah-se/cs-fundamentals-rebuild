@@ -149,6 +149,8 @@ public:
         int combinedCapacity = healingCapacity + other.healingCapacity;
         if (combinedCapacity > 1000)
             combinedCapacity = 1000;
+        // Combining bots creates a separate named object. Neither operand loses any of its
+        // healing capacity.
         return AnpanMedBot("CombinedBot", combinedCapacity);
     }
 
