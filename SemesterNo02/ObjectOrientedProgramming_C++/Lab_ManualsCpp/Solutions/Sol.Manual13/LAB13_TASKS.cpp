@@ -17,6 +17,8 @@ public:
     }
 
     Character(string n, int a) {
+        // Construction uses the same name and age checks as subsequent edits so both paths
+        // reject the same invalid values.
         setName(n);
         setAge(a);
     }
