@@ -36,6 +36,8 @@ public:
 
     // The trainer owns the pointer array and borrows the Pokemon objects.
     void addPokemon(Pokemon* p) {
+        // The roster stores pointers. Growing the array preserves the identity and dynamic
+        // type of each team member.
         Pokemon** newArr = new Pokemon * [pokemonCount + 1];
         for (int i = 0; i < pokemonCount; i++)
             newArr[i] = pokemons[i];
