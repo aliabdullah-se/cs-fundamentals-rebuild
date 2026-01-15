@@ -267,6 +267,7 @@ int main() {
 
     cout << "\ndynamic_cast test (Trainer* -> GymLeader*) on wrong type:" << endl;
     Trainer* trainerPtr = new Trainer();
+    // The object was constructed as a plain trainer, so the checked pointer cast returns null.
     GymLeader* failPtr = dynamic_cast<GymLeader*>(trainerPtr);
     if (failPtr == nullptr)
         cout << "dynamic_cast FAILED safely (nullptr returned)!" << endl;
