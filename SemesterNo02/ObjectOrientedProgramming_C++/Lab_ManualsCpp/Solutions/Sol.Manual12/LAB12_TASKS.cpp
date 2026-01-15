@@ -275,6 +275,8 @@ int main() {
     cout << "basePtr points to: " << typeid(*basePtr).name() << endl;
     cout << "trainerPtr points to: " << typeid(*trainerPtr).name() << endl;
 
+    // Several rosters may refer to one object. The original allocations are released here,
+    // independently of the pointer arrays.
     delete pikachu; delete charizard; delete bulbasaur;
     delete squirtle; delete pidgeotto;
     delete basePtr;
