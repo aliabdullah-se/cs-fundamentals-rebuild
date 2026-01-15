@@ -58,6 +58,8 @@ public:
 
     virtual void showInfo(); // defined after Pokemon
 
+    // Deletion through a Trainer pointer must also run the destructor of the actual derived
+    // type.
     virtual ~Trainer() {
         delete[] badges;
         delete[] pokemons;
