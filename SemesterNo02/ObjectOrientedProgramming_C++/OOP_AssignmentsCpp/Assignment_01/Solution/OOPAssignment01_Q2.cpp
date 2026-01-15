@@ -519,6 +519,8 @@ void sortCartByAttr(string **cart, string attrName)
 
             if (swapNeeded)
             {
+                // Swap row pointers so every attribute follows its item without copying
+                // individual strings.
                 string *temp = *(cart + j);
                 *(cart + j) = *(cart + j + 1);
                 *(cart + j + 1) = temp;
