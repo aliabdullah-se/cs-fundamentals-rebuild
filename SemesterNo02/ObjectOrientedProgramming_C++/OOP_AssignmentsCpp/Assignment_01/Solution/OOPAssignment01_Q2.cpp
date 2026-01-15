@@ -229,6 +229,8 @@ void addAttribute(string ***cartPtr, string id, string attrName, string attrValu
 
         cart = newCart;
         *cartPtr = newCart;
+        // The new column has the old width as its index. Capture it before publishing the
+        // larger width.
         colIndex = g_cols;
         g_cols = newCols;
     }
