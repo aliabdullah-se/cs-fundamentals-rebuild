@@ -161,6 +161,8 @@ public:
 
     HumanAlienCombo(string n, int a, string nat, string per, string planet, string power,
                     int id, string version)
+        // The most derived constructor initializes the virtual Character base. The
+        // intermediate initializers do not run it again.
         : Character(n, a), Human(n, a, nat, per), Alien(n, a, planet, power) {
         setOmnitrixID(id);
         setOmnitrixVersion(version);
