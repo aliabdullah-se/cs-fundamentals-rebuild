@@ -139,6 +139,8 @@ public:
 
     void operator++()
     {
+        // A bot at 975 reaches the same maximum as one at 950 because the increment saturates
+        // at 1000.
         healingCapacity += 50;
         if (healingCapacity > 1000)
             healingCapacity = 1000;
