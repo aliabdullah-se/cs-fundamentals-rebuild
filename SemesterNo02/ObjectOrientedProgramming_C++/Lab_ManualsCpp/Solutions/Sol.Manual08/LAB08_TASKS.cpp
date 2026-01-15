@@ -90,6 +90,8 @@ public:
 
     AnpanMedBot &operator=(const AnpanMedBot &other)
     {
+        // Self-assignment must return before freeing the allocation that also supplies the new
+        // name.
         if (this == &other)
             return *this;
         delete[] name;
