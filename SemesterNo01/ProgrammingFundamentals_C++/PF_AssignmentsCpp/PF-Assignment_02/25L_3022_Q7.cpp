@@ -59,7 +59,8 @@ int main()
         return 1;
     }
 
-    // Use a wide counter so each product is evaluated as long long.
+    // The long long counter promotes the multiplication itself. A wide destination alone would
+    // not protect an int product.
     for (long long i = 1; i <= rang; ++i)
     {
         const long long result = num * i;
