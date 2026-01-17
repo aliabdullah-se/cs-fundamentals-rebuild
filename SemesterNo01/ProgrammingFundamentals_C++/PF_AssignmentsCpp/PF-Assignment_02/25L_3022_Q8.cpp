@@ -30,7 +30,8 @@ int main()
     }
 
     int printed = 0;
-    // Continue checking candidates until the requested number of primes has been printed.
+    // Only a prime advances printed. The request limits how many values appear, not how high
+    // the search may go.
     for (long long candidate = 2; printed < requested; ++candidate)
     {
         if (isPrime(candidate))
