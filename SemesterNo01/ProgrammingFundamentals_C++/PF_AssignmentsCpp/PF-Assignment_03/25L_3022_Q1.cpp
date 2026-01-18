@@ -15,6 +15,8 @@ int removeDuplicates(int values[], int size)
         if (existing == uniqueCount)
             values[uniqueCount++] = values[index];
     }
+    // Only the returned prefix is meaningful. Slots past it can still contain values from the
+    // original input.
     return uniqueCount;
 }
 
