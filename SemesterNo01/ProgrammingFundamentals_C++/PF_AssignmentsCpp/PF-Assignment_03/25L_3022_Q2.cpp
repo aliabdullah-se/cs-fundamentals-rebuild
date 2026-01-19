@@ -50,6 +50,8 @@ int main()
     }
 
     cout << "Enter k: ";
+    // The caller uses ranks 1 through n. Reject zero here because subtracting one would
+    // produce a negative index.
     if (!(cin >> k) || k < 1 || k > n)
     {
         cerr << "Rank must be between 1 and the array size.\n";
