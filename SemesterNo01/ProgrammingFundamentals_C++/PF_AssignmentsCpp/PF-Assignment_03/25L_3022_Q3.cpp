@@ -33,6 +33,8 @@ bool readSortedArray(int values[], int capacity, int &size, const char *label)
         if (!(cin >> values[index]))
             return false;
     }
+    // Equal neighbors are valid. A decrease breaks the assumption that each unread suffix
+    // begins with its smallest value.
     return is_sorted(values, values + size);
 }
 
