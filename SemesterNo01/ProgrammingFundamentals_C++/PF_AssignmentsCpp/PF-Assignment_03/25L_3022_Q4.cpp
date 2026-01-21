@@ -13,7 +13,8 @@ int longestOnesAfterRemoval(const int numbers[], int size)
     {
         if (numbers[right] == 0)
             ++zeros;
-        // Shrink the left edge until the window contains at most one zero.
+        // When a second zero arrives, advance only through the first one. The suffix between
+        // the two can still extend the next run.
         while (zeros > 1)
         {
             if (numbers[left] == 0)
