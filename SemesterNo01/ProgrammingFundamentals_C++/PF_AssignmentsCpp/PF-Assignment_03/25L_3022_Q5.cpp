@@ -56,6 +56,8 @@ int main()
             cerr << "Job duration must be a nonnegative integer.\n";
             return 1;
         }
+        // Keep the original one-based customer number alongside each duration so sorting does
+        // not renumber the customers.
         customers[index] = index + 1;
     }
 
