@@ -98,7 +98,8 @@ void multiplicationOfMatrices(int mMatrix1[][MAX], int mRow_1, int mCol_1, int m
         {
             resultantMatrix[i][j] = 0; // Initialize
 
-            // Pair a row from the first matrix with a column from the second.
+            // The shared dimension pairs row i of the first matrix with column j of the
+            // second. Each k supplies one product.
             for (int k = 0; k < mCol_1; k++)
             {
                 resultantMatrix[i][j] += mMatrix1[i][k] * mMatrix2[k][j];
