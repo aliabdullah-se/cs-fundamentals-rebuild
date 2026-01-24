@@ -49,6 +49,8 @@ int main()
     }
 
     cout << "Enter the pattern: ";
+    // A zero-length pattern would match at every boundary, including the end of the text.
+    // Require at least one character.
     if (!cin.getline(pattern, MAX) || pattern[0] == '\0')
     {
         cerr << "Enter a nonempty pattern of at most " << MAX - 1 << " characters.\n";
