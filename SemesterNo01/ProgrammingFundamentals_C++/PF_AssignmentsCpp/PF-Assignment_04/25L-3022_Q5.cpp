@@ -11,6 +11,8 @@ string compress(const string &text)
     while (start < text.size())
     {
         size_t end = start + 1;
+        // end is exclusive. If the last run reaches the string boundary, end - start still
+        // counts every character in it.
         while (end < text.size() && text[end] == text[start])
             ++end;
 
