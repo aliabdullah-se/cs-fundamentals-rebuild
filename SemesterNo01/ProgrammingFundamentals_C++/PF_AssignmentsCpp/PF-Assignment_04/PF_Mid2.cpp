@@ -16,7 +16,8 @@ void printConvolution(const int input[], int sizeInput, const int filter[], int 
         long long sum = 0;
         for (int offset = 0; offset < sizeFilter; ++offset)
         {
-            // Convolution reads the filter in reverse for each input window.
+            // The input walks forward while the filter walks backward. For a three-tap filter,
+            // offsets 0, 1, 2 use taps 2, 1, 0.
             sum += static_cast<long long>(input[start + offset]) * filter[sizeFilter - 1 - offset];
         }
         cout << ' ' << sum;
