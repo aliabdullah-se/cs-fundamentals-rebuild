@@ -78,6 +78,8 @@ public:
 				return -1;
 		}
 			
+		// The year values are equal here. The nested comparison still reads Year, so this
+		// branch returns -1 for either month order.
 		if (Month != otherDate.Month)
 		{
 			if (Year > otherDate.Year)
