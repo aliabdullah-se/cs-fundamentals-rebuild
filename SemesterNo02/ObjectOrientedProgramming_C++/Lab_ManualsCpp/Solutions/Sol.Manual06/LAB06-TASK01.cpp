@@ -111,6 +111,8 @@ public:
 
     TownsvilleGuardian nextBattleReady() const
     {
+        // Compute the capped energy in a local variable so creating the preview leaves the
+        // current guardian's energy unchanged.
         int newEnergy = energyLevel + 5;
         if (newEnergy > 100)
             newEnergy = 100;
