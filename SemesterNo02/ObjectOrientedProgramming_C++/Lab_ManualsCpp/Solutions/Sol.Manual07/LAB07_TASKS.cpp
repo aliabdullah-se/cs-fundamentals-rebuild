@@ -330,6 +330,8 @@ public:
 
 
 int main(){
+	// A member pointer needs an instance. The two calls below bind the same display method
+	// through an object and a pointer.
 	void (Beyblade::*fp)() = &Beyblade::display;
 
 	Beyblade b1;
