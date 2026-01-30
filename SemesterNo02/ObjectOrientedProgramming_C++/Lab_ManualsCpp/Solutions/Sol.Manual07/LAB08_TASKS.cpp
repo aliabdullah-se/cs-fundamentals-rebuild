@@ -85,6 +85,8 @@ public:
 
     AnpanMedBot &operator=(const AnpanMedBot &other)
     {
+        // Both references can name the same bot. In that case releasing the destination buffer
+        // would also invalidate the source.
         if (this == &other)
             return *this;
         delete[] name;
