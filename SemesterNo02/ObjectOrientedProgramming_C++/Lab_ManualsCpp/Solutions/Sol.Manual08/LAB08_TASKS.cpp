@@ -72,6 +72,8 @@ public:
 
     AnpanMedBot(const AnpanMedBot &other)
     {
+        // A copy has its own name buffer and counts as another constructed bot even though its
+        // initial values match the source.
         int len = myStrLen(other.name);
         name = new char[len + 1];
         myStrCpy(name, other.name);
