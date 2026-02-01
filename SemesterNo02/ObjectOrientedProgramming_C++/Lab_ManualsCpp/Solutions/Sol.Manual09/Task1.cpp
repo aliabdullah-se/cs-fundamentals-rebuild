@@ -43,6 +43,8 @@ public:
     {
         missions++;
         cout << "Agent " << name << " promoted. Missions: " << missions << endl;
+        // Return the updated agent by reference so a chained prefix operation continues to
+        // modify the original object.
         return *this;
     }
 
