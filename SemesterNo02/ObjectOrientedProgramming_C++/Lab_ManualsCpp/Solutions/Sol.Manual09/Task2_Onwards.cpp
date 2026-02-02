@@ -161,6 +161,8 @@ SpyAgent operator*(const SpyAgent &a, const SpyAgent &b)
 
 SpyAgent operator/(const SpyAgent &a, const SpyAgent &b)
 {
+    // Integer division discards any fractional missions. The caller must supply a nonzero
+    // mission count for the divisor.
     return SpyAgent("Divided", a.missions / b.missions);
 }
 
