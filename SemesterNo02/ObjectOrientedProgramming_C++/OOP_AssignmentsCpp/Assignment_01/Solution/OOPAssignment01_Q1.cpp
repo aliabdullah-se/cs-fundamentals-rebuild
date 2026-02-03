@@ -81,6 +81,8 @@ int main()
                 currentToken += *(linePtr + c);
             }
         }
+        // A comma flushes each earlier token. The last field has no following comma, so store
+        // it after the loop.
         if (col < 7)
             *(*(tempGrid + i) + col) = trim(currentToken);
 
