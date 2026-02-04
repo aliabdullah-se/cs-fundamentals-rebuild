@@ -7,6 +7,8 @@ using namespace std;
 int g_rows = 1;
 int g_cols = 2;
 
+// Functions taking the address of the cart can replace its row table and publish the new
+// pointer to the caller.
 void addItem(string ***cartPtr, string id, string name);
 void addAttribute(string ***cartPtr, string id, string attrName, string attrValue);
 void getItemInfo(string **cart, string id);
