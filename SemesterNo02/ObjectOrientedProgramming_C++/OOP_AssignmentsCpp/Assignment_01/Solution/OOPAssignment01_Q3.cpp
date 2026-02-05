@@ -55,6 +55,8 @@ int main()
     for (const auto &row : warehouse)
         displayRow(row);
 
+    // Compression returns a new grid, leaving the original rows available for comparison with
+    // the compact result.
     const Grid compact = compressedGrid(warehouse);
     cout << "\nCompressed Inventory (Jagged Array)\n";
     for (size_t row = 0; row < compact.size(); ++row)
