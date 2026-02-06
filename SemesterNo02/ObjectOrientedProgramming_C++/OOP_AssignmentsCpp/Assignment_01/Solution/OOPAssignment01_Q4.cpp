@@ -37,6 +37,8 @@ string **CreateDynamicArray(char *ws)
     for (int i = 0; i <= length; i++)
     {
 
+        // Treat the string terminator like a separator so the final group is processed without
+        // a trailing hash mark.
         if (*(ws + i) == '#' || *(ws + i) == '\0')
         {
 
