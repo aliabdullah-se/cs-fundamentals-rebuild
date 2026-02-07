@@ -96,6 +96,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
 
     double toDecimal() const
     {
+        // Convert the numerator before dividing. For example, 1/2 should produce 0.5 instead
+        // of an integer quotient of zero.
         double decimal = double(numerator) / denominator;
         return decimal;
     }
