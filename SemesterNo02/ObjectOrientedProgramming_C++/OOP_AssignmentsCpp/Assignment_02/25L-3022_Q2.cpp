@@ -87,6 +87,8 @@ public:
         bool inWord = false;
         for (int i = 0; i < length; i++)
         {
+            // Increment only on entry into a word. Consecutive spaces reset the state without
+            // adding empty words.
             if (*(str + i) != ' ' && !inWord)
             {
                 words++;
