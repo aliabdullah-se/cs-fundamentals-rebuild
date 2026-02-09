@@ -56,6 +56,8 @@ private:
         if (totalDays < 0 || totalDays >= daysBeforeYear(last))
             throw out_of_range("Date is outside the supported year range");
 
+        // The target lies on or after the start of first and before the start of last.
+        // Adjacent bounds identify the year.
         while (first + 1 < last)
         {
             const long long middle = first + (last - first) / 2;
