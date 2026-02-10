@@ -79,6 +79,8 @@ void searchByChar(char *str, char key)
             count++;
         }
     }
+    // Wait until the scan finishes to report absence. A mismatch at one position says nothing
+    // about later characters.
     if (count == 0)
         cout << "Character not found." << endl;
 }
