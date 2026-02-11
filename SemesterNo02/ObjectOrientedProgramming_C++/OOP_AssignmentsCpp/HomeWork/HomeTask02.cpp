@@ -49,6 +49,8 @@ public:
         {
             return *this;
         }
+        // Build the replacement before swapping. The temporary then owns the previous buffer
+        // and releases it on return.
         myArray copy(obj);
         swap(size, copy.size);
         swap(ptr, copy.ptr);
