@@ -129,6 +129,8 @@ private:
     void grow(int newCap)
     {
         T *fresh = new T[newCap];
+        // Only the first len slots belong to the list. Copying cap slots could read
+        // uninitialized values in the spare capacity.
         for (int i = 0; i < len; i++)
             fresh[i] = arr[i];
         delete[] arr;
