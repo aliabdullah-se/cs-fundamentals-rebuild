@@ -46,6 +46,8 @@ Node *cloneRandomList(Node *head)
         while (original != curr)
         {
             Node *clone = original->next;
+            // Restore the link to the next original while the clone is still alive. Deleting
+            // the clone first would lose that link.
             original->next = clone->next;
             delete clone;
             original = original->next;
