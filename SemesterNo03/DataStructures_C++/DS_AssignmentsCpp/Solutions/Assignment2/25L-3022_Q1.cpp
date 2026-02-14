@@ -59,6 +59,8 @@ public:
         if (isEmpty())
             return false;
         Node *t = topNode;
+        // Copy the value out while the node still owns it. If assignment throws, the top link
+        // and count are still intact.
         out = t->data;
         topNode = t->next;
         delete t;
