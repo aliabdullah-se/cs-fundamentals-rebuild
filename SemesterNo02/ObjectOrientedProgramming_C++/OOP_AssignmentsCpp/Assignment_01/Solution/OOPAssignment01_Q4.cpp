@@ -54,6 +54,8 @@ string **CreateDynamicArray(char *ws)
 
             *(dictionary + row) = new string[cols];
 
+            // Store a width per row because a pointer to the first string carries no array
+            // length.
             *(g_colSizes + row) = cols;
 
             string currentWord = "";
