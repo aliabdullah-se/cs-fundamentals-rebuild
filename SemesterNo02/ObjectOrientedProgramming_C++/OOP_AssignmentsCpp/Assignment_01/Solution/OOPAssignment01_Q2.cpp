@@ -163,6 +163,8 @@ void addItem(string ***cartPtr, string id, string name)
         }
     }
 
+    // The old row count is the first free index in the enlarged table. Columns zero and one
+    // hold the fixed fields.
     *(*(newCart + g_rows) + 0) = id;
     *(*(newCart + g_rows) + 1) = name;
 
