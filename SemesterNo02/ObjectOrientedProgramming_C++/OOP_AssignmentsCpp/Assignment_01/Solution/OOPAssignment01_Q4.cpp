@@ -124,6 +124,7 @@ int main()
 
     } while (choice == 'Y' || choice == 'y');
 
+    // Release the individual word arrays while the outer table still holds their addresses.
     for (int i = 0; i < g_rowCount; i++)
     {
         delete[] *(thesaurus + i);
