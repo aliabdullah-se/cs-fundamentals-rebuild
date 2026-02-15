@@ -107,6 +107,8 @@ int main()
         {
             if (*(*(thesaurus + i) + 0) == searchWord)
             {
+                // In a one-word row the final field and the search key both occupy column
+                // zero.
                 int lastIndex = *(g_colSizes + i) - 1;
                 cout << "Replaced word: " << *(*(thesaurus + i) + lastIndex) << endl;
                 found = true;
