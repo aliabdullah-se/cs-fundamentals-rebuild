@@ -190,6 +190,8 @@ public:
 
     MyString &operator+=(const MyString &other)
     {
+        // Constructing the combined value before assignment also handles appending a string to
+        // itself.
         *this = *this + other;
         return *this;
     }
