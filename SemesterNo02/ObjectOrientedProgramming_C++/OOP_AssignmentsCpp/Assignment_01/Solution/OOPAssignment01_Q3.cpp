@@ -13,6 +13,8 @@ Grid compressedGrid(const Grid &grid)
     {
         for (int value : grid[row])
         {
+            // Appending in scan order preserves the relative positions of retained values,
+            // including negatives and duplicates.
             if (value != 0)
                 compressed[row].push_back(value);
         }
