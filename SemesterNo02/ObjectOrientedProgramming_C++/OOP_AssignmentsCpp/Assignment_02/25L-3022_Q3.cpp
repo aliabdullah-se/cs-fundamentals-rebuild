@@ -57,6 +57,8 @@ private:
         // Widen before adding one so the exclusive upper year can exceed the largest
         // representable int.
         long long last = 1LL + numeric_limits<int>::max();
+        // Reject out-of-range shifts before changing the date fields so a failed subtraction
+        // leaves the date intact.
         if (totalDays < 0 || totalDays >= daysBeforeYear(last))
             throw out_of_range("Date is outside the supported year range");
 
