@@ -134,6 +134,8 @@ public:
 
     void addDays(int n)
     {
+        // Shifting the serial day count lets the inverse conversion handle month boundaries
+        // and leap days together.
         fromTotalDays(toTotalDays() + n);
     }
 
