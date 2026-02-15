@@ -108,6 +108,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
     Rational operator+(const Rational &other) const
     {
 
+        // The products and their sum must fit in int before the result constructor has a
+        // chance to reduce the fraction.
         int newNum = ((numerator * other.denominator) + (denominator * other.numerator));
         int newDen = (denominator * other.denominator);
 
