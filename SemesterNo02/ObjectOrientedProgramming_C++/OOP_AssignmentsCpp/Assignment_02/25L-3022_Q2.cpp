@@ -61,6 +61,8 @@ public:
     {
         if (this != &other)
         { // Self-assignment check
+            // Allocate first so a failed allocation leaves the current string and its length
+            // intact.
             char *replacement = new char[other.length + 1];
             copyStr(replacement, other.str, other.length);
             delete[] str;
