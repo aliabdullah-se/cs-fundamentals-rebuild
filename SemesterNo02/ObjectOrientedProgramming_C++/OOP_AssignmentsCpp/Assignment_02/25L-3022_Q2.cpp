@@ -107,6 +107,8 @@ public:
 
     void toUpperCase() const
     {
+        // The const qualifier protects the pointer member from reassignment. Its characters
+        // are still writable.
         for (int i = 0; i < length; i++)
         {
             if (*(str + i) >= 'a' && *(str + i) <= 'z')
