@@ -26,6 +26,8 @@ private:
 
     bool isValid(int d, int m, int y) const
     {
+        // Check the month range before asking for a length because daysInMonth defaults to 31
+        // for unrecognized months.
         if (y < 1 || m < 1 || m > 12)
             return false;
         if (d < 1 || d > daysInMonth(m, y))
