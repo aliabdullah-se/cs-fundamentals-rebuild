@@ -247,6 +247,8 @@ public:
 
     char &operator[](int index)
     {
+        // Exclude the terminator at index length so callers cannot overwrite it through the
+        // returned reference.
         if (index < 0 || index >= length)
         {
             throw out_of_range("Index out of bounds");
