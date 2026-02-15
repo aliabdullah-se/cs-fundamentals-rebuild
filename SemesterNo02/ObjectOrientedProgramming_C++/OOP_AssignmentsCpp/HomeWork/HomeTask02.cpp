@@ -109,6 +109,8 @@ public:
 
     myArray operator+(const myArray &obj) const
     {
+        // Apply the in-place operation to a copy so addition inherits the length policy and
+        // preserves both inputs.
         myArray temp = *this;
         temp += obj;
         return temp;
