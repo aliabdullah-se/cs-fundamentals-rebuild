@@ -50,6 +50,8 @@ string **CreateDynamicArray(char *ws)
                     spaceCount++;
                 }
             }
+            // Each literal space ends one field, so consecutive spaces leave empty strings in
+            // the row.
             int cols = spaceCount + 1;
 
             *(dictionary + row) = new string[cols];
