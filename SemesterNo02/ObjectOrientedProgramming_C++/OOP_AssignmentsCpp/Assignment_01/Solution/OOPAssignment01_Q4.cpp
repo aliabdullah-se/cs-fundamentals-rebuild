@@ -76,6 +76,8 @@ string **CreateDynamicArray(char *ws)
                 }
             }
 
+            // The inner loop stops before the row delimiter. Flush the pending word even when
+            // there was no space after it.
             *(*(dictionary + row) + colIndex) = currentWord;
 
             row++;
