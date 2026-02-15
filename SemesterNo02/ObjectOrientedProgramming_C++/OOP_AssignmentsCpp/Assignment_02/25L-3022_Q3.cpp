@@ -151,6 +151,8 @@ public:
         }
         else if (fmt == 2)
         {
+            // An empty entry at index zero lets the stored month number select its name
+            // directly.
             const char *months[] = {"",        "January",  "February", "March",  "April",
                                     "May",     "June",     "July",     "August", "September",
                                     "October", "November", "December"};
