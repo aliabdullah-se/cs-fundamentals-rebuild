@@ -135,6 +135,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
     Rational operator/(const Rational &other) const
     {
 
+        // A zero divisor numerator sends a zero denominator to the constructor, triggering its
+        // fallback.
         int newNum = ((numerator * other.denominator));
         int newDen = ((denominator * other.numerator));
 
