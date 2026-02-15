@@ -86,6 +86,8 @@ public:
 
     myArray operator++(int)
     {
+        // The deep copy preserves the old element values for callers that use the result of
+        // postfix increment.
         myArray temp = *this;
 
         for (int i = 0; i < size; i++)
