@@ -52,6 +52,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
         }
         else
         {
+            // Negating both parts moves the sign out of the denominator without changing the
+            // fraction's value.
             if (d < 0)
             {
                 numerator = -n;
