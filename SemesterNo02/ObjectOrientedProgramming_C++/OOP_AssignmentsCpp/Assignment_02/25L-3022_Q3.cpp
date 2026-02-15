@@ -173,6 +173,8 @@ public:
 
     friend CalendarDate operator+(int n, const CalendarDate &d)
     {
+        // Forward integer-first addition to the member overload so both operand orders share
+        // the same range checks.
         return d + n;
     }
 
