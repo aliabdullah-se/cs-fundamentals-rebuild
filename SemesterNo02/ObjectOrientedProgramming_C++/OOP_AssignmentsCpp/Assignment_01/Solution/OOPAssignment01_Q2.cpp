@@ -188,6 +188,8 @@ void addAttribute(string ***cartPtr, string id, string attrName, string attrValu
     string **cart = *cartPtr;
     int colIndex = -1;
 
+    // Scan the header before changing the table width so an existing attribute can be updated
+    // in place.
     for (int j = 0; j < g_cols; j++)
     {
         if (*(*(cart + 0) + j) == attrName)
