@@ -63,6 +63,7 @@ public:
 
     int &operator[](const int i)
     {
+        // Check the lower bound explicitly because the subscript accepts signed indices.
         if (i < 0 || i >= size)
             throw out_of_range("Array index is outside the valid range");
         return ptr[i];
