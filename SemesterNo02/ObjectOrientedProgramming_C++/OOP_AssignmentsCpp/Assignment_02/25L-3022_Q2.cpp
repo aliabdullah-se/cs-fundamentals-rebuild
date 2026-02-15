@@ -219,6 +219,7 @@ public:
 
     bool operator<(const MyString &other) const
     {
+        // Compare only the shared extent so neither buffer is read past its final character.
         int minLen = (length < other.length) ? length : other.length;
         for (int i = 0; i < minLen; i++)
         {
