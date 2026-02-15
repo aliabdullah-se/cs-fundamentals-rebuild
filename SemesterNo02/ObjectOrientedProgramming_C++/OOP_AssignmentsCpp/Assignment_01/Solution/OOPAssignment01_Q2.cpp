@@ -149,6 +149,8 @@ void addItem(string ***cartPtr, string id, string name)
     string **oldCart = *cartPtr;
     int newRows = g_rows + 1;
 
+    // Allocate storage for the header and every item, including the new row. g_rows still
+    // describes the old table during copying.
     string **newCart = new string *[newRows];
     for (int i = 0; i < newRows; i++)
     {
