@@ -166,6 +166,8 @@ public:
         res.length = length + other.length;
         res.str = new char[res.length + 1];
         copyStr(res.str, str, length);
+        // The second copy starts on the first copy's terminator and writes the final
+        // terminator after the suffix.
         copyStr(res.str + length, other.str, other.length);
         return res;
     }
