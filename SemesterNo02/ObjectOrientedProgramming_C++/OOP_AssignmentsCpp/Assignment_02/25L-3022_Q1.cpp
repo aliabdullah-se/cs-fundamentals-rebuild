@@ -174,6 +174,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
     }
     bool operator==(const Rational &other) const
     {
+        // Cross multiplication compares exact integer ratios without the rounding introduced
+        // by toDecimal.
         return ((numerator * other.denominator) == (denominator * other.numerator));
     }
 
