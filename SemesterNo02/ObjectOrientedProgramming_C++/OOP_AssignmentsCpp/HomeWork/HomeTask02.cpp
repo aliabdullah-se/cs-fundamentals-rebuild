@@ -72,6 +72,8 @@ public:
     {
         if (i < 0 || i >= size)
             throw out_of_range("Array index is outside the valid range");
+        // This reference aliases the stored element and remains usable only while its buffer
+        // is alive.
         return ptr[i];
     }
 
