@@ -87,6 +87,8 @@ public:
         if (length == 0)
             return 0;
         int words = 0;
+        // Only a literal space separates words here. A tab between two letters keeps them in
+        // the same word.
         bool inWord = false;
         for (int i = 0; i < length; i++)
         {
