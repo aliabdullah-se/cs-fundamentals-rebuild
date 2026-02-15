@@ -166,6 +166,7 @@ void addItem(string ***cartPtr, string id, string name)
     *(*(newCart + g_rows) + 0) = id;
     *(*(newCart + g_rows) + 1) = name;
 
+    // A newly added item has no values yet for attributes introduced by earlier items.
     for (int j = 2; j < g_cols; j++)
     {
         *(*(newCart + g_rows) + j) = "";
