@@ -185,6 +185,8 @@ public:
 
     long long operator-(const CalendarDate &other) const
     {
+        // The difference is signed. Equal dates are zero days apart and an earlier left
+        // operand gives a negative result.
         return toTotalDays() - other.toTotalDays();
     }
 
