@@ -73,6 +73,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
     void reduce() // this is the reduction Function to reduce the Fraction to its lowest (GCD FORM). and Show the simplified
                   // Rational Fraction result that is required.
     {
+        // For a zero numerator and positive denominator the divisor is the denominator itself,
+        // leaving the canonical zero over one.
         int commonFactor = gcd(numerator, denominator);
 
         numerator = numerator / commonFactor;
