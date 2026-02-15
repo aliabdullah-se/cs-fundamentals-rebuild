@@ -42,6 +42,8 @@ bool parseInteger(const string &text, long long &out)
     }
     if (i >= s.size())
         return false;
+    // Every 18-digit magnitude fits in a signed long long. This conservative limit also
+    // rejects longer inputs with leading zeros.
     if (s.size() - i > 18)
         return false;
     long long v = 0;
