@@ -81,6 +81,8 @@ private:
             totalDays -= daysInMonth(month, year);
             ++month;
         }
+        // The remainder counts completed days within the month. Calendar day numbers start at
+        // one.
         day = static_cast<int>(totalDays) + 1;
     }
 
