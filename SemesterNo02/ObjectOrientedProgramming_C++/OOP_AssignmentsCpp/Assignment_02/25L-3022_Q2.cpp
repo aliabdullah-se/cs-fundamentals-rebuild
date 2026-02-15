@@ -131,6 +131,8 @@ public:
     {
         if (length > 0)
         {
+            // Only position zero can become uppercase. Leading spaces keep the first visible
+            // word lowercase.
             toLowerCase();
             if (*str >= 'a' && *str <= 'z')
             {
