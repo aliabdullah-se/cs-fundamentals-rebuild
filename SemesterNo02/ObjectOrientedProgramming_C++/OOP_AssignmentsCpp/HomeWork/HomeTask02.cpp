@@ -116,6 +116,8 @@ public:
 
     bool operator==(const myArray &obj) const
     {
+        // Comparing lengths first makes the left bound safe for both buffers and distinguishes
+        // a matching prefix from equality.
         if (size != obj.size)
             return false;
         for (int i = 0; i < size; i++)
