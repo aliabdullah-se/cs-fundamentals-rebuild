@@ -105,6 +105,8 @@ int main()
         // Search the dictionary
         for (int i = 0; i < g_rowCount; i++)
         {
+            // Only the first field serves as a lookup key. A match elsewhere in the row does
+            // not select this entry.
             if (*(*(thesaurus + i) + 0) == searchWord)
             {
                 // In a one-word row the final field and the search key both occupy column
