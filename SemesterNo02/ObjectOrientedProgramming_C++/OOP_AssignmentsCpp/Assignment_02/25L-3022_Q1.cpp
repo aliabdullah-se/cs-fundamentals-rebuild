@@ -204,6 +204,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
 
     Rational &operator++()
     {
+        // Adding the denominator to the numerator adds one whole unit even for a proper
+        // fraction.
         numerator += denominator;
         reduce();
         return *this;
