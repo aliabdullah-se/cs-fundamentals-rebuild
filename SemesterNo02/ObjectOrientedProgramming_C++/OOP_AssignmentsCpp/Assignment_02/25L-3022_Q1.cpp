@@ -167,6 +167,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
 
     Rational &operator/=(const Rational &other)
     {
+        // Self-division aliases other.numerator. The assignment below changes the value read
+        // by the following line.
         numerator = ((numerator * other.denominator));
         denominator = ((denominator * other.numerator));
         reduce();
