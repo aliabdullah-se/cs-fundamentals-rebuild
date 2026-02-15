@@ -147,6 +147,8 @@ public:
         rev.str = new char[length + 1];
         for (int i = 0; i < length; i++)
         {
+            // Start at length minus one to skip the original terminator when reversing the
+            // bytes.
             *(rev.str + i) = *(str + (length - 1 - i));
         }
         *(rev.str + length) = '\0';
