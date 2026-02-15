@@ -41,6 +41,8 @@ int main()
     for (int row = 0; row < rows; ++row)
     {
         cout << "Enter " << cols << " values for row " << row << ": ";
+        // The reference writes each input directly into its cell. A loop variable copied by
+        // value would leave the row full of zeros.
         for (int &value : warehouse[row])
         {
             if (!(cin >> value))
