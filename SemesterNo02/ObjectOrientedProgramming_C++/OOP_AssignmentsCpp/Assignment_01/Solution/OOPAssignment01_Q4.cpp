@@ -79,6 +79,8 @@ string **CreateDynamicArray(char *ws)
             *(*(dictionary + row) + colIndex) = currentWord;
 
             row++;
+            // Skip the hash itself so the next search key starts with the first character of
+            // the new row.
             start = i + 1;
         }
     }
