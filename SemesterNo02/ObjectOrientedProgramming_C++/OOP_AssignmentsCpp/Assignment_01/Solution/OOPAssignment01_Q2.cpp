@@ -211,6 +211,8 @@ void addAttribute(string ***cartPtr, string id, string attrName, string attrValu
                 *(*(newCart + i) + j) = *(*(cart + i) + j);
             }
 
+            // The extra cell names the attribute in the header. Existing items start with an
+            // empty value for that attribute.
             if (i == 0)
             {
                 *(*(newCart + i) + g_cols) = attrName;
