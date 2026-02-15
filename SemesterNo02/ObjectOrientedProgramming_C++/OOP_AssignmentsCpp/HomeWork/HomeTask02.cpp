@@ -97,6 +97,8 @@ public:
 
     myArray &operator+=(const myArray &obj)
     {
+        // Mismatched lengths leave the entire left operand unchanged, including any prefix
+        // shared by both arrays.
         if (size == obj.size)
         {
             for (int i = 0; i < size; i++)
