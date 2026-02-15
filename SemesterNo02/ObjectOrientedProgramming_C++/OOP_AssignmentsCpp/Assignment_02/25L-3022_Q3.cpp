@@ -103,6 +103,8 @@ public:
         else
         {
             cout << "Invalid Date! Reset to: 01-01-2000" << endl;
+            // Invalid triples reset all three fields to the default date, even when only the
+            // day was invalid.
             day = 1;
             month = 1;
             year = 2000;
