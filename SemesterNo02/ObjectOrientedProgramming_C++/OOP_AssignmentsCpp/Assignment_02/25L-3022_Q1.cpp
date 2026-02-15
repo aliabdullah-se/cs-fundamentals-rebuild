@@ -218,6 +218,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
 
     Rational operator++(int)
     {
+        // Postfix increment returns the fraction as it was before the change, so the result
+        // needs independent storage.
         Rational temp(numerator, denominator);
         numerator += denominator;
         reduce();
