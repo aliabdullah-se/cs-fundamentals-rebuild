@@ -111,6 +111,8 @@ public:
         {
             if (*(str + i) >= 'a' && *(str + i) <= 'z')
             {
+                // The offset of 32 assumes the ASCII spacing between lowercase and uppercase
+                // letters.
                 *(str + i) = *(str + i) - 32;
             }
         }
