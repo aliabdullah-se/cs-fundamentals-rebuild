@@ -227,6 +227,8 @@ public:
             if (*(str + i) > *(other.str + i))
                 return false;
         }
+        // After a matching prefix, the shorter string sorts first and two equal lengths imply
+        // equality.
         return length < other.length;
     }
 
