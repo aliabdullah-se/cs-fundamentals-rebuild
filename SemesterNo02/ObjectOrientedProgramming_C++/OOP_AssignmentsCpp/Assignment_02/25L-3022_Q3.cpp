@@ -46,6 +46,8 @@ private:
     long long toTotalDays() const
     {
         long long total = daysBeforeYear(year) + day - 1;
+        // Count only complete months. The partial month is already included in the initial day
+        // offset.
         for (int m = 1; m < month; ++m)
             total += daysInMonth(m, year);
         return total;
