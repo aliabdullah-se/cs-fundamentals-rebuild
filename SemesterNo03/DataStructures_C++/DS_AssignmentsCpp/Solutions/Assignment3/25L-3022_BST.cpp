@@ -101,6 +101,8 @@ private:
     void printRange(Node* node, int start, int end, bool& printed) const {
         if (node == nullptr) return;
 
+        // When this departure is at the lower bound, all earlier departures fall outside the
+        // window. The current record still qualifies.
         if (node->departureTime > start)
             printRange(node->left, start, end, printed);
 
