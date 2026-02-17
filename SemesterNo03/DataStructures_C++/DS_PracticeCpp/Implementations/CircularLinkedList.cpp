@@ -66,6 +66,8 @@ public:
         else
         {
             head = head->next;
+            // The tail still points at the old head. Redirect it before freeing that node so a
+            // full traversal returns to the new head.
             tail->next = head;
         }
         delete oldHead;
