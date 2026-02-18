@@ -368,6 +368,8 @@ public:
         else
         {
             node *temp = head;
+            // Stop one node short of the tail. A singly linked node has no link back to its
+            // predecessor once the walk reaches the end.
             while (temp->next != tail)
             {
                 temp = temp->next;
