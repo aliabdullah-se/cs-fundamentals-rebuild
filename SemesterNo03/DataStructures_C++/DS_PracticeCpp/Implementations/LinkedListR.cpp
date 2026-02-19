@@ -54,6 +54,8 @@ public:
             return;
         }
 
+        // This variant scans from the head on each append. Repeating it n times costs
+        // quadratic time even though Push_Back can use tail directly.
         Node *last = head;
         while (last->next != nullptr)
             last = last->next;
