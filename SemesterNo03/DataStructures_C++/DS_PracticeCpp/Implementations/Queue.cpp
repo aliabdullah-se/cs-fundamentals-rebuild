@@ -251,6 +251,8 @@ public:
             cerr << "Queue UnderFlow" << endl;
             return;
         }
+        // The last node belongs to both endpoints. Leaving rear set would let the next enqueue
+        // follow a freed pointer.
         if (front == rear)
         {
             delete front;
