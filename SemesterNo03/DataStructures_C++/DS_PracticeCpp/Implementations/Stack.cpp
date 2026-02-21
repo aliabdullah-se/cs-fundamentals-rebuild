@@ -21,6 +21,8 @@ public:
 
     std::optional<int> peek() const
     {
+        // Every int, including zero and negative values, is a valid element. An empty optional
+        // keeps absence distinct from the stored values.
         if (count == 0)
             return std::nullopt;
         return elements[count - 1];
