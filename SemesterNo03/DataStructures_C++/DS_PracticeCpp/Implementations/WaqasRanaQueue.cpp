@@ -34,7 +34,8 @@ class Queue{
         {
             front = 0;
         }
-        // Wrap the rear back to slot zero after the last array position.
+        // Wrapping the index lets new items reuse slots freed at the front. The count check
+        // above prevents overwriting a live item.
         rear = (rear+1)%size;
 		arr[rear] = data;
         count++;
