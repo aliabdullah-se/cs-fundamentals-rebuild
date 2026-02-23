@@ -30,6 +30,8 @@ public:
 
     void pushBack(int value)
     {
+        // Save the old tail as the new node's predecessor before replacing tail. An empty
+        // deque also needs its head set to this node.
         Node *back = new Node{value, tail, nullptr};
         if (tail != nullptr)
             tail->next = back;
