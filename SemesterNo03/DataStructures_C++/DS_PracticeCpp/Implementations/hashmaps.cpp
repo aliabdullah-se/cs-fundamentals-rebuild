@@ -22,6 +22,8 @@ public:
     void insertOrAssign(const std::string &key, int value)
     {
         auto &bucket = buckets[bucketFor(key)];
+        // Different keys can share a bucket. Compare the complete key before deciding whether
+        // to update a value or append another entry.
         for (auto &entry : bucket)
         {
             if (entry.first == key)
