@@ -26,6 +26,8 @@ public:
 
     bool operator==(const Iterator &other) const
     {
+        // Two nodes can store the same value at different positions. Comparing addresses also
+        // lets two end iterators compare equal without dereferencing them.
         return ptr == other.ptr;
     }
 
