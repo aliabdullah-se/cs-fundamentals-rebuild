@@ -48,6 +48,8 @@ public:
     // goBack() - pop the current page off the history and delete its node;
     // the page now on top becomes the current page
     void goBack() {
+        // The top is the current page. Going back requires a second entry to become current
+        // after the pop.
         if (top == nullptr || top->next == nullptr) {
             cout << " No previous page to go back to." << endl;
             return;
