@@ -218,6 +218,8 @@ int evaluatePostfix(const string &exp)
         }
         else if (ch == '+' || ch == '-' || ch == '*' || ch == '/')
         {
+            // The first pop yields the right operand. For example, 8 2 / must evaluate to 8 /
+            // 2 even though 2 comes off first.
             int b = st.top();
             st.pop(); // second operand
             int a = st.top();
