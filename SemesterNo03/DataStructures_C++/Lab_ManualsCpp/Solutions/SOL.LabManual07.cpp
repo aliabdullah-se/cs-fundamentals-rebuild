@@ -126,6 +126,8 @@ public:
             Node* successorParent = current;
             Node* successor = current->right;
 
+            // The leftmost node of the right subtree has no left child. After copying its
+            // value, only a possible right child needs reconnecting.
             while (successor->left != NULL) {
                 successorParent = successor;
                 successor = successor->left;
