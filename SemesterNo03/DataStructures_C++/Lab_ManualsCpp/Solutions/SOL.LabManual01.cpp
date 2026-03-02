@@ -20,6 +20,8 @@ void swapRows(T **grid, int *rowSizes, int r1, int r2)
     grid[r1] = grid[r2];
     grid[r2] = temp;
 
+    // Move the length with its row. Leaving it at the old index could make a later traversal
+    // run past the shorter allocation.
     int tempSize = rowSizes[r1];
     rowSizes[r1] = rowSizes[r2];
     rowSizes[r2] = tempSize;
