@@ -49,6 +49,7 @@ private:
     Node* minimumNode(Node* node) const {
         if (node == nullptr)
             return nullptr;
+        // Following left links in a nonempty subtree finds its earliest remaining departure.
         while (node->left != nullptr)
             node = node->left;
         return node;
