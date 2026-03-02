@@ -65,6 +65,8 @@ private:
         } else {
             removed = true;
 
+            // The right link is also the correct replacement for a leaf, where both links are
+            // null.
             if (node->left == nullptr) {
                 Node* replacement = node->right;
                 delete node;
