@@ -150,6 +150,8 @@ public:
     {
         if (paraNumber >= 1 && paraNumber <= 30)
         {
+            // Convert the public range 1 through 30 to indices 0 through 29. Repeating a
+            // completion leaves the flag set.
             paraCompleted[paraNumber - 1] = true;
         }
     }
