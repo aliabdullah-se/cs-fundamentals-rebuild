@@ -103,6 +103,7 @@ public:
     {
         if (initialized)
         {
+            // Release individual levels before freeing the table that holds their addresses.
             for (int i = 0; i < levels; i++)
                 delete[] grid[i];
             delete[] grid;
