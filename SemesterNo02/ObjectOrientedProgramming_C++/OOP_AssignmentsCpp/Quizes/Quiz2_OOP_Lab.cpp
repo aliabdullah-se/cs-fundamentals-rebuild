@@ -158,6 +158,8 @@ public:
     {
         int completedCount = 0;
         cout << "Paras Completed: ";
+        // Count the flags on demand so repeated completion calls cannot inflate the displayed
+        // progress.
         for (int i = 0; i < 30; i++)
         {
             if (paraCompleted[i])
