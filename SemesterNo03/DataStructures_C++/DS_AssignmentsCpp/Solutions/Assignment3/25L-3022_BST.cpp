@@ -76,6 +76,8 @@ private:
                 return replacement;
             }
 
+            // Move the whole successor record together so the destination and remaining seats
+            // still match its time.
             Node* successor = minimumNode(node->right);
             node->departureTime = successor->departureTime;
             node->destination = successor->destination;
