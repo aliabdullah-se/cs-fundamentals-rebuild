@@ -384,6 +384,8 @@ private:
         for (int i = 0; i < count; i++)
         {
             newData[i] = data[i];
+            // Count only elements relocated during growth. The assignment of the new item in
+            // push_back is separate.
             copyCount++;
         }
         delete[] data;
