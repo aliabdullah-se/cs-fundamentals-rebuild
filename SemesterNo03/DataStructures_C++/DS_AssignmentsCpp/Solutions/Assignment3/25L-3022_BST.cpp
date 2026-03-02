@@ -288,6 +288,8 @@ public:
         } else if (count > trip->seatsAvailable) {
             cout << "Rejected: not enough seats available; record unchanged.\n";
         } else {
+            // Boarding the last available passenger leaves a scheduled departure with zero
+            // seats.
             trip->seatsAvailable -= count;
             cout << "Passengers boarded. Seats remaining: " << trip->seatsAvailable << ".\n";
         }
