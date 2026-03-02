@@ -209,6 +209,7 @@ public:
             cout << "Rejected: original departure does not exist.\n";
             return;
         }
+        // Check for an unchanged time first so the trip cannot conflict with its own slot.
         if (oldTime == newTime) {
             cout << "Departure already has that time; no change needed.\n";
             return;
