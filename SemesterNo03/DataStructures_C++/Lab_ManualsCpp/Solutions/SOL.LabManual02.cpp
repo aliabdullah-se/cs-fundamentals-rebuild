@@ -90,6 +90,8 @@ public:
             cout << "Compartment " << id << " detached." << endl;
             return;
         }
+        // Keep prev one step behind curr so a successful search can unlink the node without
+        // scanning again.
         Compartment *prev = head;
         Compartment *curr = head->next;
         while (curr != nullptr && curr->id != id)
