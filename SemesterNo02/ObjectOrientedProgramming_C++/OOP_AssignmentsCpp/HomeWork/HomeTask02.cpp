@@ -20,6 +20,8 @@ public:
         if (size < 0)
             throw invalid_argument("Array size cannot be negative");
         this->size = size;
+        // The empty initializer sets every integer to zero, including elements the caller
+        // never assigns.
         ptr = new int[size]{};
     }
 
