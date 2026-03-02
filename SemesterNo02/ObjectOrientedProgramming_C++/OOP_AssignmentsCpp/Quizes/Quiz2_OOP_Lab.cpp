@@ -108,6 +108,8 @@ public:
         }
 
         reciter = obj.reciter;
+        // Copies increase the construction count too. Destruction frees strings but never
+        // decreases this counter.
         totalMembers++;
     }
 
