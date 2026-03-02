@@ -436,6 +436,8 @@ public:
             cout << "Invalid index!" << endl;
             return;
         }
+        // Move items toward lower indices so each source is read before the following shift
+        // can overwrite it.
         for (int i = index; i < count - 1; i++)
             data[i] = data[i + 1];
         count--;
