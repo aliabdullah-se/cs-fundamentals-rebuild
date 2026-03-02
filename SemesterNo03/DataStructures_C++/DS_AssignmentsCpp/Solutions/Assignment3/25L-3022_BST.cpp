@@ -130,6 +130,7 @@ private:
     }
 
     static bool validTime(int time) {
+        // Times are minutes since midnight. The final valid minute is 23 * 60 + 59.
         return time >= 0 && time <= 1439;
     }
 
