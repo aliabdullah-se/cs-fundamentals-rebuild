@@ -261,6 +261,8 @@ public:
             cout << "Invalid time range: times must be from 0 to 1439.\n";
             return;
         }
+        // The range covers one day. An end earlier than the start does not wrap through
+        // midnight.
         if (start > end) {
             cout << "Reversed interval: start must not exceed end.\n";
             return;
