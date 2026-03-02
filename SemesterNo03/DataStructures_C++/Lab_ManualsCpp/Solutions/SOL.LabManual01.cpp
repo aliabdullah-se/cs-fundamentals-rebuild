@@ -139,6 +139,8 @@ public:
 
             slotCount[i] = s;
             grid[i] = new T[s];
+            // Initialize each new slot to zero hours so a report can run before the first
+            // occupancy update.
             for (int j = 0; j < s; j++)
                 grid[i][j] = 0;
         }
