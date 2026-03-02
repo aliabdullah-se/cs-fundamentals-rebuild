@@ -172,6 +172,8 @@ public:
             cout << "One or both compartments not found." << endl;
             return;
         }
+        // Swap the ID and cargo as a pair. The physical links stay unchanged even for adjacent
+        // compartments.
         int tempId = first->id;
         string tempCargo = first->cargo;
 
