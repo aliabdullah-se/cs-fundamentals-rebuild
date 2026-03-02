@@ -29,6 +29,8 @@ bool contains_word(const char *text, const char *word)
     int textLen = custom_strlen(text);
     int wordLen = custom_strlen(word);
 
+    // Include the final possible start position so a match ending at the text terminator is
+    // not skipped.
     for (int i = 0; i <= textLen - wordLen; i++)
     {
         int j;
