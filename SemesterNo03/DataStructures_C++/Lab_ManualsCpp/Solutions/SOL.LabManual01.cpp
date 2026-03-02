@@ -81,6 +81,7 @@ private:
     int *slotCount;
     int levels;
     bool initialized;
+    // The const reports can record their work here without changing any parking hours.
     mutable long opCount;
 
 public:
