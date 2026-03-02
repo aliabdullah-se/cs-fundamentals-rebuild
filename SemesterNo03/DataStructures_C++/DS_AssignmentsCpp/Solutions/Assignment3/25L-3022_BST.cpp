@@ -218,6 +218,8 @@ public:
             return;
         }
 
+        // Copy these fields before deletion. The node may be freed or overwritten by a
+        // successor record.
         string destination = existing->destination;
         int seats = existing->seatsAvailable;
 
