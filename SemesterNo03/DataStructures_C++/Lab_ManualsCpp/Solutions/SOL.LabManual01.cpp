@@ -379,6 +379,8 @@ private:
     // and the AMORTIZED cost per push_back is O(1).
     void grow()
     {
+        // Doubling an empty allocation would keep its capacity at zero. Reserve one slot for
+        // the first append.
         int newCap = (cap == 0) ? 1 : cap * 2;
         T *newData = new T[newCap];
         for (int i = 0; i < count; i++)
