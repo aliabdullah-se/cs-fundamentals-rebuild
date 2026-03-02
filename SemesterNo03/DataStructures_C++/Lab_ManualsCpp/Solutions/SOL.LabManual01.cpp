@@ -288,6 +288,8 @@ Therefore, Big-O = O(n).
                 levelSum += grid[i][j];
             double avg = (double)levelSum / slotCount[i];
 
+            // Equality counts as meeting the target. Only levels strictly below it appear in
+            // this report.
             if (avg < threshold)
             {
                 cout << "  Level " << (i + 1) << " average: " << avg << endl;
