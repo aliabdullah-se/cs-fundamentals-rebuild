@@ -248,6 +248,8 @@ Therefore, Big-O = O(n).
         {
             for (int j = 0; j < slotCount[i]; j++)
             {
+                // Strict comparisons preserve the first location encountered when several
+                // slots share an extreme value.
                 if (grid[i][j] > maxVal)
                 {
                     maxVal = grid[i][j];
