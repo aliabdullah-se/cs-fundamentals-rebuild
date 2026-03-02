@@ -140,6 +140,7 @@ public:
         destroy(root);
     }
 
+    // A shallow copy would leave two schedules responsible for destroying the same nodes.
     ShuttleBST(const ShuttleBST&) = delete;
     ShuttleBST& operator=(const ShuttleBST&) = delete;
 
