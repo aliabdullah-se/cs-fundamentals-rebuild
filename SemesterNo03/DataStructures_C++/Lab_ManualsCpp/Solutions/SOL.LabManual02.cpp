@@ -190,6 +190,8 @@ public:
         Compartment *temp = head;
         while (temp != nullptr)
         {
+            // Save the successor before deletion so the next iteration never reads a freed
+            // compartment.
             Compartment *next = temp->next;
             delete temp;
             temp = next;
