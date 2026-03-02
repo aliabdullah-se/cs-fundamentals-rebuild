@@ -124,6 +124,7 @@ private:
     void destroy(Node* node) {
         if (node == nullptr)
             return;
+        // Both child links must remain readable until their subtrees have been released.
         destroy(node->left);
         destroy(node->right);
         delete node;
