@@ -56,6 +56,7 @@ private:
 
 public:
     static int totalMembers;
+    // Progress belongs to the whole team. Every member sees updates to the same thirty flags.
     static bool paraCompleted[30];
 
     TeamMember()
