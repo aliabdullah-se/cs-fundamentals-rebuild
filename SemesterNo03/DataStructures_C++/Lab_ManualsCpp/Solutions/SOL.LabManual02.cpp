@@ -140,6 +140,8 @@ public:
     void countCompartments()
     {
         int count = 0;
+        // Count the reachable compartments on demand. No cached length needs updating on
+        // insertion or removal.
         Compartment *temp = head;
         while (temp != nullptr)
         {
