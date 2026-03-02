@@ -102,6 +102,8 @@ public:
             cout << "Compartment " << id << " not found." << endl;
             return;
         }
+        // Bypass the compartment while its successor is still readable. The same assignment
+        // handles the tail.
         prev->next = curr->next;
         delete curr;
         cout << "Compartment " << id << " detached." << endl;
