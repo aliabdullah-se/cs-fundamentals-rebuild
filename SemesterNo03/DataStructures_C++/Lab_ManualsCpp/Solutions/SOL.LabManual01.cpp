@@ -241,6 +241,8 @@ Therefore, Big-O = O(n).
             return;
         }
 
+        // Every configured level has at least one slot. Seeding both extremes from the first
+        // entry avoids artificial limits.
         T maxVal = grid[0][0], minVal = grid[0][0];
         int maxLvl = 1, maxSlot = 1, minLvl = 1, minSlot = 1;
 
