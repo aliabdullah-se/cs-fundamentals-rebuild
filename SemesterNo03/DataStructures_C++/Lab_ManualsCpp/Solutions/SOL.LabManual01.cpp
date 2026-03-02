@@ -224,6 +224,7 @@ Therefore, Big-O = O(n).
     {
         for (int i = 0; i < levels; i++)
         {
+            // Reset the sum per level because each row has its own denominator.
             T levelSum = 0;
             for (int j = 0; j < slotCount[i]; j++)
                 levelSum += grid[i][j];
