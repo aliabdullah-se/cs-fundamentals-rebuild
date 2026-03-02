@@ -135,6 +135,8 @@ public:
         role = new char[custom_strlen(r) + 1];
         custom_strcpy(role, r);
 
+        // Recalculate the cached flag after changing the role so moving out of a reciter role
+        // clears it as well.
         if (contains_word(role, "reciter"))
         {
             reciter = true;
