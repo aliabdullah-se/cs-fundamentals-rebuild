@@ -424,6 +424,8 @@ public:
         if (index < 0 || index >= count)
         {
             cout << "Index out of range! Returning first element." << endl;
+            // This fallback aliases the first element. A caller writing through an invalid
+            // index can overwrite that element.
             return data[0];
         }
         return data[index];
