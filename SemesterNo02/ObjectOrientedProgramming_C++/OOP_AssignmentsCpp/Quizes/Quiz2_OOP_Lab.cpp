@@ -39,6 +39,8 @@ bool contains_word(const char *text, const char *word)
                 break;
             }
         }
+        // An empty search word also reaches this branch because the inner comparison loop
+        // performs zero iterations.
         if (j == wordLen)
         {
             return true;
