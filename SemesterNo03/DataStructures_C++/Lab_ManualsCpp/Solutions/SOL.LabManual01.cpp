@@ -549,6 +549,8 @@ public:
                 cout << "Invalid level!" << endl;
         } while (lvl < 1 || lvl > levels);
 
+        // A displayed level of one selects row zero. Keep indexing internal to the grid after
+        // conversion.
         int idx = lvl - 1;
         cout << "Enter occupancy hours for each slot on Level " << lvl << ":" << endl;
         for (int j = 0; j < grid[idx].size(); j++)
