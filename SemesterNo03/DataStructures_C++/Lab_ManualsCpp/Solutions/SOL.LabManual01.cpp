@@ -632,6 +632,8 @@ public:
                 cout << "Invalid! Hours must be 0-24." << endl;
         } while (hours < 0 || hours > 24);
 
+        // Growing a dynamic row can relocate that level's storage while leaving every other
+        // level untouched.
         grid[lvl - 1].push_back(hours);
         cout << "Slot added to Level " << lvl << ". New slot count: "
              << grid[lvl - 1].size() << endl;
