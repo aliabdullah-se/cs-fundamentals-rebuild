@@ -81,6 +81,8 @@ private:
             node->destination = successor->destination;
             node->seatsAvailable = successor->seatsAvailable;
 
+            // The requested departure has already been found. Keep the internal successor
+            // deletion separate from that result.
             bool successorRemoved = false;
             node->right = deleteNode(node->right, successor->departureTime, successorRemoved);
         }
