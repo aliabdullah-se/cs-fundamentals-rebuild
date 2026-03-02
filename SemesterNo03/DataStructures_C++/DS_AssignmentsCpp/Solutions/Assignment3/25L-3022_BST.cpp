@@ -242,6 +242,8 @@ public:
         Node* candidate = nullptr;
 
         while (current != nullptr) {
+            // Keep the best later departure while looking left for a closer one. Equality
+            // cannot satisfy a strict after query.
             if (current->departureTime > time) {
                 candidate = current;
                 current = current->left;
