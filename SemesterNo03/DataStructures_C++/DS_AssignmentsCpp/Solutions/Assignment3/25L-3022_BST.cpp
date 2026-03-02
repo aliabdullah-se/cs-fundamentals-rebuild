@@ -266,6 +266,8 @@ public:
             return;
         }
 
+        // A nonempty schedule can have no departures in this interval. Only a matching visit
+        // sets the flag.
         bool printed = false;
         printRange(root, start, end, printed);
         if (!printed)
