@@ -39,6 +39,8 @@ public:
 
     myArray(const myArray &obj)
     {
+        // Each copy owns its own buffer so writes through one subscript cannot affect the
+        // other array.
         size = obj.size;
         ptr = new int[size];
         for (int i = 0; i < size; i++)
