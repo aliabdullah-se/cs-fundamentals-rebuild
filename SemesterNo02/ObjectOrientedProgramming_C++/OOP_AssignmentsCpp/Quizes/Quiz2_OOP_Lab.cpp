@@ -87,6 +87,8 @@ public:
 
     TeamMember(const TeamMember &obj)
     {
+        // An unnamed default member can be copied without passing a null pointer to the length
+        // helper.
         if (obj.memberName != nullptr)
         {
             memberName = new char[custom_strlen(obj.memberName) + 1];
