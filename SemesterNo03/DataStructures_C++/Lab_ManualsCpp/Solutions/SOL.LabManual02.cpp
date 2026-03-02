@@ -162,6 +162,7 @@ public:
         {
             first = first->next;
         }
+        // The second ID can precede the first, so restart the search at the head.
         Compartment *second = head;
         while (second != nullptr && second->id != id2)
         {
