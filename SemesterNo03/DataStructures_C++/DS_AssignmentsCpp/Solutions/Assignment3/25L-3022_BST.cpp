@@ -31,6 +31,8 @@ private:
         } else if (time > node->departureTime) {
             node->right = insertNode(node->right, time, destination, seats, inserted);
         } else {
+            // Departure time alone identifies a slot. A different destination cannot reuse an
+            // occupied minute.
             inserted = false;
         }
         return node;
