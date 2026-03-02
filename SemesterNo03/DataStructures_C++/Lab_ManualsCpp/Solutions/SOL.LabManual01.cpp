@@ -586,6 +586,8 @@ public:
     {
         T sum = 0;
         for (int i = 0; i < levels; i++)
+            // Spare capacity is not a parking slot. Summing to size includes only the slots
+            // added to each row.
             for (int j = 0; j < grid[i].size(); j++)
                 sum += grid[i].at(j);
         return sum;
