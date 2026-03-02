@@ -168,6 +168,8 @@ public:
         }
 
         bool inserted = false;
+        // Capture a new root here because an empty schedule has no parent link for its first
+        // departure.
         root = insertNode(root, time, destination, seats, inserted);
         if (inserted)
             cout << "Departure inserted successfully.\n";
