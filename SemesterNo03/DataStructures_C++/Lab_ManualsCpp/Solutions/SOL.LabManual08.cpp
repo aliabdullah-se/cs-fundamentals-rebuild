@@ -214,6 +214,8 @@ private:
         if (node == nullptr) return;
 
         if (low < node->data) listInRange(node->left, low, high);
+        // Ruling out values below low and above high includes both endpoints without requiring
+        // T to define a separate equality operator.
         if (!(node->data < low) && !(high < node->data)) cout << node->data << " ";
         if (node->data < high) listInRange(node->right, low, high);
     }
