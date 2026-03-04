@@ -96,6 +96,8 @@ public:
         for (int i = 0; i < n; i++)
             arr[i] = arr_in[i];
         currSize = n;
+        // Leaves already satisfy the heap property. Visiting parents in reverse order ensures
+        // each child subtree is a heap before its parent is repaired.
         for (int i = parent(n - 1); i >= 0; i--)
             heapifyDown(i);
     }
