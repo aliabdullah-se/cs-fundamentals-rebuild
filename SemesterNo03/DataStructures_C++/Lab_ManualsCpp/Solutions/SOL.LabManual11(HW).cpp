@@ -94,6 +94,8 @@ bool findPair(const int prices[], int n, int voucher, int& first, int& second) {
 
     IntMap map(n);
     for (int j = 0; j < n; j++) {
+        // Compute the difference in long long before checking its range. An out-of-range
+        // complement cannot match any int in the map.
         const long long need = 1LL * voucher - prices[j];
         int i;
         if (need >= numeric_limits<int>::min() && need <= numeric_limits<int>::max() &&
