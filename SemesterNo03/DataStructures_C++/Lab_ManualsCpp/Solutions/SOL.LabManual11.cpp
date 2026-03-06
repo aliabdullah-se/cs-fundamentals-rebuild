@@ -158,6 +158,8 @@ public:
         int home = hashFunc(plate);
         for (int i = 0; i < capacity; i++) {
             int index = probe(home, i);
+            // Only a never-used slot ends the search. A car displaced by a collision may still
+            // be farther along the probe sequence after another car leaves.
             if (slots[index].state == EMPTY)
                 return -1;
             if (slots[index].state == OCCUPIED && slots[index].plate == plate)
