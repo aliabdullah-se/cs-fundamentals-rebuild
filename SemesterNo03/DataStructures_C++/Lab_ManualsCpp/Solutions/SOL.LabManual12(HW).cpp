@@ -150,6 +150,8 @@ public:
 		for (int i = 0; i < n; i++)
 			visited[i] = false;
 
+		// Each cable works in both directions. If every computer is reachable from computer
+		// zero, any pair can communicate through it.
 		markDFS(0, visited);
 
 		bool all = true;
