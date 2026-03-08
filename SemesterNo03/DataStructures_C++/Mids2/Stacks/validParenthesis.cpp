@@ -28,6 +28,8 @@ bool hasBalancedBrackets(const std::string &text)
             break;
         }
     }
+    // A prefix such as "([]" has no mismatched closing bracket, but the stack still holds the
+    // missing ')'.
     return expected.empty();
 }
 
