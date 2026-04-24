@@ -86,6 +86,8 @@ public:
 
         while (current != nullptr) {
             if (current->cardNo == cardNo) {
+                // When the first node matches, the bucket itself holds the link that must be
+                // updated.
                 if (previous == nullptr)
                     table[index] = current->next;
                 else
