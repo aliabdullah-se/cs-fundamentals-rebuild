@@ -52,6 +52,8 @@ public:
             cout << " !! Stack Underflow !! No car to remove, lane is empty.\n";
             return "";
         }
+        // Save the top value before decrementing. The old slot falls outside the live stack
+        // and may be reused.
         string element = arr[top];
         top--;
         return element;
