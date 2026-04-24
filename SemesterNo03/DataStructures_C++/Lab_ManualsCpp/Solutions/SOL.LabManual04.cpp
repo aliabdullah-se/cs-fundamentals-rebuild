@@ -39,6 +39,8 @@ public:
                  << s << "\".\n";
             return;
         }
+        // The empty index is -1, so incrementing before the store puts the first car in slot
+        // zero.
         arr[++top] = s;
         cout << " Car \"" << s << "\" parked successfully at position "
              << top << ".\n";
