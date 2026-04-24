@@ -173,6 +173,7 @@ bool isBalanced(string exp)
         }
         else if (ch == ')' || ch == '}' || ch == ']')
         {
+            // A closing bracket with no pending opener cannot be repaired by any later input.
             if (st.empty())
                 return false; // closing with nothing open
 
