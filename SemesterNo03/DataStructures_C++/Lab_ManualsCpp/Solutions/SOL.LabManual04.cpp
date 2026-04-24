@@ -386,6 +386,8 @@ long long largestRectangleArea(const int arr[], int n)
             else
                 width = i - st.top() - 1;
 
+            // Widen the product before comparing areas so multiplying two int values cannot
+            // overflow first.
             maxArea = max(maxArea, 1LL * arr[topIndex] * width);
         }
     }
