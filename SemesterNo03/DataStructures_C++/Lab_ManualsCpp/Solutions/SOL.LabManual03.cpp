@@ -151,6 +151,8 @@ public:
 
         Node *newNode = new Node(song);
 
+        // The new tail goes between the old tail and head. Repair both directions before
+        // publishing it.
         newNode->next = Head;
         newNode->prev = Tail;
         Tail->next = newNode;
