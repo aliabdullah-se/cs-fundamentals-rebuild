@@ -188,6 +188,7 @@ public:
         Node *newNode = new Node(song);
         newNode->next = temp->next;
         newNode->prev = temp;
+        // Update the old successor's backward link while temp still points to that successor.
         temp->next->prev = newNode;
         temp->next = newNode;
 
