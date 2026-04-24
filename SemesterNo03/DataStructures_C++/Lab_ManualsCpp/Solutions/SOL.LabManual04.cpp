@@ -370,6 +370,8 @@ long long largestRectangleArea(const int arr[], int n)
 
     while (i < n)
     {
+        // Equal heights can remain together. A later pop of the earlier index can then cover
+        // the entire plateau.
         if (st.empty() || arr[st.top()] <= arr[i])
         {
             st.push(i);
