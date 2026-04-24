@@ -304,6 +304,8 @@ public:
 
     int getMin()
     {
+        // The empty result overlaps a valid minimum of -1. Use isEmpty when that distinction
+        // matters.
         if (minStack.empty())
         {
             cout << " !! Stack is empty !!\n";
