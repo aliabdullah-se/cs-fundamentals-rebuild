@@ -403,6 +403,8 @@ public:
 bool findPair(const int prices[], int n, int voucher, int& first, int& second) {
     IntMap map(2 * n + 1);
     for (int j = 0; j < n; j++) {
+        // This version computes the complement in int. Its inputs must keep voucher minus
+        // price within that range.
         int need = voucher - prices[j];
         int i;
         if (map.search(need, i)) {
