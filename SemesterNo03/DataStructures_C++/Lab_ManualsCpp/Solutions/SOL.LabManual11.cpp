@@ -234,6 +234,8 @@ struct VoteNode {
 
     VoteNode(const char* candidate) {
         strncpy(name, candidate, NAME_LENGTH - 1);
+        // A full-width source may leave strncpy without a terminator. Reserve the final byte
+        // for it.
         name[NAME_LENGTH - 1] = '\0';
         votes = 1;
         next = nullptr;
