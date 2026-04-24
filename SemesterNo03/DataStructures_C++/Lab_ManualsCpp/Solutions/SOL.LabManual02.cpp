@@ -46,6 +46,8 @@ public:
             cout << "Compartment " << id << " (" << cargo << ") attached at end." << endl;
             return;
         }
+        // This train stores only a head pointer. Attaching at the rear therefore requires a
+        // full walk.
         Compartment *temp = head;
         while (temp->next != nullptr)
         {
