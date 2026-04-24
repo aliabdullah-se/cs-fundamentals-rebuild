@@ -307,6 +307,8 @@ public:
         for (int i = 0; i < tableSize; i++) {
             VoteNode* current = table[i];
             while (current != nullptr) {
+                // On equal totals, lexical name order decides the winner independently of
+                // bucket traversal order.
                 if (current->votes > mostVotes ||
                     (current->votes == mostVotes && strcmp(current->name, bestName) < 0)) {
                     mostVotes = current->votes;
