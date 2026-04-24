@@ -126,6 +126,8 @@ public:
         {
             Head = newNode;
             Tail = newNode;
+            // A one-song ring must be traversable in either direction before any other node
+            // exists.
             newNode->next = newNode;
             newNode->prev = newNode;
         }
