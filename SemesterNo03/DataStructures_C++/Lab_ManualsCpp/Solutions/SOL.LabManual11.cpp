@@ -277,6 +277,8 @@ public:
         int index = hashFunc(name);
         VoteNode* current = table[index];
         while (current != nullptr) {
+            // The bucket only narrows the search. Compare complete names so candidates whose
+            // hashes collide keep separate totals.
             if (strcmp(current->name, name) == 0) {
                 current->votes++;
                 return;
