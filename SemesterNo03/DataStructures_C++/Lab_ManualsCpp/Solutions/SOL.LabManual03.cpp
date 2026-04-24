@@ -382,6 +382,8 @@ public:
 
         Node *temp = Head;
 
+        // Bound playback by the requested count so it can wrap several times or stop midway
+        // through a circuit.
         for (int i = 0; i < n; i++)
         {
             cout << temp->songInfo;
