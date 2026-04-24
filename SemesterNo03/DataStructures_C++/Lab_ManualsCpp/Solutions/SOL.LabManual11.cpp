@@ -283,6 +283,8 @@ public:
             }
             current = current->next;
         }
+        // A new node starts with one vote in its constructor. Only existing candidates need an
+        // increment.
         VoteNode* newNode = new VoteNode(name);
         newNode->next = table[index];
         table[index] = newNode;
