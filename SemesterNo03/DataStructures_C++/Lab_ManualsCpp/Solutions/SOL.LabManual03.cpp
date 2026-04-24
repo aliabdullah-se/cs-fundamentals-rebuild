@@ -162,6 +162,7 @@ public:
 
     void addASongAtSpecificPosition(int target, string song)
     {
+        // An empty playlist has just one insertion point regardless of the requested position.
         if (target <= 1 || Head == NULL)
         {
             addASongAtStart(song);
