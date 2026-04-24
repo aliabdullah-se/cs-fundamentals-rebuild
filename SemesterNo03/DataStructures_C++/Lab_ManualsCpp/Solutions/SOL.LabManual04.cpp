@@ -381,6 +381,8 @@ long long largestRectangleArea(const int arr[], int n)
             st.pop();
 
             int width;
+            // With no index left on the stack, the span begins at zero and stops immediately
+            // before i.
             if (st.empty())
                 width = i; // extends all the way left
             else
