@@ -377,6 +377,8 @@ long long largestRectangleArea(const int arr[], int n)
         }
         else
         {
+            // Leave i unchanged after popping. The same short bar can end several candidate
+            // rectangles.
             int topIndex = st.top();
             st.pop();
 
