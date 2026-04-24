@@ -376,6 +376,8 @@ public:
     void insert(int key, int value) {
         int index = hashFunc(key);
         MapNode* newNode = new MapNode(key, value);
+        // Linking at the head makes the newest index for a repeated price the first match on
+        // the next search.
         newNode->next = table[index];
         table[index] = newNode;
     }
