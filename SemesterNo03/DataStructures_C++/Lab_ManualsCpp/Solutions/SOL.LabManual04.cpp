@@ -288,6 +288,8 @@ public:
             cout << " !! Stack Underflow !!\n";
             return;
         }
+        // The two stacks have equal depth. Removing both top entries restores the minimum from
+        // before the last push.
         st.pop();
         minStack.pop();
     }
