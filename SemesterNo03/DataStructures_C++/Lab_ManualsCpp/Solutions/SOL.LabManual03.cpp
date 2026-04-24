@@ -469,6 +469,8 @@ public:
         Node *front = Head;
         Node *back = Tail;
 
+        // Each comparison covers two songs. An odd-length playlist needs no test for its
+        // center song.
         for (int i = 0; i < length / 2; i++)
         {
             if (front->songInfo != back->songInfo)
