@@ -264,6 +264,8 @@ public:
         Node *temp = Head;
         int position = 1;
 
+        // Stop at the tail even when the requested position is larger than the playlist.
+        // Another step would revisit the head.
         while (position < target && temp != Tail)
         {
             temp = temp->next;
