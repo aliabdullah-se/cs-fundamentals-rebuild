@@ -67,6 +67,8 @@ public:
     // Average O(1), worst O(n)
     bool insert(int cardNo, const char* name) {
         char oldName[NAME_LENGTH];
+        // Check the card number before allocating so duplicate registration cannot change the
+        // size or the current name.
         if (search(cardNo, oldName))
             return false;
 
