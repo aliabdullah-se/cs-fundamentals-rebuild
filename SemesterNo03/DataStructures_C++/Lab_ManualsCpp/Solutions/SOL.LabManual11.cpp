@@ -142,6 +142,8 @@ private:
     }
 
     int probe(int home, int i) const {
+        // Widen before squaring the probe count. Applying the modulus afterward cannot repair
+        // an overflowing int product.
         long long distance = quadratic ? 1LL * i * i : i;
         return (int)((home + distance) % capacity);
     }
