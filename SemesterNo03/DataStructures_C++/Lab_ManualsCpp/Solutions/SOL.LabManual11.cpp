@@ -202,6 +202,8 @@ public:
     }
 
     double loadFactor() const {
+        // Count parked vehicles only. A deleted slot can lengthen a search without increasing
+        // this ratio.
         return (double)count / capacity;
     }
 
