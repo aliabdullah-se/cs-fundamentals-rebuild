@@ -82,6 +82,8 @@ public:
             cout << "Train is empty." << endl;
             return;
         }
+        // The head has no predecessor. Moving the entry point also handles detaching the only
+        // compartment.
         if (head->id == id)
         {
             Compartment *toDelete = head;
