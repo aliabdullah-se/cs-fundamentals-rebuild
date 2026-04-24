@@ -413,6 +413,8 @@ public:
                     inner->prev->next = inner->next;
                     inner->next->prev = inner->prev;
 
+                    // If the last song was a duplicate, the surviving predecessor becomes the
+                    // new reverse traversal anchor.
                     if (inner == Tail)
                         Tail = inner->prev;
 
