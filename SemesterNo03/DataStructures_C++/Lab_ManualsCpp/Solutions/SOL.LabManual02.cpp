@@ -31,6 +31,8 @@ public:
     void attachAtStart(int id, string cargo)
     {
         Compartment *newComp = new Compartment(id, cargo);
+        // Preserve the old first compartment as the new node's successor, even when the train
+        // was empty.
         newComp->next = head;
         head = newComp;
         cout << "Compartment " << id << " (" << cargo << ") attached at start." << endl;
