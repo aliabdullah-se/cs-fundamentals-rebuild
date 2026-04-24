@@ -177,6 +177,8 @@ bool isBalanced(string exp)
                 return false; // closing with nothing open
 
             char top = st.top();
+            // Only the innermost pending bracket may close here. Matching a deeper opener
+            // would allow crossed pairs such as ([)].
             if ((ch == ')' && top == '(') ||
                 (ch == ']' && top == '[') ||
                 (ch == '}' && top == '{'))
