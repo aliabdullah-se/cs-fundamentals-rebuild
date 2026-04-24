@@ -51,6 +51,8 @@ public:
 
         string &operator*()
         {
+            // Dereferencing returns the stored title by reference. Assigning through this
+            // iterator edits the playlist.
             return current->songInfo;
         }
 
