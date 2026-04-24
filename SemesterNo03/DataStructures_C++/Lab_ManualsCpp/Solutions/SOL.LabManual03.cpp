@@ -446,6 +446,8 @@ public:
             return;
         }
 
+        // The positions are one-based. The first song from the end has position length when
+        // counted from the head.
         int positionFromHead = length - n + 1;
         Node *temp = Head;
 
