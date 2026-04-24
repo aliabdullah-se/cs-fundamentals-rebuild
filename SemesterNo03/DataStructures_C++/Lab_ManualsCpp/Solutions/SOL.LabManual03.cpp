@@ -74,6 +74,8 @@ public:
 
         bool operator!=(const Iterator &other) const
         {
+            // The starting node and the endpoint share an address. The loop flag distinguishes
+            // them after one circuit.
             if (current == other.current && looped == other.looped)
                 return false;
             return true;
