@@ -56,6 +56,8 @@ public:
         Node* current = table[index];
         while (current != nullptr) {
             if (current->cardNo == cardNo) {
+                // The output buffer must hold a complete stored name, including its
+                // terminating null byte.
                 strcpy(name, current->name);
                 return true;
             }
