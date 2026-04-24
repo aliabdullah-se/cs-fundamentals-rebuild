@@ -148,6 +148,8 @@ private:
 
 public:
     ParkingLot(int size, bool useQuadratic = false) {
+        // The minimum capacity also keeps both the bucket modulus and the load-factor divisor
+        // nonzero.
         capacity = size > 0 ? size : 1;
         count = 0;
         quadratic = useQuadratic;
