@@ -205,6 +205,8 @@ public:
 
         Node *toDelete = Head;
 
+        // Deleting a lone song must clear both endpoints because its own links lead back to
+        // it.
         if (Head == Tail)
         {
             Head = NULL;
