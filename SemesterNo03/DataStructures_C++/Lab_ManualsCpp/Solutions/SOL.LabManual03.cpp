@@ -92,6 +92,8 @@ public:
 
     Iterator rbegin()
     {
+        // Reverse traversal wraps at the tail, so it needs a different anchor from forward
+        // traversal.
         return Iterator(Tail, Tail, false);
     }
 
