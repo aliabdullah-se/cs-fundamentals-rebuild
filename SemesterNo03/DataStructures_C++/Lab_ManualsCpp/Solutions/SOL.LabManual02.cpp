@@ -68,6 +68,8 @@ public:
             cout << "Target compartment " << targetId << " not found." << endl;
             return;
         }
+        // Allocate after locating the target so an unknown ID cannot leave an unattached
+        // compartment.
         Compartment *newComp = new Compartment(newId, cargo);
         newComp->next = temp->next;
         temp->next = newComp;
