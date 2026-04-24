@@ -248,6 +248,8 @@ private:
     int hashFunc(const char* name) const {
         int h = 0;
         for (int i = 0; name[i] != '\0'; i++)
+            // Interpret each byte as unsigned so the contribution of a high-bit character is
+            // independent of plain char signedness.
             h = (h * 31 + (unsigned char)name[i]) % tableSize;
         return h;
     }
