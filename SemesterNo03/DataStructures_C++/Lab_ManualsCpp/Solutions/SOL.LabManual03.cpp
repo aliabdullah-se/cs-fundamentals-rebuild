@@ -406,6 +406,8 @@ public:
 
             while (inner != Head)
             {
+                // Cache the next candidate before deletion. Consecutive copies of a song must
+                // each be examined.
                 Node *nextInner = inner->next;
 
                 if (inner->songInfo == outer->songInfo)
