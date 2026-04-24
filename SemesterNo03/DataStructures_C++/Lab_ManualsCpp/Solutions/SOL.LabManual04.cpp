@@ -191,6 +191,8 @@ bool isBalanced(string exp)
         // any other character is ignored
     }
 
+    // Any remaining opening bracket still needs a closer, even if every closing bracket seen
+    // so far matched.
     return st.empty(); // balanced only if every opener was closed
 }
 
