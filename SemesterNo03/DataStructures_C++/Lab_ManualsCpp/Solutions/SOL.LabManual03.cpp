@@ -238,6 +238,8 @@ public:
         }
         else
         {
+            // Relink the new tail to the head in both directions so reverse playback wraps
+            // correctly.
             Tail = Tail->prev;
             Tail->next = Head;
             Head->prev = Tail;
