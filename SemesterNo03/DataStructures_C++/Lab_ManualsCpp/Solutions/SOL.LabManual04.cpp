@@ -87,6 +87,8 @@ public:
             return;
         }
         cout << " Cars in lane (top -> bottom): ";
+        // Traversing from the top shows cars in departure order while leaving the parking
+        // stack intact.
         for (int i = top; i >= 0; i--)
         {
             cout << arr[i] << " ";
