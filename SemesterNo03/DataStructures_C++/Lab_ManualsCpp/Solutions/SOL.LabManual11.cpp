@@ -297,6 +297,7 @@ public:
                 return current->votes;
             current = current->next;
         }
+        // A lookup for an unknown candidate returns zero without creating a ballot entry.
         return 0;
     }
 
