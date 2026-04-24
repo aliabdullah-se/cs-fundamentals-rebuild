@@ -282,6 +282,8 @@ public:
             return;
         }
 
+        // Both endpoint cases returned earlier. An interior removal only changes the two
+        // neighboring links.
         temp->prev->next = temp->next;
         temp->next->prev = temp->prev;
 
