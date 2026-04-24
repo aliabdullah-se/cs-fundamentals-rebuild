@@ -138,6 +138,7 @@ private:
     bool quadratic;
 
     int hashFunc(int plate) const {
+        // Normalize the remainder twice so negative plate numbers also map into the array.
         return ((plate % capacity) + capacity) % capacity;
     }
 
