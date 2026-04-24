@@ -310,6 +310,8 @@ public:
                 if (current->votes > mostVotes ||
                     (current->votes == mostVotes && strcmp(current->name, bestName) < 0)) {
                     mostVotes = current->votes;
+                    // The returned name belongs to the winning node. Copy it if it must
+                    // outlive the counter.
                     bestName = current->name;
                 }
                 current = current->next;
