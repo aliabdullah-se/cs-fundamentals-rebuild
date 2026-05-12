@@ -145,6 +145,8 @@ public:
         {
             if (cur->data == cur->next->data)
             {
+                // Keep cur fixed after deleting its neighbor. A run of three equal values
+                // needs two comparisons at the same node.
                 Node *dup = cur->next;
                 cur->next = dup->next;
                 delete dup;
