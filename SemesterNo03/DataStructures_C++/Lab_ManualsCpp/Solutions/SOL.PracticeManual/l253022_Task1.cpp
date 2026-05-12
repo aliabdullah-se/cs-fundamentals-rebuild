@@ -63,6 +63,8 @@ private:
             slow = slow->next;
             fast = fast->next->next;
         }
+        // Save the second head before cutting the link. The recursive calls must operate on
+        // disjoint chains.
         Node *second = slow->next;
         slow->next = nullptr;
         return second;
