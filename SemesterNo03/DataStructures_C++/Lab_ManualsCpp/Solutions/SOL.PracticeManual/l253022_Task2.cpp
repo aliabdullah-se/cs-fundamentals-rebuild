@@ -84,6 +84,8 @@ public:
 
     bool contains(int v) const
     {
+        // The list can be unsorted. Encountering a value above the target is no reason to stop
+        // the scan.
         for (Node *c = head; c; c = c->next)
             if (c->data == v)
                 return true;
