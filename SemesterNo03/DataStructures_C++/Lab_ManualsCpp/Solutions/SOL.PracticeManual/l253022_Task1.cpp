@@ -155,6 +155,8 @@ public:
                 cur = cur->next;
             }
         }
+        // Removing duplicates at the end can delete the original tail. The final retained node
+        // becomes the new append point.
         tail = cur;
     }
 
