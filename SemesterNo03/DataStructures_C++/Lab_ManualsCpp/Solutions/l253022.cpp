@@ -390,6 +390,8 @@ void josephusTask()
         for (int i = 0; i < skips; i++)
         {
             int person;
+            // Dequeue before re-enqueueing to make space even when the entire starting circle
+            // fills the array.
             circle.dequeue(person);
             circle.enqueue(person);
             cout << person;
