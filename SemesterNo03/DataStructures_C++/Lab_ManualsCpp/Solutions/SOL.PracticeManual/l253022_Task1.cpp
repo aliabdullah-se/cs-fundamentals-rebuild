@@ -86,6 +86,8 @@ private:
             }
             t = t->next;
         }
+        // One input is exhausted. The other suffix is already sorted and can be attached with
+        // one pointer change.
         t->next = a ? a : b;
         return dummy.next;
     }
