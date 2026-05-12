@@ -432,6 +432,8 @@ void reverseQueue(CircularQueue<int> &q)
         return;
     }
     int frontValue;
+    // Each recursive level holds one removed value. The call depth therefore grows with the
+    // original queue length.
     q.dequeue(frontValue);
     reverseQueue(q);
     q.enqueue(frontValue);
