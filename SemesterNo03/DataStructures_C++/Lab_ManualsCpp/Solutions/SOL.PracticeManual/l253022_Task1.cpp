@@ -74,6 +74,8 @@ private:
         Node *t = &dummy;
         while (a && b)
         {
+            // Taking equal keys from the left half first preserves their original order in the
+            // sorted list.
             if (a->data <= b->data)
             {
                 t->next = a;
