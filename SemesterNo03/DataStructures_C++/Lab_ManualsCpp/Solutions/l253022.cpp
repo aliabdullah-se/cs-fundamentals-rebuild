@@ -123,6 +123,8 @@ public:
     // gives the element sitting i places behind the front, handy for custom printing
     bool getAt(int i, T &value) const
     {
+        // Check against the number of live entries. A position inside the allocation can still
+        // hold a stale dequeued value.
         if (i < 0 || i >= count)
         {
             return false;
