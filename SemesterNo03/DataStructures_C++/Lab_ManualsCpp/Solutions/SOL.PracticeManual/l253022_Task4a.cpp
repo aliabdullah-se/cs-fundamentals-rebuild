@@ -88,6 +88,8 @@ public:
     // links the end of this list to an existing node, no new nodes are made
     void attachTo(Node *target)
     {
+        // An empty receiving list has no private prefix. Its first visible node is also the
+        // start of the borrowed suffix.
         if (!head)
             head = target;
         else
