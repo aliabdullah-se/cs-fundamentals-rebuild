@@ -372,6 +372,7 @@ void josephusTask()
     int round = 1;
     int eliminatedCount = 0;
 
+    // A one-person circle needs no elimination. The initial front is already the survivor.
     while (circle.getSize() > 1)
     {
         cout << "Round " << round << endl;
