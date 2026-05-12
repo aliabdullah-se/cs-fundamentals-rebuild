@@ -178,6 +178,8 @@ public:
 // Rebuild a separate result list by copying values from both inputs.
 void buildUnion(const LinkedList &a, const LinkedList &b, LinkedList &out)
 {
+    // The output must be a separate list. Clearing an aliased input here would erase its
+    // values before the copy.
     out.clear();
     for (Node *c = a.getHead(); c; c = c->next)
         out.append(c->data);
