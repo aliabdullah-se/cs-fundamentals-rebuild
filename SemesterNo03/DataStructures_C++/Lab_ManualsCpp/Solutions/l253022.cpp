@@ -90,6 +90,8 @@ public:
         {
             return false;
         }
+        // The next free slot is count steps from the front. With capacity five, front four and
+        // two entries, that slot is one.
         int rear = (frontIndex + count) % capacity;
         data[rear] = value;
         count++;
