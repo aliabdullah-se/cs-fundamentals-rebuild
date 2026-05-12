@@ -473,6 +473,8 @@ void binaryTask()
 
     // at most n + 1 strings are ever waiting, two extra slots keeps it safe
     CircularQueue<string> q(n + 2);
+    // Starting at one avoids leading zeros. Each later string represents exactly one positive
+    // integer.
     q.enqueue("1");
 
     cout << "[";
