@@ -106,6 +106,8 @@ public:
 
     void adopt(Node *h)
     {
+        // The incoming chain must be independent of the current nodes, which clear is about to
+        // destroy.
         clear();
         head = h;
         recount();
