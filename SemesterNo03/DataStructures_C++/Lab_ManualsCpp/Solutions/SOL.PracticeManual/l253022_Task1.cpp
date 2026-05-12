@@ -132,6 +132,8 @@ public:
     void sort()
     {
         head = mergeSort(head);
+        // Sorting relinks existing nodes, so the previous tail may now sit in the middle of
+        // the list.
         tail = head;
         while (tail && tail->next)
             tail = tail->next;
