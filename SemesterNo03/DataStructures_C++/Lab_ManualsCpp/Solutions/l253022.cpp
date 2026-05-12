@@ -476,6 +476,8 @@ void binaryTask()
     q.enqueue("1");
 
     cout << "[";
+    // FIFO order emits shorter strings first. Within one length, visiting the zero child first
+    // keeps numeric order.
     for (int i = 1; i <= n; i++)
     {
         string current;
