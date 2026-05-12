@@ -135,6 +135,8 @@ Node *spliceMerge(Node *a, Node *b)
     Node *t = &dummy;
     while (a && b)
     {
+        // Choose the first list on ties. Equal keys from both lists survive the splice in a
+        // predictable order.
         if (a->data <= b->data)
         {
             t->next = a;
