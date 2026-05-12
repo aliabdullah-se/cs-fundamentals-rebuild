@@ -103,6 +103,8 @@ public:
         {
             return false;
         }
+        // Copy the value out before moving the front so a failed assignment cannot consume a
+        // queue entry.
         removed = data[frontIndex];
         frontIndex = (frontIndex + 1) % capacity;
         count--;
