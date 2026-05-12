@@ -70,6 +70,8 @@ private:
 
     static Node *mergeSorted(Node *a, Node *b)
     {
+        // The sentinel handles either input supplying the first value. Only its next pointer
+        // escapes this function.
         Node dummy(0);
         Node *t = &dummy;
         while (a && b)
