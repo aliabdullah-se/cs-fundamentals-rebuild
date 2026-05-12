@@ -124,6 +124,8 @@ bool makeIntersection(LinkedList &a, LinkedList &b, int k)
     if (k < 1 || b.isJoined())
         return false;
     Node *kth = a.getHead();
+    // The head already occupies position one. Reaching position k takes exactly k - 1 links
+    // when the node exists.
     for (int i = 1; i < k && kth; i++)
         kth = kth->next;
     if (!kth)
