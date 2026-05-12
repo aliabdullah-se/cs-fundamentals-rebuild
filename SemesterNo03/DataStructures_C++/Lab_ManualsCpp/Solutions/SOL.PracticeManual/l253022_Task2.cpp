@@ -110,6 +110,8 @@ public:
 // Write the set difference A minus B to out in the order values first appear in A.
 void buildDifference(const LinkedList &a, const LinkedList &b, LinkedList &out)
 {
+    // Use a separate destination because resetting out must leave both membership tests and
+    // traversal of A intact.
     out.clear();
     // Membership in B excludes a value, and membership in out skips repeats.
     for (Node *c = a.getHead(); c; c = c->next)
