@@ -56,6 +56,8 @@ private:
     void recount()
     {
         size = 0;
+        // Initialize both fields for the empty case. Adopting a null chain must not retain an
+        // old tail.
         tail = nullptr;
         for (Node *c = head; c; c = c->next)
         {
