@@ -366,6 +366,8 @@ int main() {
     }
 
     if (totalKm > 0) {
+        // Using the trip totals weights each tank by distance. A short trip
+        // therefore contributes less than a long one with the same fuel rate.
         average = (totalLitres * 100) / totalKm;
         cout << "The overall average consumption was: " << average << endl;
     }
