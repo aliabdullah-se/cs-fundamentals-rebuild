@@ -90,6 +90,8 @@ int main()
             const long long balanceRemaining = monthlyIncome - totalMonthlyExpense;
             cout << "Remaining balance: " << balanceRemaining << endl;
 
+            // Each category uses income as its denominator. Integer division
+            // drops each fraction separately, so the displayed shares can understate the total.
             const long long rentPercent = 100LL * rentExpense / monthlyIncome;
             const long long groceryPercent = 100LL * groceryExpense / monthlyIncome;
             const long long utilityPercent = 100LL * utilityExpense / monthlyIncome;
