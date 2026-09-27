@@ -4,6 +4,8 @@
 using namespace std;
 
 void circularSwap(int &a, int &b, int &c) {
+    // For inputs 1, 2, 3 the result is 2, 3, 1. Save the first value
+    // before assigning through its reference so it can wrap around to c.
     const int originalA = a;
     a = b;
     b = c;
