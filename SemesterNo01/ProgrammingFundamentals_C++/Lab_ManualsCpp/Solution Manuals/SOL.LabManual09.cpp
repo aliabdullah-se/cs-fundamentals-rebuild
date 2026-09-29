@@ -636,6 +636,8 @@ int main()
         return 1;
     }
     const int steps = static_cast<int>(count % size);
+    // Moving right by one is the same as moving left by size - 1.
+    // The second remainder maps a full turn back to zero.
     const int leftSteps = direction == 'l' ? steps : (size - steps) % size;
     rotate(values, values + leftSteps, values + size);
 
