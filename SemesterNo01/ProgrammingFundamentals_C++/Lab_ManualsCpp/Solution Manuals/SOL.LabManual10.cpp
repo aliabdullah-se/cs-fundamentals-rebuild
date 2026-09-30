@@ -411,6 +411,8 @@ int main()
     long long mainSum = 0, antiSum = 0;
     for (int row = 0; row < size; ++row)
     {
+        // In an odd-sized matrix the two column formulas meet in the middle.
+        // The center belongs once in each independently reported sum.
         mainSum += matrix[row][row];
         antiSum += matrix[row][size - 1 - row];
     }
