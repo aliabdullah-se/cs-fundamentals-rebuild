@@ -387,6 +387,8 @@ int main() {
         inFile >> numAssignments;
 
         double totalMarks = 0.0;
+        // The assignment count marks where this student's scores end. Read
+        // exactly that many numbers so the next token is the roll number.
         for (int j = 0; j < numAssignments; j++) {
             double mark;
             inFile >> mark;
