@@ -84,6 +84,8 @@ void appendBooks()
             cin >> id;
         }
 
+        // Records use spaces between fields. Title and author each occupy one
+        // token, so a space inside either name would shift the following fields.
         cout << "Enter Title: ";
         cin >> title;
         cout << "Enter Author: ";
