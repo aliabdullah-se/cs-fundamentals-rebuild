@@ -16,6 +16,8 @@ int main()
     
 	cout << "The Sum Of Both Integers is : " << sum << endl;
     
+	// Try two equal inputs. Their printed addresses still differ because
+	// the variables have separate storage even when their values match.
 	cout << "The Addresses of both variables is: " << endl;
 
 	// The address-of operator supplies each variable's storage location to the output stream.
