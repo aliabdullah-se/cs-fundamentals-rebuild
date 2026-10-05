@@ -21,5 +21,7 @@ int main()
     cout << "After swapping: a = " << *first << ", b = " << *second << '\n';
 
     // Widen the first operand before multiplication so the product uses long long.
+    // The product gives a quick cross-check. Reversing the operands must
+    // leave it unchanged even though the pointed-to values have traded places.
     cout << "Product: " << 1LL * (*first) * (*second) << '\n';
 }
