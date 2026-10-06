@@ -4,6 +4,8 @@ using namespace std;
 void swap(int &a, int &b)
 {
 	// The algorithm temporarily stores the sum in a, so it must fit in an int.
+	// The parameters must refer to different integers. If both names
+	// alias the same object, the first subtraction clears that object.
 	a = a + b;
 	b = a - b;
 	a = a - b;
