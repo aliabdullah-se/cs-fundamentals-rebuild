@@ -19,6 +19,8 @@ int main()
         return 1;
     }
 
+    // Passing the address of a live local rules out the null path here.
+    // The returned pointer remains valid for the rest of this scope.
     const int *reset = resetToZero(&number);
     cout << "The reset value is: " << *reset << '\n';
 }
