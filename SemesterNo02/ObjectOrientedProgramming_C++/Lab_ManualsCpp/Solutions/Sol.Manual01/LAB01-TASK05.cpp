@@ -6,6 +6,8 @@ bool cubeByRef(int &value)
 {
     // Widen before negating so the magnitude of the minimum int is representable.
     const long long magnitude = value < 0 ? -1LL * value : value;
+    // A negative result has one more unit of range on a two's-complement
+    // machine, so compare its magnitude against the magnitude of INT_MIN.
     const long long limit = value < 0 ? -1LL * numeric_limits<int>::min() : numeric_limits<int>::max();
 
     // Check the bound by division so the check itself cannot overflow.
