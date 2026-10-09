@@ -18,6 +18,8 @@ int main()
         return 1;
     }
 
+    // Start with a wider object so adding ten to an input at INT_MAX
+    // can succeed inside the function before the result is returned.
     long long number = input;
     const long long returned = increment(number);
     cout << "After reference increment: " << number << '\n';
