@@ -27,6 +27,8 @@ int main()
 	cout << "Value of c: " << *ptr_3 << endl;
 
 	// A pointer to const can be rebound. A const pointer can modify its mutable pointee.
+	// After this assignment ptr_1 and ptr_3 both read c. The original
+	// value of a stays where it was because only an address was copied.
 	ptr_1 = &c;
 	*ptr_2 = 20;
 	cout << "After rebinding ptr_1, it reads " << *ptr_1 << '\n';
