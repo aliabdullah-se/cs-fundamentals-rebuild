@@ -274,6 +274,8 @@ int main()
             int newCapacity = capacity * 2;
             int *newNet = new int[newCapacity];
 
+            // This branch runs only when count equals capacity. Every old slot
+            // therefore holds an ID and the new insertion belongs just past that prefix.
             for (int i = 0; i < capacity; i++)
             {
                 *(newNet + i) = *(net + i);
