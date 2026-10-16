@@ -24,6 +24,8 @@ void display(const Grid &grid)
 
 void transposeArray(Grid &grid)
 {
+    // For a three-by-three grid, (0, 2) exchanges with (2, 0). Starting
+    // each inner loop beyond the diagonal prevents the reverse exchange.
     for (size_t row = 0; row < grid.size(); ++row)
     {
         // Each pair across the main diagonal is swapped exactly once.
