@@ -7,7 +7,8 @@ using Grid = vector<vector<int>>;
 void printDiagonal(const Grid &grid, int row, int col)
 {
     const int cols = static_cast<int>(grid.front().size());
-    // Moving up and right keeps the walk on one diagonal.
+    // One step decreases row and increases col, keeping row + col fixed.
+    // Starting inside the grid leaves only the top and right edges to check.
     while (row >= 0 && col < cols)
     {
         cout << ' ' << grid[row][col];
