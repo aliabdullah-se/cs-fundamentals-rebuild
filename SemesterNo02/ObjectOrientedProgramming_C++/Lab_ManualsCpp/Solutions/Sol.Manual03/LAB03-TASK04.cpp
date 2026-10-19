@@ -35,6 +35,8 @@ int main()
         // Copy the trailing null so the stored name can be printed as a C string.
         auto item = make_unique<char[]>(name.size() + 1);
         copy_n(name.c_str(), name.size() + 1, item.get());
+        // Moving the unique pointer transfers the buffer to the vector. The
+        // characters survive the end of this iteration without another copy.
         items.push_back(move(item));
     }
 
