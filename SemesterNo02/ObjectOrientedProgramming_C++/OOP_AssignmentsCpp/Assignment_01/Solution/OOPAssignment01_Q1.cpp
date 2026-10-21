@@ -22,6 +22,8 @@ string trim(string s)
     {
         end--;
     }
+    // When every character is trimmed the bounds cross. The copy loop
+    // then runs zero times and returns the initially empty string.
     for (int i = start; i <= end; i++)
     {
         result += *(ptr + i);
