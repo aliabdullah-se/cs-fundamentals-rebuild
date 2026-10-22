@@ -6,6 +6,8 @@ using Grid = vector<vector<int>>;
 
 Grid compressedGrid(const Grid &grid)
 {
+    // Create one result row per source row. An all-zero row becomes
+    // empty, so the following rows keep their original indices.
     Grid compressed(grid.size());
     for (size_t row = 0; row < grid.size(); ++row)
     {
