@@ -17,6 +17,8 @@ string **CreateDynamicArray(char *ws)
         }
     }
 
+    // A row can exist before the first separator. For example, two hash
+    // marks partition the input into three fields, including any empty ones.
     g_rowCount = hashCount + 1;
 
     string **dictionary = new string *[g_rowCount];
