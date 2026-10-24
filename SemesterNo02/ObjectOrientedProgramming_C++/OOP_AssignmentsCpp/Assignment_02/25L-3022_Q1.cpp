@@ -15,6 +15,8 @@ private: // Private Access Modifier Storing the Values of Variables so they cann
         a = (a < 0) ? -a : a;
         b = (b < 0) ? -b : b;
 
+        // Any common divisor of a and b also divides a % b. Replacing the
+        // pair with b and the remainder preserves the GCD while shrinking b.
         while (b != 0)
         {
             int rem = (a % b);
