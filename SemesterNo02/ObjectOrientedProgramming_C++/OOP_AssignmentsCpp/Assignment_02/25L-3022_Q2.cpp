@@ -34,6 +34,8 @@ public:
     MyString()
     {
         length = 0;
+        // Even the empty string needs one byte for its terminator. This keeps
+        // the zero-length case usable by routines that scan for a null byte.
         str = new char[1];
         *str = '\0';
     }
