@@ -34,6 +34,8 @@ private:
     static long long daysBeforeYear(long long yearNumber)
     {
         const long long completedYears = yearNumber - 1;
+        // Count every fourth year, subtract the centuries, then restore the
+        // multiples of 400. Only years before the requested year belong here.
         return 365 * completedYears + completedYears / 4
                - completedYears / 100 + completedYears / 400;
     }
