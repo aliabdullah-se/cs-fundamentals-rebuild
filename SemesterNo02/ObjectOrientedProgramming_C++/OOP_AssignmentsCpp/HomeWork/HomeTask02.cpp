@@ -23,6 +23,8 @@ public:
     }
     myArray(const int *arr, int size)
     {
+        // A null source is valid for an empty range because the loop never
+        // reads an element. Any positive size requires a readable source.
         if (size < 0 || (size > 0 && arr == nullptr))
             throw invalid_argument("Array copy requires a valid size and source");
         this->size = size;
