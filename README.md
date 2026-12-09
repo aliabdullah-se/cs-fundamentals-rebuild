@@ -2,7 +2,7 @@
  
 A collection of my coding assignments, labs, and projects from university. Each task is organized by course so everything is easy to find, run, and review.
  
-> **Student:** Your Name
+> **Student:** Ali Abdullah
 > **University:** Your University Name
 > **Program:** BS Computer Science (Semester X)
 > **Roll No:** 25L-3022
