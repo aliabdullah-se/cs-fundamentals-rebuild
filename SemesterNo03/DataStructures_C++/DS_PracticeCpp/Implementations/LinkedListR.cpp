@@ -1,5 +1,5 @@
 #include <iostream>
-#include <bits/stdc++.h>
+//#include <bits/stdc++.h>
 using namespace std;
 
 class SinlgyLinkedList
@@ -22,11 +22,11 @@ class SinlgyLinkedList
         }
     };
 
-private:
+public:
     Node *head;
     Node *tail;
 
-public:
+
     SinlgyLinkedList()
     {
         head = tail = NULL;
@@ -78,7 +78,7 @@ public:
     }
 
     // Print List ()
-    void Print_List(int data)
+    void Print_List()
     {
         if (head == NULL)
         {
