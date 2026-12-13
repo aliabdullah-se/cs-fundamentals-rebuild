@@ -1,4 +1,5 @@
 #include<iostream>
+#include <cmath>
 using namespace std;
 
 int main()
@@ -37,36 +38,45 @@ int main()
     // Asking the user for how many courses
     int numCourses;
     cout<<"\nHow many courses are you taking this semester? ";
-    cin>>numCourses;
-    
-    // Validating input
-    if(numCourses <= 0)
+    if (!(cin >> numCourses) || numCourses <= 0)
     {
-        cout<<"Invalid number of courses!"<<endl;
-        return 0;
+        cerr << "Enter a positive number of courses.\n";
+        return 1;
     }
     
     // Variables declaration
-    float gradePoint, creditHour, totalGradePoints = 0, totalCreditHours = 0, sgpa;
+    double gradePoint, creditHour, totalGradePoints = 0, totalCreditHours = 0, sgpa;
     
     cout<<"\nEnter the Grade Points and Credit Hours for "<<numCourses<<" Courses:"<<endl;
     cout<<"|--------------------------------------------------------------|"<<endl;
     
     // Looping to input data for each course 
-    for(int i = 1; i <= numCourses; i++)
+    for (int i = 0; i < numCourses; ++i)
     {
-        cout<<"\nCourse "<<i<<" - Grade Points (e.g., A+ = 4.00, B+ = 3.33): ";
-        cin>>gradePoint;
-        
-        cout<<"Course "<<i<<" - Credit Hours (e.g., 1, 2, 3): ";
-        cin>>creditHour;
+        cout << "\nCourse " << i + 1 << " - Grade Points (e.g., A+ = 4.00, B+ = 3.33): ";
+        if (!(cin >> gradePoint) || !(gradePoint >= 0 && gradePoint <= 4))
+        {
+            cerr << "Grade points must be between 0 and 4.\n";
+            return 1;
+        }
+
+        cout << "Course " << i + 1 << " - Credit Hours (e.g., 1, 2, 3): ";
+        if (!(cin >> creditHour) || !isfinite(creditHour) || creditHour <= 0)
+        {
+            cerr << "Credit hours must be positive.\n";
+            return 1;
+        }
         
         // Add to totals
         totalGradePoints += (gradePoint * creditHour);
         totalCreditHours += creditHour;
     }
     
-    // Calculate SGPA
+    if (!isfinite(totalGradePoints) || !isfinite(totalCreditHours))
+    {
+        cerr << "The credit totals are too large to calculate SGPA.\n";
+        return 1;
+    }
     sgpa = totalGradePoints / totalCreditHours;
     
     // Display Results
