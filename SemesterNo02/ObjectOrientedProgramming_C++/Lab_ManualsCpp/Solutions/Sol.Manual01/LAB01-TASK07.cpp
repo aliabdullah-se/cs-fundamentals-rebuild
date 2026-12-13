@@ -5,7 +5,11 @@ int main()
 {
 	int a, b, c;
 	cout << "Enter Values in 3 Integers: " << endl;
-	cin >> a >> b >> c;
+	if (!(cin >> a >> b >> c))
+	{
+		cerr << "Enter three integers.\n";
+		return 1;
+	}
 
 	const int * ptr_1 = &a;
 	int * const ptr_2 = &b;
@@ -21,13 +25,11 @@ int main()
 	cout << "Value of b: " << *ptr_2 << endl;
 	cout << "Value of c: " << *ptr_3 << endl;
 
-	cout << "Changing in addresses and values of : "
-	
-	/*ptr_1 = &b;
-	*ptr_3 = 20, ptr_3=&a;
-	ptr_2 = &a;*/
-
-	system("pause");
+	// A pointer to const can be rebound. A const pointer can modify its mutable pointee.
+	ptr_1 = &c;
+	*ptr_2 = 20;
+	cout << "After rebinding ptr_1, it reads " << *ptr_1 << '\n';
+	cout << "After writing through ptr_2, b is " << b << '\n';
 	return 0;
 		
 }
