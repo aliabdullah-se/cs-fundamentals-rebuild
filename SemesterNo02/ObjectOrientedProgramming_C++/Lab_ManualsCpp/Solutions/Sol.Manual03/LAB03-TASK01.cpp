@@ -1,155 +1,125 @@
-#include<iostream>
+#include <algorithm>
+#include <iostream>
+#include <limits>
+#include <memory>
 using namespace std;
 
-void input(int*inv, int size)
+void resizeInventory(unique_ptr<int[]> &items, int count, int newCapacity)
 {
-	cout << "\nEnter " << size << " elements in the Inventory: " << endl;
-	for (int i = 0; i < size; i++)
-	{
-		cout << "Element-" << i + 1 << ": ";
-		cin >> *(inv + i);
-	}
+    auto resized = make_unique<int[]>(newCapacity);
+    copy_n(items.get(), count, resized.get());
+    items.swap(resized);
 }
 
-void display(int*arr, int size)
+void display(const int items[], int count, int capacity)
 {
-	cout << "Your Current Inventory is: [";
-	for (int i = 0; i < size; i++)
-	{
-		cout << *(arr + i);
-
-		if (i != size - 1)
-		{
-			cout << ", ";
-		}
-	}
-	cout << "]" << endl;
-}
-
-void add(int *arr, int &size, int item, int &count)
-{
-	if (count == size)
-	{
-		size += 1;
-	}
-	for (int i = count; i < size; i++)
-	{
-		*(arr + i) = item;
-	}
-	count++;
-}
-
-void remove(int &size)
-{
-	size -= 1;
-}
-
-void grow(int*arr, int size, int &count, int newSize)
-{
-	if (newSize <= count)
-	{
-		cout << "Inventory cannot be regrown!!" << endl;
-		cin >> newSize;
-	}
-
-	int *newInv = new int[newSize];
-	cout << "Enter " << " new Elements: ";
-	for (int i = size; i < newSize; i++)
-	{
-		cout << "Element-" << i + 1 << ": ";
-		cin >> *(newInv + i);
-	}
-
-	newInv = arr;
-	delete[] arr;
-	arr = nullptr;
-}
-
-void shrink(int &size, int shrinkSize)
-{
-	size -= shrinkSize;
+    cout << "Inventory (" << count << '/' << capacity << "): [";
+    for (int index = 0; index < count; ++index)
+    {
+        if (index > 0)
+            cout << ", ";
+        cout << items[index];
+    }
+    cout << "]\n";
 }
 
 int main()
 {
-	int size;
-	do
-	{
-		cout << "Enter the Size of Inventory: ";
-		cin >> size;
+    int capacity;
+    cout << "Enter the inventory capacity: ";
+    if (!(cin >> capacity) || capacity <= 0)
+    {
+        cerr << "Inventory capacity must be positive.\n";
+        return 1;
+    }
 
-		if (size <= 0)
-		{
-			cout << "ERROR: Inventory size must be greater than 0!!!" << endl;
-			cout << endl;
-		}
-	} while (size <= 0);
+    auto items = make_unique<int[]>(capacity);
+    int count = 0;
+    cout << "Enter " << capacity << " item codes (0 for an empty slot): ";
+    for (int index = 0; index < capacity; ++index)
+    {
+        int item;
+        if (!(cin >> item))
+        {
+            cerr << "Expected an integer item code.\n";
+            return 1;
+        }
+        if (item != 0)
+            items[count++] = item;
+    }
 
-	int *inv = new int[size];
+    while (true)
+    {
+        display(items.get(), count, capacity);
+        cout << "Choose 1 add, 2 remove, 3 grow, 4 shrink, or -1 exit: ";
+        int choice;
+        if (!(cin >> choice))
+            return cin.eof() ? 0 : 1;
+        if (choice == -1)
+            return 0;
 
-	input(inv, size);
-
-	int count = 0;
-	for (int i = 0; i < size; i++)
-	{
-		if (*(inv + i) != 0)
-		{
-			count++;
-		}
-	}
-
-	int choice;
-	do
-	{
-		cout << "\nCurrent Number of Elements: " << count << endl;
-		display(inv, size);
-
-		cout << "\nDo you want to Add, Remove, Grow or Shrink??  (1 for ADD and 2 for REMOVE 3 for GROW 4 for SHRINK and -1 to EXIT)" << endl;
-		cin >> choice;
-
-		if (choice == 1)
-		{
-			int item;
-			cout << "\nEnter the Element to Add: ";
-			cin >> item;
-			add(inv, size, item, count);
-            cout << "Item Added Sucessfully....!! ";
-		}
-
-		else if (choice == 2)
-		{
-			cout << "Element removed From end!!" << endl;
-			remove(size);
-            cout << "Item Removed Sucessfully...! ";
-		}
-
-		else if (choice == 3)
-		{
-			int num;
-			cout << "Enter Number of elements you want to enter: ";
-			cin >> num;
-			grow(inv, size, count, num);
-		}
-
-		else if (choice == 4)
-		{
-			int shrinkSize;
-			cout << "Enter the Size you want to Shrink: ";
-			cin >> shrinkSize;
-
-			shrink(size, shrinkSize);
-		}
-
-		else if (choice == -1)
-		{
-			cout << "Thank You!! Program Exited!!" << endl;
-			display(inv, size);
-		}
-	} while (choice != -1);
-
-	delete[] inv;
-	inv = nullptr;
-
-	system("pause");
-	return 0;
+        if (choice == 1)
+        {
+            int item;
+            cout << "Enter the item code: ";
+            if (!(cin >> item))
+                return 1;
+            if (item == 0)
+            {
+                cout << "Zero represents an empty slot.\n";
+                continue;
+            }
+            if (count == capacity)
+            {
+                if (capacity == numeric_limits<int>::max())
+                {
+                    cout << "Inventory has reached its maximum capacity.\n";
+                    continue;
+                }
+                const int newCapacity = capacity + 1;
+                resizeInventory(items, count, newCapacity);
+                capacity = newCapacity;
+            }
+            items[count++] = item;
+        }
+        else if (choice == 2)
+        {
+            if (count == 0)
+                cout << "Inventory is empty.\n";
+            else
+                --count;
+        }
+        else if (choice == 3 || choice == 4)
+        {
+            int newCapacity;
+            if (choice == 3)
+            {
+                cout << "Enter a larger capacity: ";
+                if (!(cin >> newCapacity))
+                    return 1;
+                if (newCapacity <= capacity)
+                {
+                    cout << "New capacity must be larger.\n";
+                    continue;
+                }
+            }
+            else
+            {
+                int reduction;
+                cout << "Enter how many slots to remove: ";
+                if (!(cin >> reduction))
+                    return 1;
+                if (reduction <= 0 || reduction >= capacity || reduction > capacity - count)
+                {
+                    cout << "Shrink must leave room for all items and at least one slot.\n";
+                    continue;
+                }
+                newCapacity = capacity - reduction;
+            }
+            resizeInventory(items, count, newCapacity);
+            capacity = newCapacity;
+        }
+        else
+            cout << "Unknown choice.\n";
+    }
 }
