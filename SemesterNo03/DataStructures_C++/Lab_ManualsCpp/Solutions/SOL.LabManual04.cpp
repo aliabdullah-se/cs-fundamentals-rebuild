@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 #include <string>
 #include <stack>
 #include <climits>
@@ -359,10 +360,10 @@ void runTask3()
 // extend to the left and right while remaining the shortest bar in that
 // span, using a stack of indices with increasing bar heights.
 
-int largestRectangleArea(int arr[], int n)
+long long largestRectangleArea(const int arr[], int n)
 {
     stack<int> st; // stores indices, heights are increasing
-    int maxArea = 0;
+    long long maxArea = 0;
     int i = 0;
 
     while (i < n)
@@ -383,7 +384,7 @@ int largestRectangleArea(int arr[], int n)
             else
                 width = i - st.top() - 1;
 
-            maxArea = max(maxArea, arr[topIndex] * width);
+            maxArea = max(maxArea, 1LL * arr[topIndex] * width);
         }
     }
 
@@ -399,7 +400,7 @@ int largestRectangleArea(int arr[], int n)
         else
             width = i - st.top() - 1;
 
-        maxArea = max(maxArea, arr[topIndex] * width);
+        maxArea = max(maxArea, 1LL * arr[topIndex] * width);
     }
 
     return maxArea;
@@ -410,16 +411,24 @@ void runTask4()
     int n;
     cout << "\n--- Task 4: Largest Rectangle in Histogram ---\n";
     cout << "Enter number of bars: ";
-    cin >> n;
+    if (!(cin >> n) || n < 0)
+    {
+        cerr << "Enter a nonnegative number of bars.\n";
+        return;
+    }
 
-    int *arr = new int[n];
+    vector<int> heights(n);
     cout << "Enter " << n << " bar heights: ";
-    for (int i = 0; i < n; i++)
-        cin >> arr[i];
+    for (int &height : heights)
+    {
+        if (!(cin >> height) || height < 0)
+        {
+            cerr << "Bar heights must be nonnegative integers.\n";
+            return;
+        }
+    }
 
-    cout << "Largest Rectangle Area: " << largestRectangleArea(arr, n) << endl;
-
-    delete[] arr;
+    cout << "Largest Rectangle Area: " << largestRectangleArea(heights.data(), n) << endl;
 }
 
 // MAIN - Top level menu every part/task together
@@ -439,7 +448,8 @@ int main()
         cout << "-1. Exit\n";
         cout << "====================================================\n";
         cout << "Enter your choice: ";
-        cin >> choice;
+        if (!(cin >> choice))
+            return cin.eof() ? 0 : 1;
 
         switch (choice)
         {
