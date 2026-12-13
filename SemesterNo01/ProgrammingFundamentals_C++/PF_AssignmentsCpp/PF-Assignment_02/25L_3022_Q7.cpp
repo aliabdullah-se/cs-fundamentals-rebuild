@@ -37,7 +37,7 @@ using namespace std;
 
 int main()
 {
-    int num, rang, result;
+    int num, rang;
 
     cout<<"======================================================="<<endl;
     cout<<"This Program prints a multiplication table of a Number"<<endl;
@@ -45,17 +45,24 @@ int main()
  
     cout<<"Enter the number for table"<<endl;
 
-    cin>>num;  
+    if (!(cin >> num))
+    {
+        cerr << "Enter an integer for the table.\n";
+        return 1;
+    }
     
     cout<<"Enter the Range For the table"<<endl;
 
-    cin>>rang;
-
-    for(int i = 1; i <= rang; i++)
+    if (!(cin >> rang) || rang <= 0)
     {
-         result = num * i;
-         
-         cout<<num << " x " << i << " = " << result << endl;
+        cerr << "Enter a positive table length.\n";
+        return 1;
+    }
+
+    for (long long i = 1; i <= rang; ++i)
+    {
+        const long long result = num * i;
+        cout << num << " x " << i << " = " << result << '\n';
     }
     
     return 0;
