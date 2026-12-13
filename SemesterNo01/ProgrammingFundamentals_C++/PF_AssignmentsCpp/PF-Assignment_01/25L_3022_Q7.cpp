@@ -1,16 +1,17 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main() {
-    long long number;
-    long long original_number;
-    
-    // Inputing 8-digit number
+    string input;
     cout << "Enter an 8-digit number: ";
-    cin >> number;
-    
-    // Storing original number for palindrome check
-    original_number = number;
+    if (!(cin >> input) || input.size() != 8 || input.front() == '0' ||
+        input.find_first_not_of("0123456789") != string::npos) {
+        cerr << "Enter a positive eight-digit integer.\n";
+        return 1;
+    }
+    const long long original_number = stoll(input);
+    long long number = original_number;
     
     // Extracting each digit using division and modulo
     int digit1 = number % 10;          // Last digit
