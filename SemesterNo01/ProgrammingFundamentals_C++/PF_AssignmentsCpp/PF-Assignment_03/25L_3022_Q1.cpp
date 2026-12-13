@@ -1,68 +1,56 @@
 #include <iostream>
 using namespace std;
 
-int _removeDuplicates(int arr[], int n) 
+int removeDuplicates(int values[], int size)
 {
-    for (int i = 0; i < n; i++) 
+    int uniqueCount = 0;
+    for (int index = 0; index < size; ++index)
     {
-        for (int j = i + 1; j < n; j++) 
-        {
-            if (arr[i] == arr[j])
-             {
-                // shifting elements to the left
-
-                for (int k = j; k < n - 1; k++) 
-                {
-                    arr[k] = arr[k + 1];
-                }
-                n--;   // reducing size
-                j--;   // checking again and again from same position
-            }
-        }
+        int existing = 0;
+        while (existing < uniqueCount && values[existing] != values[index])
+            ++existing;
+        if (existing == uniqueCount)
+            values[uniqueCount++] = values[index];
     }
-    return n; // returning new size
+    return uniqueCount;
 }
 
-int main() {
-    int n;
-    cout << "Enter number of elements(0-100): ";
-
-    while(true)
+void printArray(const int values[], int size)
+{
+    for (int index = 0; index < size; ++index)
     {
-        cin >> n;
-    if(n < 0 || n > 100)
-   {
-    cout<<"Enter a Valid Number from (0-100) "<<endl;
-    cout<<"Re-Enter.... : "<<endl;  
-   }
-    else
-        break;
+        if (index > 0)
+            cout << ' ';
+        cout << values[index];
+    }
+    cout << '\n';
+}
+
+int main()
+{
+    constexpr int capacity = 100;
+    int values[capacity];
+    int size;
+    cout << "Enter number of elements (0-100): ";
+    if (!(cin >> size) || size < 0 || size > capacity)
+    {
+        cerr << "Enter a size from 0 to 100.\n";
+        return 1;
     }
 
-    int arr[100];
-    cout << "Enter " << n << " numbers: "<<endl;
-    for (int i = 0; i < n; i++)
+    cout << "Enter " << size << " numbers:\n";
+    for (int index = 0; index < size; ++index)
     {
-    cout<<" Enter the Num " << i + 1 << endl;
-        cin >> arr[i];
+        if (!(cin >> values[index]))
+        {
+            cerr << "Expected " << size << " integers.\n";
+            return 1;
+        }
     }
 
-    //original array
-    cout<<"Original Array"<<endl;
-
-    for (int i = 0; i < n; i++)
-    {
-    cout << arr[i] << " "; 
-        
-    }
-    cout<<endl;  
-
-    n = _removeDuplicates(arr, n); 
-
-    cout << "Array after removing duplicates: "<<endl;
-    
-    for (int i = 0; i < n; i++)
-        cout << arr[i] << " ";
-
-    return 0;
+    cout << "Original Array\n";
+    printArray(values, size);
+    size = removeDuplicates(values, size);
+    cout << "Array after removing duplicates:\n";
+    printArray(values, size);
 }
