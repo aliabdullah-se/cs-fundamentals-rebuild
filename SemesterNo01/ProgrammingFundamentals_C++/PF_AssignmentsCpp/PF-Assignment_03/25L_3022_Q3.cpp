@@ -1,48 +1,54 @@
+#include <algorithm>
 #include <iostream>
 using namespace std;
 
-void mergeArrays(int a[], int n1, int b[], int n2, int c[]) {
+void mergeArrays(const int a[], int n1, const int b[], int n2, int result[])
+{
     int i = 0, j = 0, k = 0;
-
-    // merge both arrays
-    while (i < n1 && j < n2) 
+    while (i < n1 && j < n2)
     {
-        if (a[i] < b[j])
-            c[k++] = a[i++];
+        if (a[i] <= b[j])
+            result[k++] = a[i++];
         else
-            c[k++] = b[j++];
+            result[k++] = b[j++];
     }
-
-    // copy remaining elements
     while (i < n1)
-        c[k++] = a[i++];
-
+        result[k++] = a[i++];
     while (j < n2)
-        c[k++] = b[j++];
+        result[k++] = b[j++];
 }
 
-int main() {
+bool readSortedArray(int values[], int capacity, int &size, const char *label)
+{
+    cout << "Enter size of " << label << " array: ";
+    if (!(cin >> size) || size < 0 || size > capacity)
+        return false;
+
+    cout << "Enter " << size << " sorted numbers: ";
+    for (int index = 0; index < size; ++index)
+    {
+        if (!(cin >> values[index]))
+            return false;
+    }
+    return is_sorted(values, values + size);
+}
+
+int main()
+{
+    constexpr int capacity = 100;
+    int a[capacity], b[capacity], combined[2 * capacity];
     int n1, n2;
-    cout << "Enter size of first array: ";
-    cin >> n1;
-    int a[100];
-    cout << "Enter " << n1 << " sorted numbers: ";
-    for (int i = 0; i < n1; i++)
-        cin >> a[i];
 
-    cout << "Enter size of second array: ";
-        cin >> n2;
-    int b[100];
-    cout << "Enter " << n2 << " sorted numbers: ";
-    for (int i = 0; i < n2; i++)
-        cin >> b[i];
+    if (!readSortedArray(a, capacity, n1, "first") ||
+        !readSortedArray(b, capacity, n2, "second"))
+    {
+        cerr << "Each array must contain 0 to 100 integers in ascending order.\n";
+        return 1;
+    }
 
-    int c[200]; // merged array
-    mergeArrays(a, n1, b, n2, c);
-
-    cout << "Merged sorted array: ";
-    for (int i = 0; i < n1 + n2; i++)
-        cout << c[i] << " ";
-
-    return 0;
+    mergeArrays(a, n1, b, n2, combined);
+    cout << "Merged sorted array:";
+    for (int index = 0; index < n1 + n2; ++index)
+        cout << ' ' << combined[index];
+    cout << '\n';
 }
