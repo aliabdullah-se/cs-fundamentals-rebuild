@@ -1,189 +1,169 @@
-// This is a program to implement the circular linked list:
 #include <iostream>
+#include <string>
 using namespace std;
 
 class SinglyCircularLinkedList
 {
-public:
-    class node
+    struct Node
     {
-    public:
         string data;
-        node *next;
-        node()
-        {
-            data = "";
-            next = NULL;
-        }
-        node(string data)
-        {
-            this->data = data;
-            next = NULL;
-        }
+        Node *next;
     };
 
-    node *head;
-    node *tail;
+    Node *head = nullptr;
+    Node *tail = nullptr;
 
-    SinglyCircularLinkedList()
+public:
+    SinglyCircularLinkedList() = default;
+    SinglyCircularLinkedList(const SinglyCircularLinkedList &) = delete;
+    SinglyCircularLinkedList &operator=(const SinglyCircularLinkedList &) = delete;
+
+    ~SinglyCircularLinkedList()
     {
-        head = tail = NULL;
+        if (tail != nullptr)
+            tail->next = nullptr;
+        while (head != nullptr)
+        {
+            Node *next = head->next;
+            delete head;
+            head = next;
+        }
     }
 
-    // push from front function:
-
-    void push_front(string value)
+    void push_front(const string &value)
     {
-        node *newNode = new node(value);
+        Node *node = new Node{value, head};
+        if (tail == nullptr)
+            tail = node;
+        head = node;
+        tail->next = head;
+    }
 
-        if (head == NULL)
+    void push_back(const string &value)
+    {
+        if (head == nullptr)
         {
-            head = tail = newNode;
+            push_front(value);
             return;
         }
-        else
-        {
-            newNode->next = head;
-            head = newNode;
-        }
+
+        tail->next = new Node{value, head};
+        tail = tail->next;
     }
-
-    // Push Back Function
-
-    void push_back(string value)
-    {
-        node *newNode = new node(value);
-        if (head == NULL)
-        {
-            head = tail = newNode;
-            return;
-        }
-        else
-        {
-            tail->next = newNode;
-            tail = newNode;
-        }
-    }
-
-    // Pop_front function implementation:
 
     void pop_front()
     {
-        if (head == NULL)
+        if (head == nullptr)
         {
-            cout << "LinkedList is Empty Nothing to Delete" << endl;
+            cout << "List is empty.\n";
             return;
         }
-        if (head == tail)
-        {
-            delete head;
-            head = tail = NULL;
-            return;
-        }
-        node *temp = head;
-        head = head->next;
-        temp->next = NULL;
-        delete temp;
-    }
 
-    // Pop_back function implementation:
+        Node *oldHead = head;
+        if (head == tail)
+            head = tail = nullptr;
+        else
+        {
+            head = head->next;
+            tail->next = head;
+        }
+        delete oldHead;
+    }
 
     void pop_back()
     {
-        if (head == NULL)
-        {
-            cout << "LinkedList is Empty Nothing to Delete" << endl;
-            return;
-        }
         if (head == tail)
         {
-            delete head;
-            head = tail = NULL;
+            pop_front();
             return;
         }
-        node *temp = head;
-        while (temp->next != tail)
-        {
-            temp = temp->next;
-        }
+
+        Node *previous = head;
+        while (previous->next != tail)
+            previous = previous->next;
         delete tail;
-        tail = temp;
-        tail->next = NULL;
+        tail = previous;
+        tail->next = head;
     }
 
-    //To Be implemented in University;
-
-    void insertAt(string value, int pos);
-    int search_list(string value);
-    
-
-    // Printing the list:
-    void print_list()
+    // Positions are zero-based. The position immediately after the tail appends.
+    void insertAt(const string &value, int position)
     {
-        node *temp = head;
-        while (temp != NULL)
+        if (position == 0)
         {
-            cout << temp->data << " -> ";
-            temp = temp->next;
+            push_front(value);
+            return;
         }
-        cout << "NULL" << endl;
+
+        Node *previous = head;
+        int index = 1;
+        while (previous != nullptr && previous != tail && index < position)
+        {
+            previous = previous->next;
+            ++index;
+        }
+        if (previous == nullptr || index != position)
+        {
+            cout << "Invalid position.\n";
+            return;
+        }
+
+        if (previous == tail)
+            push_back(value);
+        else
+            previous->next = new Node{value, previous->next};
+    }
+
+    int search_list(const string &value) const
+    {
+        if (head == nullptr)
+            return -1;
+
+        int index = 0;
+        const Node *node = head;
+        do
+        {
+            if (node->data == value)
+                return index;
+            node = node->next;
+            ++index;
+        } while (node != head);
+        return -1;
+    }
+
+    void print_list() const
+    {
+        if (head == nullptr)
+        {
+            cout << "List is empty.\n";
+            return;
+        }
+
+        const Node *node = head;
+        do
+        {
+            cout << node->data << " -> ";
+            node = node->next;
+        } while (node != head);
+        cout << "HEAD\n";
     }
 };
 
 int main()
 {
-    ios::sync_with_stdio(false);
-    cin.tie(NULL);
-    // object of LL:
+    SinglyCircularLinkedList list;
+    list.push_front("Ali");
+    list.push_front("Ahmed");
+    list.push_front("Abdullah");
+    list.push_back("Hiba");
+    list.push_back("Tahreem");
+    list.push_back("Sana");
+    list.print_list();
 
-    SinglyCircularLinkedList SCL;
-
-    // Test Cases to A Singly circular LinkedList:
-    // 1. Creation by Push_front:
-    cout << "Push Front: " << endl;
-
-    SCL.push_front("Ali");
-    SCL.push_front("Ahmed");
-    SCL.push_front("Abdullah");
-    SCL.print_list();
-
-    cout << endl;
-    cout << "Push Back: " << endl;
-
-    SCL.push_back("Hiba");
-    SCL.push_back("Tahreem");
-    SCL.push_back("Sana");
-    SCL.print_list();
-
-    cout << endl;
-    cout << "Pop front: " << endl;
-    SCL.pop_front();
-    SCL.print_list();
-
-    cout << endl;
-    cout << "Pop back: " << endl;
-    SCL.pop_back();
-    SCL.print_list();
-
-    cout << endl;
-    cout << "Insert At Index: " << endl;
-    SCL.insertAt("Amir" , 3);
-    SCL.print_list();
-    
-    cout << endl;
-    
-    int searchedValue = SCL.search_list("Ali");
-    if(searchedValue == -1)
-    {
-        cout<<"Name Not Found"<<endl;
-    }
-    else
-    {
-        cout<<"Name is Found"<<endl;
-    }
-
-
-
-    system("pause");
+    list.pop_front();
+    list.pop_back();
+    list.insertAt("Amir", 3);
+    list.print_list();
+    cout << "Ali is at index " << list.search_list("Ali") << '\n';
     return 0;
 }
