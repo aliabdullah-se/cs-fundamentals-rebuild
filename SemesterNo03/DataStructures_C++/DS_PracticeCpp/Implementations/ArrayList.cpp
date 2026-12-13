@@ -348,11 +348,33 @@ public:
         }
     }
     void MaxPossibleSubArrays(){};
-    int SumOfElements(){};
+    long long SumOfElements() const
+    {
+        long long total = 0;
+        for (int index = 0; index < size; ++index)
+            total += arr[index];
+        return total;
+    }
     void Swap1_bubbleSort(){};
     void Swap2_InsertionSort(){};
     void Swap3_SelectionSort(){};
-    int BinarySearch(){};
+    // Binary search requires the stored elements to be in ascending order.
+    int BinarySearch(int target) const
+    {
+        int first = 0;
+        int last = size;
+        while (first < last)
+        {
+            const int middle = first + (last - first) / 2;
+            if (arr[middle] < target)
+                first = middle + 1;
+            else
+                last = middle;
+        }
+        if (first < size && arr[first] == target)
+            return first;
+        return -1;
+    }
     void rightShift(){};
     void RotateArray(){};
 
