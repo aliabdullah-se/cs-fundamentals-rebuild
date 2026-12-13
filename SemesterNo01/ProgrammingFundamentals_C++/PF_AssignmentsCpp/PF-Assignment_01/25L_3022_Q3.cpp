@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main()
@@ -6,7 +7,11 @@ int main()
     float marks;
     // User will enter his marks obtained
     cout << "Enter your obtained marks percentage : ";
-    cin >> marks;
+    if (!(cin >> marks) || !(marks >= 0 && marks <= 100))
+    {
+        cerr << "Enter a percentage between 0 and 100.\n";
+        return 1;
+    }
     // Condition to check the grade
     float gpa;
     string grade;
@@ -68,14 +73,10 @@ int main()
             gpa = 1.00;
             grade = "D";
         }
-        else if (marks < 50)
+        else
         {
             gpa = 0.00;
             grade = "F";
-        }
-        else
-        {
-            cout << "Error! Please Enter a Valid Marks Percentage and Run the Program Again." << endl;
         }
     }
     // The Output of Program (Student Grade And Gpa).
