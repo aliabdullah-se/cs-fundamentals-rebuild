@@ -1,31 +1,36 @@
+#include <cstdint>
 #include <iostream>
+#include <vector>
 using namespace std;
 
 int main()
 {
-    int n;
-    
+    // Row 67 (starting from zero) is the last full row that fits in uint64_t.
+    constexpr int maxRows = 68;
+    int rows;
     cout << "Enter number of rows for Pascal's Triangle: ";
-    cin >> n;
-    
-    for (int i = 0; i < n; i++)
+    if (!(cin >> rows) || rows < 1 || rows > maxRows)
     {
-        for (int s = 0; s < n - i - 1; s++)
-            cout << " ";
-        
-        int value = 1;
-        
-        for (int j = 0; j <= i; j++)
-        {
-            cout << value << " ";
-            value = value * (i - j) / (j + 1);
-        }
-        
-      for (int s = 0; s < n - i - 1; s++)
-            cout << " ";
-        
-        cout << endl;
+        cerr << "Enter a row count from 1 to " << maxRows << ".\n";
+        return 1;
     }
-    
-    return 0;
+
+    vector<uint64_t> coefficients(rows, 0);
+    coefficients[0] = 1;
+    for (int row = 0; row < rows; ++row)
+    {
+        // Update right to left so both addends come from the previous row.
+        for (int column = row; column > 0; --column)
+            coefficients[column] += coefficients[column - 1];
+
+        for (int space = 0; space < rows - row - 1; ++space)
+            cout << ' ';
+        for (int column = 0; column <= row; ++column)
+        {
+            if (column > 0)
+                cout << ' ';
+            cout << coefficients[column];
+        }
+        cout << '\n';
+    }
 }
