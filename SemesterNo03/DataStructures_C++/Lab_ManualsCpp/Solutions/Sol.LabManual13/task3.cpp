@@ -1,6 +1,9 @@
 // Lab 13, Task 3: Course Prerequisites (Topological Sort)
 
 #include <iostream>
+#include <memory>
+#include <stdexcept>
+#include <vector>
 #include <queue>
 #include <string>
 using namespace std;
@@ -18,10 +21,13 @@ private:
     int n;
     string* courses;
     void computeInDegree(int in[]) const;
+    void checkIndex(int index) const;
 
 public:
     CoursePlanner(int n, const string nm[]);
     ~CoursePlanner();
+    CoursePlanner(const CoursePlanner &) = delete;
+    CoursePlanner &operator=(const CoursePlanner &) = delete;
     void addPrereq(int u, int v);
     void printPrereqs(int v) const;
     bool studyOrder() const;
@@ -29,14 +35,21 @@ public:
 };
 
 // Time: O(V) to make the empty lists and copy the names
-CoursePlanner::CoursePlanner(int n, const string nm[]) {
-    this->n = n;
-    head = new Node*[n];
-    courses = new string[n];
-    for (int i = 0; i < n; i++) {
-        head[i] = nullptr;
-        courses[i] = nm[i];
-    }
+CoursePlanner::CoursePlanner(int n, const string nm[]) : n(n) {
+    if (n < 0 || (n > 0 && nm == nullptr))
+        throw invalid_argument("Provide names for a nonnegative course count");
+
+    auto newHeads = make_unique<Node*[]>(n);
+    auto newCourses = make_unique<string[]>(n);
+    for (int i = 0; i < n; i++)
+        newCourses[i] = nm[i];
+    head = newHeads.release();
+    courses = newCourses.release();
+}
+
+void CoursePlanner::checkIndex(int index) const {
+    if (index < 0 || index >= n)
+        throw out_of_range("Course index is outside the catalog");
 }
 
 // Time: O(V + E), every node is deleted once
@@ -56,6 +69,8 @@ CoursePlanner::~CoursePlanner() {
 // Directed edge u -> v, so v goes only into the list of u (kept ascending)
 // Time: O(deg(u))
 void CoursePlanner::addPrereq(int u, int v) {
+    checkIndex(u);
+    checkIndex(v);
     Node* prev = nullptr;
     Node* cur = head[u];
     while (cur != nullptr && cur->v < v) {
@@ -83,6 +98,7 @@ void CoursePlanner::computeInDegree(int in[]) const {
 // Prints every u that has an edge u -> v, or "none" when there is no prerequisite
 // Time: O(V + E) because we look through all the lists
 void CoursePlanner::printPrereqs(int v) const {
+    checkIndex(v);
     cout << "Before " << courses[v] << ":";
     bool found = false;
     for (int u = 0; u < n; u++) {
@@ -101,8 +117,8 @@ void CoursePlanner::printPrereqs(int v) const {
 // Kahn's algorithm, prints one valid order or reports a cycle
 // Time: O(V + E), Space: O(V) for the in-degree array and the queue
 bool CoursePlanner::studyOrder() const {
-    int* in = new int[n];
-    computeInDegree(in);
+    vector<int> in(n);
+    computeInDegree(in.data());
 
     queue<int> q;
     for (int i = 0; i < n; i++) {
@@ -121,7 +137,7 @@ bool CoursePlanner::studyOrder() const {
             if (in[p->v] == 0) q.push(p->v);
         }
     }
-    delete[] in;
+
 
     if (count < n) {
         cout << "Not possible: the prerequisites have a cycle" << endl;
@@ -134,8 +150,8 @@ bool CoursePlanner::studyOrder() const {
 // Same as Kahn's but one whole level at a time, each level is one semester
 // Time: O(V + E), Space: O(V) for the in-degree array, queue and the text
 int CoursePlanner::semesterPlan() const {
-    int* in = new int[n];
-    computeInDegree(in);
+    vector<int> in(n);
+    computeInDegree(in.data());
 
     queue<int> q;
     for (int i = 0; i < n; i++) {
@@ -161,7 +177,7 @@ int CoursePlanner::semesterPlan() const {
         }
         plan += "\n";
     }
-    delete[] in;
+
 
     if (placed < n) return -1;  // cycle, so print nothing
     cout << plan;
