@@ -5,7 +5,11 @@ int main()
 {
     char ch;
     cout << "Enter a single character: ";
-    cin >> ch;
+    if (!cin.get(ch) || ch == '\n')
+    {
+        cerr << "Enter one character before pressing Enter.\n";
+        return 1;
+    }
 
     // Check if it's a number (0-9)
     if (ch >= '0' && ch <= '9')
