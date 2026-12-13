@@ -294,22 +294,17 @@ public:
 
     void push_back_test(int value) // O(n)
     {
-      node* back = new node (value);
-
-      if(head == NULL)
-      {
-        head = back;
-        return;
-      }
-      else
-      {
-        node* temp = head;
-        while (temp -> next != NULL)
+        if (head == NULL)
         {
-            temp = temp -> next;
+            push_back(value);
+            return;
         }
-        temp -> next = back;
-      }
+
+        node *last = head;
+        while (last->next != NULL)
+            last = last->next;
+        last->next = new node(value);
+        tail = last->next;
     }
 
     // The tail pointer makes this append constant time.
@@ -382,16 +377,12 @@ public:
         }
     }
 
+    // Positions start at one. The position immediately after the tail appends.
     void insertAt(int value, int pos)
     {
-        if (head == NULL)
+        if (pos < 1)
         {
-            cout << "Invalid Position no LinkedList Found" << endl;
-            return;
-        }
-        if (pos < 0)
-        {
-            cout << "Position Must be greater than zero" << endl;
+            cout << "Position must be greater than zero.\n";
             return;
         }
         if (pos == 1)
@@ -399,14 +390,24 @@ public:
             push_front(value);
             return;
         }
-        node *newInsertion = new node(value);
-        node *temp = head;
-        for (int i = 0; i < pos - 1; i++)
+
+        node *previous = head;
+        for (int index = 2; index < pos && previous != NULL; ++index)
+            previous = previous->next;
+        if (previous == NULL)
         {
-            temp = temp->next;
+            cout << "Position is past the end of the list.\n";
+            return;
         }
-        newInsertion->next = temp->next;
-        temp->next = newInsertion;
+        if (previous == tail)
+        {
+            push_back(value);
+            return;
+        }
+
+        node *insertion = new node(value);
+        insertion->next = previous->next;
+        previous->next = insertion;
     }
     // Search for the first matching value.
 
