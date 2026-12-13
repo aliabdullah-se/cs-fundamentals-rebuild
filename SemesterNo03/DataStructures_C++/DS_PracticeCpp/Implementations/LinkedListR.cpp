@@ -1,119 +1,81 @@
 #include <iostream>
-//#include <bits/stdc++.h>
 using namespace std;
 
-class SinlgyLinkedList
+class SinglyLinkedList
 {
-    class Node
+    struct Node
     {
         int data;
-        Node *next;
-
-        Node()
-        {
-            data = 0;
-            next = NULL;
-        }
-
-        Node(int data)
-        {
-            this->data = data;
-            next = NULL;
-        }
+        Node *next = nullptr;
     };
 
+    Node *head = nullptr;
+    Node *tail = nullptr;
+
 public:
-    Node *head;
-    Node *tail;
+    SinglyLinkedList() = default;
+    SinglyLinkedList(const SinglyLinkedList &) = delete;
+    SinglyLinkedList &operator=(const SinglyLinkedList &) = delete;
 
-
-    SinlgyLinkedList()
+    ~SinglyLinkedList()
     {
-        head = tail = NULL;
+        while (head != nullptr)
+        {
+            Node *next = head->next;
+            delete head;
+            head = next;
+        }
     }
 
     void Push_Front(int data)
     {
-        Node *newNode = new node(data);
-        if (head == NULL)
-        {
-            head = tail = newNode;
-        }
-        else
-        {
-            newNode->next = head;
-            head = newNode;
-        }
+        head = new Node{data, head};
+        if (tail == nullptr)
+            tail = head;
     }
 
     void Push_Back(int data)
     {
-        Node *newNode = new node(data);
-        if (head == NULL)
-        {
-            head = tail = newNode;
-        }
-        else
-        {
+        Node *newNode = new Node{data};
+        if (tail != nullptr)
             tail->next = newNode;
-            tail = newNode;
-        }
+        else
+            head = newNode;
+        tail = newNode;
     }
 
-    void Push_Back(int data) // O(n)
+    // This O(n) variant traverses the nodes before appending.
+    void Push_Back_Linear(int data)
     {
-        if (head == NULL)
+        if (head == nullptr)
         {
-            head = tail = newNode;
+            Push_Back(data);
+            return;
         }
-        else
-        {
-            Node *temp = head;
-            while (head->next != NULL)
-            {
-                temp = temp->next;
-            }
-            temp = newNode;
-        }
+
+        Node *last = head;
+        while (last->next != nullptr)
+            last = last->next;
+        last->next = new Node{data};
+        tail = last->next;
     }
 
-    // Print List ()
-    void Print_List()
+    void Print_List() const
     {
-        if (head == NULL)
-        {
-            cout << "List is Empty" << endl;
-        }
-        else
-        {
-            Node *temp = head;
-            while (temp != NULL)
-            {
-                cout << temp->data << " -> ";
-                temp = temp->next;
-            }
-        }
-        cout<< " NULL " << endl;
+        for (const Node *node = head; node != nullptr; node = node->next)
+            cout << node->data << " -> ";
+        cout << "NULL\n";
     }
 };
 
 int main()
 {
-   ios_base::sync_with_stdio(false);
-   cin.tie(NULL);
-
-   SinlgyLinkedList L1;
-   L1.Push_Back(10);
-   L1.Push_Back(20);
-   L1.Push_Back(30);
-   L1.Push_Front(10);
-   L1.Push_Front(20);
-   L1.Push_Front(30);
-
-   cout<<"Printing the Singly List "<<endl;
-
-   L1.Print_List();
-
-   system("pause");
-    return 0;
+    SinglyLinkedList list;
+    list.Push_Back(10);
+    list.Push_Back_Linear(20);
+    list.Push_Back(30);
+    list.Push_Front(10);
+    list.Push_Front(20);
+    list.Push_Front(30);
+    list.Print_List();
 }
