@@ -1,4 +1,5 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main() {
@@ -10,8 +11,7 @@ int main() {
     cout << endl;
     
     //  Declaring variables
-    int zipCode;
-    int firstTwoDigits;
+    string zipCode;
     
     //  A Message about zip codes
     cout << "Examples of zip codes:" << endl;
@@ -23,17 +23,18 @@ int main() {
     
     //  Getting input from user
     cout << "Enter 5-digit zip code: ";
-    cin >> zipCode;
+    if (!(cin >> zipCode) || zipCode.size() != 5 ||
+        zipCode.find_first_not_of("0123456789") != string::npos) {
+        cerr << "Please enter a five-digit postal code.\n";
+        return 1;
+    }
     cout << endl;
     
     //  Validating zip code (should be 5 digits)
-    if (zipCode < 10000 || zipCode > 99999) {
-        cout << "Error: Please enter a valid 5-digit zip code!" << endl;
-        return 0;
-    }
+
     
     //  Extracting first two digits
-    firstTwoDigits = zipCode / 1000;  // This gives us first 2 digits
+    const int firstTwoDigits = (zipCode[0] - '0') * 10 + (zipCode[1] - '0');
     
     cout << "Zip Code: " << zipCode << endl;
     cout << "First two digits: " << firstTwoDigits << endl;
