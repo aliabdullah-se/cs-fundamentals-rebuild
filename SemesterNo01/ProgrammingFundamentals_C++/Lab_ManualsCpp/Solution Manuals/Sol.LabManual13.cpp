@@ -1,3 +1,5 @@
+// The default build runs the library demo. Define SERVICE_RECORD_DEMO for the service demo.
+#ifndef SERVICE_RECORD_DEMO
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -175,7 +177,8 @@ int main()
     do
     {
         cout << "\n1. Create Library File\n2. Append Books\n3. Display All Books\n4. Search Book\n5. Exit\nEnter choice: ";
-        cin >> choice;
+        if (!(cin >> choice))
+            return 0;
 
         if (choice == 1)
             createLibraryFile();
@@ -195,8 +198,9 @@ int main()
     return 0;
 }
 
-// Question no 02
+#else
 
+// Question 2: vehicle service records.
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -337,7 +341,8 @@ int main()
     do
     {
         cout << "\n1. Create Service File\n2. Append Record\n3. Display Records\n4. Calculate Revenue\n5. Exit\nEnter choice: ";
-        cin >> choice;
+        if (!(cin >> choice))
+            return 0;
 
         if (choice == 1)
             createServiceFile();
@@ -356,3 +361,4 @@ int main()
 
     return 0;
 }
+#endif
