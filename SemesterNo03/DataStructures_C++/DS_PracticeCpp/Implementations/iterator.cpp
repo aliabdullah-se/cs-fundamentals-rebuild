@@ -1,50 +1,57 @@
+#include <iostream>
+
+struct Node
+{
+    int data;
+    Node *next;
+};
+
 class Iterator
 {
     Node *ptr;
 
 public:
-    Iterator(Node *p = NULL)
-    {
-        ptr = p;
-    }
-    int &operator*()
+    explicit Iterator(Node *node = nullptr) : ptr(node) {}
+
+    int &operator*() const
     {
         return ptr->data;
-        
-    } // *it gives the data
+    }
 
-    Iterator &operator++() // ++it moves to next node
+    Iterator &operator++()
     {
         ptr = ptr->next;
         return *this;
     }
-    bool operator!=(const Iterator &other) const
-    {
-        return ptr != other.ptr;
-    }
+
     bool operator==(const Iterator &other) const
     {
         return ptr == other.ptr;
     }
+
+    bool operator!=(const Iterator &other) const
+    {
+        return !(*this == other);
+    }
 };
 
-Iterator begin()
+struct NodeRange
 {
-    return Iterator(head);
-} // first node
-Iterator end() 
-{ 
-    return Iterator(NULL); 
-}
-     // one PAST the last node
+    Node *head;
 
-#include <iostream>
-using namespace std;
+    Iterator begin() const { return Iterator(head); }
+    Iterator end() const { return Iterator(); }
+};
 
 int main()
 {
-    ios::sync_with_stdio(false);
-    cin.tie(NULL);
+    Node third{30, nullptr};
+    Node second{20, &third};
+    Node first{10, &second};
+    const NodeRange list{&first};
 
-    return 0;
+    for (int &value : list)
+        value *= 2;
+    for (int value : list)
+        std::cout << value << '\n';
 }
