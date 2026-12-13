@@ -3,86 +3,67 @@ using namespace std;
 
 int main()
 {
-    int cNum, qty, userID = 1, serviceTax, Total, price;
-    serviceTax = 0;
-    Total = 0;
-    // Here the do while loop will run the principal code until the user enters 0 to exit
-    do
+    const char *names[] = {"Espresso", "Latte", "Cappuccino"};
+    const int prices[] = {230, 150, 250};
+
+    long long userId = 1;
+    while (true)
     {
-        cout << "================================" << endl;
-        cout << "Welcome to Fast Hub Coffee Shop" << endl;
-        cout << "================================" << endl;
-        // Menu Display
-        cout << "Menu: " << endl;
-        cout << "1. Espresso - Rs 230" << endl;
-        cout << "2. Latte - Rs 150" << endl;
-        cout << "3. Cappuccino - Rs 250" << endl;
-        // Taking user input for coffee choice and quantity
-        cout << "Enter your choice (1-3) or 0 to exit: ";
-        cin >> cNum;
-        cout << "Enter the number of cups: ";
-        cin >> qty;
-        // Calculating price based on choice and quantity
-        if (cNum == 1)
+        cout << "\nWelcome to Fast Hub Coffee Shop\n"
+             << "1. Espresso - Rs 230\n2. Latte - Rs 150\n3. Cappuccino - Rs 250\n"
+             << "Enter your choice (1-3) or 0 to exit: ";
+
+        int choice;
+        if (!(cin >> choice))
+            return cin.eof() ? 0 : 1;
+        if (choice == 0)
         {
-            cout << "You ordered " << qty << " Espresso(s)." << endl;
-            price = 230 * qty;
+            cout << "Thank you for visiting Fast Hub Coffee Shop!\n";
+            return 0;
         }
-        else if (cNum == 2)
+        if (choice < 1 || choice > 3)
         {
-            cout << "You ordered " << qty << " Latte(s)." << endl;
-            price = 150 * qty;
-        }
-        else if (cNum == 3)
-        {
-            cout << "You ordered " << qty << " Cappuccino(s)." << endl;
-            price = 250 * qty;
-        }
-        else if (cNum < 0 || cNum > 3)
-        {
-            cout << "Invalid choice. Please select a valid option." << endl;
+            cout << "Invalid choice. Please select a valid option.\n";
             continue;
         }
-        else if (cNum == 0)
+
+        int quantity;
+        cout << "Enter the number of cups: ";
+        if (!(cin >> quantity) || quantity <= 0)
         {
-            cout << "Thank you for visiting Fast Hub Coffee Shop!" << endl;
-            break;
-        }
-        // Asking for additional options and updating price accordingly
-        cout << "Need Added Sugar? (Y for Yes, N for No): ";
-        char sugar;
-        cin >> sugar;
-        if (sugar == 'Y' || sugar == 'y')
-        {
-            price += 30 * qty;
-            cout << "Added sugar for " << qty << " cup(s)." << endl;
+            cerr << "Enter a positive number of cups.\n";
+            return 1;
         }
 
-        cout << "Need Whipped Cream? (Y for Yes, N for No): ";
-        char cream;
-        cin >> cream;
-        if (cream == 'Y' || cream == 'y')
+        char sugar, cream;
+        cout << "Need added sugar? (Y/N): ";
+        if (!(cin >> sugar) || (sugar != 'Y' && sugar != 'y' && sugar != 'N' && sugar != 'n'))
         {
-            price += 50 * qty;
-            cout << "Added whipped cream for " << qty << " cup(s)." << endl;
+            cerr << "Answer Y or N for sugar.\n";
+            return 1;
         }
-        // Calculating service tax and total amount
-        serviceTax = price * 0.20;
-        Total = price + serviceTax;
-        // Displaying order summary
-        cout << "================================" << endl;
-        cout << "Your order will be ready shortly. Enjoy your coffee!" << endl;
-        cout << "================================" << endl;
-        cout << "Summary Of Your Order" << endl;
-        cout << "======================" << endl;
-        cout << "User ID: " << userID << endl;
-        cout << "Coffee Type: " << cNum << endl;
-        cout << "Quantity: " << qty << endl;
-        cout << "Price: Rs " << price << endl;
-        cout << "Service Tax: Rs " << serviceTax << endl;
-        cout << "Total Amount: Rs " << Total << endl;
-        cout << "======================" << endl;
-        // Incrementing user ID for next order
-        userID++;
-    } while (cNum != 0);
+        cout << "Need whipped cream? (Y/N): ";
+        if (!(cin >> cream) || (cream != 'Y' && cream != 'y' && cream != 'N' && cream != 'n'))
+        {
+            cerr << "Answer Y or N for whipped cream.\n";
+            return 1;
+        }
+
+        int unitPrice = prices[choice - 1];
+        if (sugar == 'Y' || sugar == 'y')
+            unitPrice += 30;
+        if (cream == 'Y' || cream == 'y')
+            unitPrice += 50;
+        const long long price = 1LL * unitPrice * quantity;
+        // All prices are multiples of five rupees, so the 20% tax is exact.
+        const long long tax = price / 5;
+
+        cout << "\nSummary Of Your Order\n"
+             << "User ID: " << userId++ << '\n'
+             << "Coffee Type: " << names[choice - 1] << '\n'
+             << "Quantity: " << quantity << '\n'
+             << "Price: Rs " << price << '\n'
+             << "Service Tax: Rs " << tax << '\n'
+             << "Total Amount: Rs " << price + tax << '\n';
+    }
 }
