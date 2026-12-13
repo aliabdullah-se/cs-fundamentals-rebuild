@@ -1,31 +1,35 @@
 #include <iostream>
+#include <stack>
+#include <utility>
 using namespace std;
 
 const int ROWS = 6, COLS = 8;
 
-/*
-  Think about it: on a 1000 x 1000 grid that is all land, one island has 1,000,000
-  cells, so fillIsland would go about a million calls deep. Every call takes some
-  space on the call stack and the stack is small (usually only a few MB), so the
-  program would crash with a stack overflow. The fix is to use our own stack (like
-  an array or a linked list stack allocated on the heap) that stores the cells still
-  to visit. Push the starting cell, then keep popping a cell, marking it visited,
-  counting it and pushing its unvisited land neighbours until the stack is empty.
-  The heap has far more room than the call stack so it does not crash.
-*/
-
-// O(cells in the island), each cell is visited once
+// An explicit stack keeps traversal depth independent of the C++ call stack.
 int fillIsland(const char grid[ROWS][COLS + 1], bool visited[ROWS][COLS], int r, int c) {
-    if (r < 0 || r >= ROWS || c < 0 || c >= COLS)
-        return 0;
-    if (grid[r][c] != '#' || visited[r][c])
-        return 0;
+    stack<pair<int, int>> pending;
+    auto visit = [&](int row, int col) {
+        if (row < 0 || row >= ROWS || col < 0 || col >= COLS)
+            return;
+        if (grid[row][col] != '#' || visited[row][col])
+            return;
+        // Mark on push so adjacent cells never queue the same position twice.
+        visited[row][col] = true;
+        pending.emplace(row, col);
+    };
 
-    visited[r][c] = true;
-    return 1 + fillIsland(grid, visited, r - 1, c)
-             + fillIsland(grid, visited, r + 1, c)
-             + fillIsland(grid, visited, r, c - 1)
-             + fillIsland(grid, visited, r, c + 1);
+    visit(r, c);
+    int size = 0;
+    while (!pending.empty()) {
+        const auto [row, col] = pending.top();
+        pending.pop();
+        ++size;
+        visit(row - 1, col);
+        visit(row + 1, col);
+        visit(row, col - 1);
+        visit(row, col + 1);
+    }
+    return size;
 }
 
 // O(rows * cols), every cell is checked once and filled at most once
