@@ -2,36 +2,32 @@
 #include <vector>
 using namespace std;
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(NULL);
-    
-    vector<int> vec;
-    
-    vec.push_back(10);
-    vec.push_back(20);
-    vec.push_back(30);
-    vec.push_back(40);
-    vec.push_back(60);
-    vec.push_back(90);
+void printVector(const char *label, const vector<int> &values)
+{
+    cout << label;
+    for (int value : values)
+        cout << ' ' << value;
+    cout << '\n';
+}
 
-    for(int val : vec)
-    {
-         cout<< vec.
-    }
+int main()
+{
+    vector<int> values;
+    values.push_back(10);
+    values.push_back(20);
+    values.push_back(30);
+    values.push_back(40);
+    values.push_back(60);
+    values.push_back(90);
+    printVector("Appended:", values);
 
-    cout<<endl;
-    
-    vector<int> vec2(5,-999);
-     
-    cout<<endl;
+    const vector<int> filled(5, -999);
+    printVector("Filled:", filled);
 
-    vector<int> vec3 = {1,2,3,4,5};
+    const vector<int> listed = {1, 2, 3, 4, 5};
+    printVector("Initializer list:", listed);
 
-    cout<<endl;
-
-    vector<int>vec1(vec);
-
-
-    return 0;
+    const vector<int> copy(values);
+    values[0] = 99;
+    printVector("Independent copy:", copy);
 }
