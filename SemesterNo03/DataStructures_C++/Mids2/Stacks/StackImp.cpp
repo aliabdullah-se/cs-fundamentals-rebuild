@@ -112,30 +112,61 @@
 
 
 #include <iostream>
-using namespace std;
+#include <optional>
 
-class Stack{
-    class node
+class Stack
+{
+    struct Node
     {
-          int data;
-          node* next;
-          public:
-          
-    node(int data)
-    {
-     this->data=data;
-     next = NULL;     
-    }
+        int value;
+        Node *next;
     };
-   node* head;
-   node* tail; 
+    Node *top = nullptr;
+
+public:
+    Stack() = default;
+    Stack(const Stack &) = delete;
+    Stack &operator=(const Stack &) = delete;
+
+    ~Stack()
+    {
+        while (top != nullptr)
+            pop();
+    }
+
+    void push(int value)
+    {
+        top = new Node{value, top};
+    }
+
+    std::optional<int> peek() const
+    {
+        if (top == nullptr)
+            return std::nullopt;
+        return top->value;
+    }
+
+    std::optional<int> pop()
+    {
+        if (top == nullptr)
+            return std::nullopt;
+
+        Node *oldTop = top;
+        int value = oldTop->value;
+        top = oldTop->next;
+        delete oldTop;
+        return value;
+    }
 };
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(NULL);
+int main()
+{
+    Stack stack;
+    stack.push(10);
+    stack.push(20);
+    stack.push(30);
 
-    
-
+    while (const auto value = stack.pop())
+        std::cout << *value << '\n';
     return 0;
 }
