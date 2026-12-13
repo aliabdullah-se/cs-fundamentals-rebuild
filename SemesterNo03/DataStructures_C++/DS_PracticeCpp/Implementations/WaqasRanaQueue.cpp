@@ -1,3 +1,5 @@
+// Build with -DLINKED_QUEUE_DEMO to run the linked queue instead of the array queue.
+#ifndef LINKED_QUEUE_DEMO
 #include<iostream>
 using namespace std;
 class Queue{
@@ -11,6 +13,8 @@ class Queue{
 	front=rear=-1;
          count = 0;
      }
+     Queue(const Queue &) = delete;
+     Queue &operator=(const Queue &) = delete;
 	bool isEmpty()
 	{
 		return count==0;
@@ -88,6 +92,8 @@ int main(){
 
 
 
+#else
+
 #include<iostream>
 using namespace std;
 
@@ -110,6 +116,9 @@ class Queue{
     {
         front = rear = NULL;
     }
+    Queue(const Queue &) = delete;
+    Queue &operator=(const Queue &) = delete;
+
     bool isEmpty()
     {
         return front == NULL;
@@ -120,6 +129,7 @@ class Queue{
         if(isEmpty())
         {
             front = rear = nn;
+            return;
         }
         rear->next = nn;
         rear = nn;
@@ -187,5 +197,4 @@ int main()
     }
     return 0;
 }
-
-
+#endif
