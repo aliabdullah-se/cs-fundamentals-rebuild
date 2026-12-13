@@ -13,6 +13,10 @@ int dc[] = {0, 0, -1, 1};
 // Finds the fewest moves from (sr,sc) to (er,ec), or -1 if there is no way
 // Time: O(R x C) because every cell enters the queue at most once and each
 // cell checks only 4 neighbours. Space: O(R x C) for the arrays and queue
+bool isCell(int row, int col) {
+    return row >= 0 && row < ROWS && col >= 0 && col < COLS;
+}
+
 int shortestEscape(const char maze[ROWS][COLS + 1],
                    int sr, int sc, int er, int ec,
                    int dist[ROWS][COLS],
@@ -24,6 +28,10 @@ int shortestEscape(const char maze[ROWS][COLS + 1],
             parentC[i][j] = -1;
         }
     }
+
+    if (!isCell(sr, sc) || !isCell(er, ec) ||
+        maze[sr][sc] == '#' || maze[er][ec] == '#')
+        return -1;
 
     queue<pair<int, int> > q;
     dist[sr][sc] = 0;
@@ -39,7 +47,7 @@ int shortestEscape(const char maze[ROWS][COLS + 1],
             int nr = r + dr[d];
             int nc = c + dc[d];
 
-            if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) continue;  // outside the grid
+            if (!isCell(nr, nc)) continue;                                // outside the grid
             if (maze[nr][nc] == '#') continue;                           // wall
             if (dist[nr][nc] != -1) continue;                            // already reached
 
@@ -57,14 +65,22 @@ int shortestEscape(const char maze[ROWS][COLS + 1],
 void markRoute(char maze[ROWS][COLS + 1],
                int sr, int sc, int er, int ec,
                const int parentR[ROWS][COLS], const int parentC[ROWS][COLS]) {
-    int r = parentR[er][ec];
-    int c = parentC[er][ec];
-    while (!(r == sr && c == sc)) {
-        maze[r][c] = '*';
-        int pr = parentR[r][c];
-        int pc = parentC[r][c];
-        r = pr;
-        c = pc;
+    if (!isCell(sr, sc) || !isCell(er, ec))
+        return;
+
+    // A zero-length route has no intermediate cells to mark.
+    if (sr != er || sc != ec) {
+        int r = parentR[er][ec];
+        int c = parentC[er][ec];
+        while (r != sr || c != sc) {
+            if (!isCell(r, c))
+                return;
+            maze[r][c] = '*';
+            int pr = parentR[r][c];
+            int pc = parentC[r][c];
+            r = pr;
+            c = pc;
+        }
     }
     for (int i = 0; i < ROWS; i++) {
         cout << maze[i] << endl;
