@@ -1,11 +1,34 @@
-# 🎓 University Coding Tasks
- 
-A collection of my coding assignments, labs, and projects from university. Each task is organized by course so everything is easy to find, run, and review.
- 
-> **Student:** Ali Abdullah
-> **University:** Your University Name
-> **Program:** BS Computer Science (Semester X)
-> **Roll No:** 25L-3022
-> I'll be improving my fundamentals
-> i'll doo more manuals for better understanding of code and concepts
----
+# University Coding Tasks
+
+A collection of my university coding assignments, labs, and practice exercises. I use the lab manuals and solutions to review the concepts and strengthen my programming fundamentals.
+
+**Student** Ali Abdullah Â· **Roll number** 25L-3022
+
+## Coursework
+
+| Semester | Course | Material |
+| --- | --- | --- |
+| 1 | [Programming Fundamentals](SemesterNo01/ProgrammingFundamentals_C%2B%2B) | C++ basics, input validation, loops, arrays, and file handling |
+| 2 | [Object-Oriented Programming](SemesterNo02/ObjectOrientedProgramming_C%2B%2B) | Classes, constructors, pointers, and object ownership |
+| 3 | [Data Structures](SemesterNo03/DataStructures_C%2B%2B) | Lists, stacks, queues, trees, and standard-library exercises |
+
+## Build and run an example
+
+From the repository root in Git Bash, use a C++17 compiler to build one source file at a time. Each runnable exercise has its own `main`.
+
+```bash
+g++ -std=c++17 -Wall -Wextra \
+  SemesterNo03/DataStructures_C++/StandardTemplateLibrary/STL1_Vectors.cpp \
+  -o vector-demo.exe
+./vector-demo.exe
+```
+
+The vector demo prints examples of appending, fill construction, initializer lists, and copying.
+
+Several practice files contain more than one demo. Select the variant with a compiler flag.
+
+| File | Default demo | Variant |
+| --- | --- | --- |
+| `Sol.LabManual13.cpp` | Library records | `-DSERVICE_RECORD_DEMO` for vehicle service records |
+| `LinkedList.cpp` | Linked list with insertion, removal, and search | `-DLINKED_LIST_DEMO=1` or `-DLINKED_LIST_DEMO=2` for the earlier examples |
+| `WaqasRanaQueue.cpp` | Circular array queue | `-DLINKED_QUEUE_DEMO` for the linked queue |
