@@ -1,44 +1,56 @@
 #include <iostream>
 using namespace std;
 
-void searchPattern(char text[], char pattern[])
-{
-for (int i = 0;  i<= text[MAX]-pattern[MAX]; i++)
-{
-    
-}
-}
+constexpr int MAX = 500;
 
-const int MAX = 500;
-
-int getLen(char arr[])
+int getLen(const char text[])
 {
-    int count = 0;
-    while( arr[count] != '\0' )
-    count++;
-
-    return count;
+    int length = 0;
+    while (text[length] != '\0')
+        ++length;
+    return length;
 }
 
-int main() {
-     char text[MAX];
-     char pattern[MAX];
+void searchPattern(const char text[], const char pattern[])
+{
+    const int textLength = getLen(text);
+    const int patternLength = getLen(pattern);
+    bool found = false;
 
-     cout<<"Enter The Text in the Line: "<<endl;
-     cin.getline(text, MAX);
+    for (int start = 0; start <= textLength - patternLength; ++start)
+    {
+        int matched = 0;
+        while (matched < patternLength && text[start + matched] == pattern[matched])
+            ++matched;
+        if (matched == patternLength)
+        {
+            cout << "Match at index " << start << '\n';
+            found = true;
+        }
+    }
 
-     
-     cout<<"Enter The pattern in the Line: "<<endl;
-     cin.getline(pattern, MAX);
+    if (!found)
+        cout << "Pattern not found.\n";
+}
 
-     cout<< text <<endl;
-     cout<< pattern <<endl;
+int main()
+{
+    char text[MAX];
+    char pattern[MAX];
 
-     //Getting Lengths without SLegnth Function...
+    cout << "Enter the text: ";
+    if (!cin.getline(text, MAX))
+    {
+        cerr << "Enter a text line of at most " << MAX - 1 << " characters.\n";
+        return 1;
+    }
 
-     cout << getLen(text) << endl;
-     cout << getLen(pattern) << endl;
+    cout << "Enter the pattern: ";
+    if (!cin.getline(pattern, MAX) || pattern[0] == '\0')
+    {
+        cerr << "Enter a nonempty pattern of at most " << MAX - 1 << " characters.\n";
+        return 1;
+    }
 
-
-    return 0;
+    searchPattern(text, pattern);
 }
