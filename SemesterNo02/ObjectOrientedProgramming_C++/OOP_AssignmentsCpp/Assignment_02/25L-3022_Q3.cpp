@@ -1,4 +1,6 @@
 #include <iostream>
+#include <limits>
+#include <stdexcept>
 using namespace std;
 
 class CalendarDate
@@ -29,54 +31,47 @@ private:
         return true;
     }
 
-    // Convert Date to total days since 01-01-2000
-    int toTotalDays() const
+    static long long daysBeforeYear(long long yearNumber)
     {
-        int total = 0;
-        for (int y = 2000; y < year; y++)
-        {
-            total += isLeapYear(y) ? 366 : 365;
-        }
-        for (int m = 1; m < month; m++)
-        {
+        const long long completedYears = yearNumber - 1;
+        return 365 * completedYears + completedYears / 4
+               - completedYears / 100 + completedYears / 400;
+    }
+
+    // Use 01-01-0001 as the zero-based ordinal for all calendar arithmetic.
+    long long toTotalDays() const
+    {
+        long long total = daysBeforeYear(year) + day - 1;
+        for (int m = 1; m < month; ++m)
             total += daysInMonth(m, year);
-        }
-        total += day - 1;
         return total;
     }
 
-    // Convert total days back to Date
-    void fromTotalDays(int totalDays)
+    void fromTotalDays(long long totalDays)
     {
-        year = 2000;
-        while (true)
+        long long first = 1;
+        long long last = 1LL + numeric_limits<int>::max();
+        if (totalDays < 0 || totalDays >= daysBeforeYear(last))
+            throw out_of_range("Date is outside the supported year range");
+
+        while (first + 1 < last)
         {
-            int daysInYear = isLeapYear(year) ? 366 : 365;
-            if (totalDays >= daysInYear)
-            {
-                totalDays -= daysInYear;
-                year++;
-            }
+            const long long middle = first + (last - first) / 2;
+            if (daysBeforeYear(middle) <= totalDays)
+                first = middle;
             else
-            {
-                break;
-            }
+                last = middle;
         }
+
+        year = static_cast<int>(first);
+        totalDays -= daysBeforeYear(year);
         month = 1;
-        while (true)
+        while (totalDays >= daysInMonth(month, year))
         {
-            int dim = daysInMonth(month, year);
-            if (totalDays >= dim)
-            {
-                totalDays -= dim;
-                month++;
-            }
-            else
-            {
-                break;
-            }
+            totalDays -= daysInMonth(month, year);
+            ++month;
         }
-        day = totalDays + 1;
+        day = static_cast<int>(totalDays) + 1;
     }
 
 public:
@@ -104,9 +99,10 @@ public:
         }
     }
 
+    // Keep this constructor's public offset relative to 01-01-2000.
     CalendarDate(int totalDays)
     {
-        fromTotalDays(totalDays);
+        fromTotalDays(daysBeforeYear(2000) + totalDays);
     }
 
     CalendarDate(const CalendarDate &other)
@@ -154,10 +150,20 @@ public:
     }
 
     // Arithmetic
-    CalendarDate operator+(int n) const { return CalendarDate(toTotalDays() + n); }
+    CalendarDate operator+(int n) const
+    {
+        CalendarDate result(*this);
+        result.addDays(n);
+        return result;
+    }
     friend CalendarDate operator+(int n, const CalendarDate &d) { return d + n; }
-    CalendarDate operator-(int n) const { return CalendarDate(toTotalDays() - n); }
-    int operator-(const CalendarDate &other) const { return toTotalDays() - other.toTotalDays(); }
+    CalendarDate operator-(int n) const
+    {
+        CalendarDate result(*this);
+        result.subtractDays(n);
+        return result;
+    }
+    long long operator-(const CalendarDate &other) const { return toTotalDays() - other.toTotalDays(); }
 
     // Compound
     CalendarDate &operator+=(int n)
@@ -219,7 +225,8 @@ public:
     friend istream &operator>>(istream &is, CalendarDate &d)
     {
         int dd, mm, yy;
-        is >> dd >> mm >> yy;
+        if (!(is >> dd >> mm >> yy))
+            return is;
         if (d.isValid(dd, mm, yy))
         {
             d.day = dd;
@@ -266,75 +273,89 @@ int main()
 
         if (cin.fail())
         {
+            if (cin.eof())
+                return 0;
             cin.clear();
             cin.ignore(1000, '\n');
             cout << "Invalid Input! Please enter a valid number." << endl;
             continue;
         }
 
-        switch (choice)
+        try
         {
-        case 1:
-            cout << "Enter date (DD MM YYYY): ";
-            cin >> d1;
-            break;
-        case 2:
-            cout << "Date is: " << d1 << endl;
-            break;
-        case 3:
-            int addD;
-            cout << "Add days: ";
-            cin >> addD;
-            d1 += addD;
-            cout << "New Date: " << d1 << endl;
-            break;
-        case 4:
-            int subD;
-            cout << "Subtract days: ";
-            cin >> subD;
-            d1 -= subD;
-            cout << "New Date: " << d1 << endl;
-            break;
-        case 5:
-            cout << "Enter second date (DD MM YYYY): ";
-            cin >> d2;
-            cout << "Equal? " << (d1 == d2 ? "Yes" : "No") << endl;
-            cout << "First < Second? " << (d1 < d2 ? "Yes" : "No") << endl;
-            cout << "First > Second? " << (d1 > d2 ? "Yes" : "No") << endl;
-            break;
-        case 6:
-            cout << "Enter second date (DD MM YYYY): ";
-            cin >> d2;
-            cout << "Difference: " << (d1 - d2) << " days" << endl;
-            break;
-        case 7:
-            cout << "Original: " << d1 << endl;
-            cout << "Prefix (++d1): " << ++d1 << endl;
-            cout << "Postfix (d1++): " << d1++ << " (now " << d1 << ")" << endl;
-            break;
-        case 8:
-            cout << "Original: " << d1 << endl;
-            cout << "Prefix (--d1): " << --d1 << endl;
-            cout << "Postfix (d1--): " << d1-- << " (now " << d1 << ")" << endl;
-            break;
-        case 9:
-            int cDays;
-            cout << "Add using += : ";
-            cin >> cDays;
-            d1 += cDays;
-            cout << "New Date: " << d1 << endl;
-            break;
-        case 10:
-            cout << "Leap year? " << (d1.isLeapYear() ? "Yes" : "No") << endl;
-            break;
-        case 11:
-            d1();
-            break;
-        case 12:
-            cout << "Exiting Calendar System. !!!" << endl;
-            break;
-        default:
-            cout << "Invalid choice! Enter between 1 and 12." << endl;
+            switch (choice)
+            {
+            case 1:
+                cout << "Enter date (DD MM YYYY): ";
+                cin >> d1;
+                break;
+            case 2:
+                cout << "Date is: " << d1 << endl;
+                break;
+            case 3:
+                int addD;
+                cout << "Add days: ";
+                if (!(cin >> addD))
+                    break;
+                d1 += addD;
+                cout << "New Date: " << d1 << endl;
+                break;
+            case 4:
+                int subD;
+                cout << "Subtract days: ";
+                if (!(cin >> subD))
+                    break;
+                d1 -= subD;
+                cout << "New Date: " << d1 << endl;
+                break;
+            case 5:
+                cout << "Enter second date (DD MM YYYY): ";
+                if (!(cin >> d2))
+                    break;
+                cout << "Equal? " << (d1 == d2 ? "Yes" : "No") << endl;
+                cout << "First < Second? " << (d1 < d2 ? "Yes" : "No") << endl;
+                cout << "First > Second? " << (d1 > d2 ? "Yes" : "No") << endl;
+                break;
+            case 6:
+                cout << "Enter second date (DD MM YYYY): ";
+                if (!(cin >> d2))
+                    break;
+                cout << "Difference: " << (d1 - d2) << " days" << endl;
+                break;
+            case 7:
+                cout << "Original: " << d1 << endl;
+                cout << "Prefix (++d1): " << ++d1 << endl;
+                cout << "Postfix (d1++): " << d1++ << " (now " << d1 << ")" << endl;
+                break;
+            case 8:
+                cout << "Original: " << d1 << endl;
+                cout << "Prefix (--d1): " << --d1 << endl;
+                cout << "Postfix (d1--): " << d1-- << " (now " << d1 << ")" << endl;
+                break;
+            case 9:
+                int cDays;
+                cout << "Add using += : ";
+                if (!(cin >> cDays))
+                    break;
+                d1 += cDays;
+                cout << "New Date: " << d1 << endl;
+                break;
+            case 10:
+                cout << "Leap year? " << (d1.isLeapYear() ? "Yes" : "No") << endl;
+                break;
+            case 11:
+                d1();
+                break;
+            case 12:
+                cout << "Exiting Calendar System. !!!" << endl;
+                break;
+            default:
+                cout << "Invalid choice! Enter between 1 and 12." << endl;
+            }
+        }
+        catch (const out_of_range &error)
+        {
+            cerr << error.what() << '\n';
         }
     } while (choice != 12);
 
