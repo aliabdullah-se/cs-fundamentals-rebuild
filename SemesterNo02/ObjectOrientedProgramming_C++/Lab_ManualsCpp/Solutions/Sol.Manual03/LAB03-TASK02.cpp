@@ -1,103 +1,66 @@
-#include<iostream>
+#include <iostream>
+#include <memory>
+#include <utility>
+#include <vector>
 using namespace std;
 
-void input(int**arr, int size)
+using Grid = vector<unique_ptr<int[]>>;
+
+void display(const Grid &grid)
 {
-	cout << "\nEnter Elements in [" << size << " x " << size << "] Grid: " << endl;
-	for (int i = 0; i < size; i++)
-	{
-		for (int j = 0; j < size; j++)
-		{
-			cout << "Enter at [" << i << "][" << j << "]: ";
-			cin >> *(*(arr + i) + j);
-		}
-	}
+    for (const auto &row : grid)
+    {
+        cout << '{';
+        for (size_t col = 0; col < grid.size(); ++col)
+        {
+            if (col > 0)
+                cout << ", ";
+            cout << row[col];
+        }
+        cout << "}\n";
+    }
 }
 
-void display(int**arr, int size)
+void transposeArray(Grid &grid)
 {
-	cout << "\nEntered Grid is: " << endl;
-	for (int i = 0; i < size; i++)
-	{
-		cout << "{";
-		for (int j = 0; j < size; j++)
-		{
-			cout << *(*(arr + i) + j);
-
-			if (j != size - 1)
-			{
-				cout << ", ";
-			}
-		}
-		cout << "}" << endl;
-	}
-}
-
-void transposeArray(int**trans, int**arr, int size)
-{
-	for (int i = 0; i < size; i++)
-	{
-		for (int j = 0; j < size; j++)
-		{
-			*(*(trans + j) + i) = *(*(arr + i) + j);
-		}
-	}
+    for (size_t row = 0; row < grid.size(); ++row)
+    {
+        // Each pair across the main diagonal is swapped exactly once.
+        for (size_t col = row + 1; col < grid.size(); ++col)
+            swap(grid[row][col], grid[col][row]);
+    }
 }
 
 int main()
 {
-	int size;
-	do
-	{
-		cout << "Enter The size of Grid: ";
-		cin >> size;
+    int size;
+    cout << "Enter the size of the square grid: ";
+    if (!(cin >> size) || size <= 0)
+    {
+        cerr << "Grid size must be positive.\n";
+        return 1;
+    }
 
-		if (size <= 0)
-		{
-			cout << "ERROR: Grid Size must be greater than 0!!!" << endl;
-			cout << endl;
-		}
-	} while (size <= 0);
+    Grid grid;
+    grid.reserve(size);
+    for (int row = 0; row < size; ++row)
+    {
+        auto values = make_unique<int[]>(size);
+        cout << "Enter " << size << " integers for row " << row + 1 << ": ";
+        for (int col = 0; col < size; ++col)
+        {
+            if (!(cin >> values[col]))
+            {
+                cerr << "Expected an integer matrix element.\n";
+                return 1;
+            }
+        }
+        grid.push_back(move(values));
+    }
 
-	int rows = size;
-	int cols = size;
-
-	int**grid = new int*[rows];
-
-	for (int i = 0; i < rows; i++)
-	{
-		*(grid + i) = new int[cols];
-	}
-
-	input(grid, size);
-	display(grid, size);
-
-	int**transpose = new int*[rows];
-	for (int i = 0; i < rows; i++)
-	{
-		*(transpose + i) = new int[cols];
-	}
-	transposeArray(transpose, grid, size);
-	display(transpose, size);
-
-
-	for (int i = 0; i < rows; i++)
-	{
-		delete[] * (grid + i);
-	}
-
-	delete[] grid;
-	grid = nullptr;
-
-	for (int i = 0; i < rows; i++)
-	{
-		delete[] * (transpose + i);
-	}
-
-	delete[] transpose;
-	transpose = nullptr;
-	
-
-	system("pause");
-	return 0;
+    cout << "Original grid\n";
+    display(grid);
+    transposeArray(grid);
+    cout << "Transposed grid\n";
+    display(grid);
 }
