@@ -215,6 +215,15 @@ public:
     {
         front = rear = NULL;
     }
+    Queue(const Queue &) = delete;
+    Queue &operator=(const Queue &) = delete;
+
+    ~Queue()
+    {
+        while (!isEmpty())
+            dequeue();
+    }
+
     bool isEmpty() const
     {
         return front == NULL;
@@ -271,10 +280,11 @@ public:
 
 int main()
 {
-    Queue q1;
-    
-    ios::sync_with_stdio(false);
-    cin.tie(NULL);
-   
+    Queue queue;
+    queue.enqueue(10);
+    queue.enqueue(20);
+    queue.enqueue(30);
+    queue.dequeue();
+    queue.display();
     return 0;
 }
