@@ -1,72 +1,50 @@
+#include <algorithm>
 #include <iostream>
 using namespace std;
 
-int longestOnesAfterRemoval(int nums[], int n)
+int longestOnesAfterRemoval(const int numbers[], int size)
 {
-    int maxLen = 0;
-
-    for (int skip = 0; skip < n; skip++)
+    int left = 0;
+    int zeros = 0;
+    int longest = 0;
+    for (int right = 0; right < size; ++right)
     {
-        int count = 0, currentMax = 0;
-
-        for (int i = 0; i < n; i++)
+        if (numbers[right] == 0)
+            ++zeros;
+        while (zeros > 1)
         {
-            if (i == skip)
-                continue;
-
-            if (nums[i] == 1)
-            {
-                count++;
-                if (count > currentMax)
-                    currentMax = count;
-            }
-            else
-            {
-                count = 0;
-            }
+            if (numbers[left] == 0)
+                --zeros;
+            ++left;
         }
-
-        if (currentMax > maxLen)
-            maxLen = currentMax;
+        // The window loses one element, including when all its elements are ones.
+        longest = max(longest, right - left);
     }
-
-    return maxLen;
+    return longest;
 }
 
 int main()
 {
-    int n;
-    int arr[1000];
-
-    do
+    constexpr int capacity = 1000;
+    int numbers[capacity];
+    int size;
+    cout << "Enter array size: ";
+    if (!(cin >> size) || size < 1 || size > capacity)
     {
-        cout << "Enter array size: ";
-        cin >> n;
-
-        if (n <= 0)
-            cout << "Error: size must be greater than 0!\n" << endl;
-
-    } while (n <= 0);
-
-    cout << "\nNote: Enter binary numbers (0 or 1 only)\n";
-    cout << "Enter " << n << " elements: " << endl;
-
-    for (int i = 0; i < n; i++)
-    {
-        cout << "Element " << i + 1 << ": ";
-        cin >> arr[i];
-        if (arr[i] != 0)
-            arr[i] = 1;
+        cerr << "Enter a size from 1 to 1000.\n";
+        return 1;
     }
 
-    cout << "\nEntered array: ";
-    for (int i = 0; i < n; i++)
-        cout << arr[i] << " ";
+    cout << "Enter " << size << " binary values: ";
+    for (int index = 0; index < size; ++index)
+    {
+        if (!(cin >> numbers[index]) || (numbers[index] != 0 && numbers[index] != 1))
+        {
+            cerr << "Enter only 0 or 1.\n";
+            return 1;
+        }
+    }
 
-    int result = longestOnesAfterRemoval(arr, n);
-    cout << "\n\nLongest run of 1's after removing one element: " << result << endl;
-
-    cout << endl;
-    system("pause");
-    return 0;
+    cout << "Longest run of 1's after removing one element: "
+         << longestOnesAfterRemoval(numbers, size) << '\n';
 }
