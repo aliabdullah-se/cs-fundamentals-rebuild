@@ -1,4 +1,6 @@
 #include <iostream>
+#include <stdexcept>
+#include <utility>
 using namespace std;
 
 class myArray
@@ -12,13 +14,17 @@ public:
         size = 0;
         ptr = nullptr;
     }
-    myArray(int size)
+    explicit myArray(int size)
     {
+        if (size < 0)
+            throw invalid_argument("Array size cannot be negative");
         this->size = size;
-        ptr = new int[size];
+        ptr = new int[size]{};
     }
-    myArray(int *arr, int size)
+    myArray(const int *arr, int size)
     {
+        if (size < 0 || (size > 0 && arr == nullptr))
+            throw invalid_argument("Array copy requires a valid size and source");
         this->size = size;
         ptr = new int[size];
         for (int i = 0; i < size; i++)
@@ -41,36 +47,22 @@ public:
         {
             return *this;
         }
-        if (ptr != nullptr)
-        {
-            delete[] ptr;
-            ptr = nullptr;
-        }
-        size = obj.size;
-        ptr = new int[size];
-        for (int i = 0; i < size; i++)
-        {
-            *(ptr + i) = *(obj.ptr + i);
-        }
+        myArray copy(obj);
+        swap(size, copy.size);
+        swap(ptr, copy.ptr);
         return *this;
     }
     int &operator[](const int i)
     {
         if (i < 0 || i >= size)
-        {
-            cout << "Invalid Index!" << endl;
-            return ptr[0]; // Return first element to prevent crashing
-        }
+            throw out_of_range("Array index is outside the valid range");
         return ptr[i];
     }
 
     const int &operator[](const int i) const
     {
         if (i < 0 || i >= size)
-        {
-            cout << "Invalid Index!" << endl;
-            return ptr[0];
-        }
+            throw out_of_range("Array index is outside the valid range");
         return ptr[i];
     }
 
