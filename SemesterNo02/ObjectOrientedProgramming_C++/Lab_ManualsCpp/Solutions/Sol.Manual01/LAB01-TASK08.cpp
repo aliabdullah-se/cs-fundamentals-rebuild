@@ -1,22 +1,21 @@
 ﻿#include <iostream>
 using namespace std;
-int main() {
-	int* a = new int(100);
-	int* b = a;
-	delete a;
-	a = nullptr;
-	b = nullptr;
-	int* c = new int(200);
-	c = new int(300);
-	delete c;
-	c = nullptr;
-    system("pause");
-	return 0;
-}
 
-// Identify :
-//o memory leaks
-//o dangling pointers
-// Rewrite the code to :
-//o fix all memory issues
-//o follow proper dynamic memory management rules
+int main()
+{
+    int *owner = new int(100);
+    int *observer = owner;
+    cout << "Observed value: " << *observer << '\n';
+
+    // Delete the shared address once. Neither pointer can be used to read it afterwards.
+    delete owner;
+    owner = observer = nullptr;
+
+    int *replacement = new int(200);
+    cout << "Original value: " << *replacement << '\n';
+    delete replacement;
+    replacement = nullptr;
+    replacement = new int(300);
+    cout << "Replacement value: " << *replacement << '\n';
+    delete replacement;
+}
