@@ -1,20 +1,31 @@
 #include <iostream>
 using namespace std;
 
-void convolution(int input[], int sizeInput, int filter[], int sizeFilter)
+void printConvolution(const int input[], int sizeInput, const int filter[], int sizeFilter)
 {
-    for(int i = 0; i<sizeInput; i++)
+    if (sizeFilter <= 0 || sizeFilter > sizeInput)
     {
-        for(int j = 0; j < sizeFilter; j++)
-        {
-            input[j]+= (input[j] * filter[j]);
-        }
-        
+        cerr << "The filter must fit inside the input.\n";
+        return;
     }
-    cout<<"Output"<<input[j]<<" ";
+
+    cout << "Output:";
+    for (int start = 0; start <= sizeInput - sizeFilter; ++start)
+    {
+        long long sum = 0;
+        for (int offset = 0; offset < sizeFilter; ++offset)
+        {
+            // Convolution reads the filter in reverse for each input window.
+            sum += static_cast<long long>(input[start + offset]) * filter[sizeFilter - 1 - offset];
+        }
+        cout << ' ' << sum;
+    }
+    cout << '\n';
 }
 
-int main() {
-    
-    return 0;
+int main()
+{
+    const int input[] = {1, 2, 3, 4, 5};
+    const int filter[] = {1, 0, -1};
+    printConvolution(input, 5, filter, 3);
 }
