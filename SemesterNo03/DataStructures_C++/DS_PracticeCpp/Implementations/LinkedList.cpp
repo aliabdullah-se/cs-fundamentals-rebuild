@@ -1,3 +1,9 @@
+// Select demo 1, 2, or 3 with -DLINKED_LIST_DEMO=N. The default is the latest implementation.
+#ifndef LINKED_LIST_DEMO
+#define LINKED_LIST_DEMO 3
+#endif
+
+#if LINKED_LIST_DEMO == 1
 #include <iostream>
 using namespace std;
 
@@ -131,7 +137,9 @@ int main()
     return 0;
 }
 
-Linked List New Implementation:
+#elif LINKED_LIST_DEMO == 2
+
+// A second implementation using both head and tail pointers.
 
 #include <iostream>
 using namespace std;
@@ -226,7 +234,9 @@ int main()
     return 0;
 }
 
-Linked List Implementation From Absolute Scratch : (Again :( )
+#elif LINKED_LIST_DEMO == 3
+
+// The latest implementation adds insertion, removal, and search.
 
 #include <iostream>
 using namespace std;
@@ -261,7 +271,7 @@ public:
         tail = NULL;
     }
 
-    This is a Push_Front Function;
+    // Insert before the current head.
 
     void push_front(int value) // O(1)
     {
@@ -280,7 +290,7 @@ public:
         }
     }
 
-    Push back implemented but with only using the head pointer as a slider(temp)
+    // This variant walks from the head to the last node.
 
     void push_back_test(int value) // O(n)
     {
@@ -302,7 +312,7 @@ public:
       }
     }
 
-    Push back implementation:
+    // The tail pointer makes this append constant time.
 
     void push_back(int value) // O(1) assuming the tail ptr
     {
@@ -398,7 +408,7 @@ public:
         newInsertion->next = temp->next;
         temp->next = newInsertion;
     }
-    Search Function implementation in linkedList:
+    // Search for the first matching value.
 
     int search(int key)
     {
@@ -429,9 +439,7 @@ int main()
     ios::sync_with_stdio(false);
     cin.tie(NULL);
 
-     Writing the test cases in linkedlist:
-
-    Formation of a singly:
+    // Build a list and demonstrate its operations.
     SinglyLinkedList L1;
 
     L1.push_front(10);
@@ -460,7 +468,7 @@ int main()
    
    
    
-    Search Function Test in a Singly:
+    // Search for the value inserted above.
     int searchedValue = L1.search(999);
 
     if(searchedValue == -1)
@@ -471,11 +479,14 @@ int main()
         cout<<"Data Found in linked list"<<endl;
     }
 
-    system("pause");
     return 0;
 }
 
-flatten a doubly linked list
+#else
+#error LINKED_LIST_DEMO must be 1, 2, or 3
+#endif
+
+/* Draft for a separate multilevel doubly linked list.
 Node *flattenList(Node *head)
 {
     if (head == NULL)
@@ -505,3 +516,4 @@ Node *flattenList(Node *head)
     }
     return head;
 }
+*/
