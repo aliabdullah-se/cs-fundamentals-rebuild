@@ -8,7 +8,10 @@ int main() {
     
     do {
         cout << "Enter a perfect square number: ";
-        cin >> inputNum;
+        if (!(cin >> inputNum)) {
+            cerr << "Expected an integer for the square size.\n";
+            return 1;
+        }
         cout << endl;
         
         if (inputNum <= 0) {
