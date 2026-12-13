@@ -141,6 +141,7 @@
 
 #include <iostream>
 #include <stdexcept>
+#include <limits>
 #include <cstring>
 #include <string>
 #include <cmath>
@@ -156,18 +157,24 @@ private:
 
 public:
     // Default and Overloaded Constructors
-    ArrayList()
+    ArrayList() : ArrayList(0, 5) {}
+
+    ArrayList(int initialSize, int capacity)
     {
-        size = 0;
-        TotalCapacity = 5;
-        arr = new int[TotalCapacity];
+        if (initialSize < 0 || capacity <= 0 || initialSize > capacity)
+            throw invalid_argument("ArrayList requires 0 <= size <= capacity and positive capacity");
+
+        size = initialSize;
+        TotalCapacity = capacity;
+        arr = new int[TotalCapacity]{};
     }
 
-    ArrayList(int size, int TotalCapacity)
+    ArrayList(const ArrayList &) = delete;
+    ArrayList &operator=(const ArrayList &) = delete;
+
+    ~ArrayList()
     {
-        this->size = size;
-        this->TotalCapacity = TotalCapacity;
-        // this->arr = new int[TotalCapacity];
+        delete[] arr;
     }
     // Insert Function
     void insert(int value)
@@ -190,6 +197,8 @@ public:
     // Regrow Function
     void reGrow()
     {
+        if (TotalCapacity > numeric_limits<int>::max() / 2)
+            throw length_error("ArrayList capacity cannot be doubled");
         int *temp = new int[2 * TotalCapacity];
         for (int i = 0; i < size; i++)
         {
@@ -228,10 +237,11 @@ public:
 
     void clearArray()
     {
+        int *empty = new int[5];
+        delete[] arr;
+        arr = empty;
         size = 0;
         TotalCapacity = 5;
-        delete[] arr;
-        arr = new int[TotalCapacity];
     }
 
     // Getters for the Total and size;
