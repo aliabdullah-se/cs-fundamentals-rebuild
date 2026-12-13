@@ -34,6 +34,9 @@ public:
     }
 
     // visit(url) - create a new node for url and push it on top
+    BrowserHistory(const BrowserHistory &) = delete;
+    BrowserHistory &operator=(const BrowserHistory &) = delete;
+
     void visit(const string &url) {
         Node* newNode = new Node(url);
         newNode->next = top;
@@ -45,8 +48,8 @@ public:
     // goBack() - pop the current page off the history and delete its node;
     // the page now on top becomes the current page
     void goBack() {
-        if (isEmpty()) {
-            cout << " !! Stack Underflow !! No previous page to go back to." << endl;
+        if (top == nullptr || top->next == nullptr) {
+            cout << " No previous page to go back to." << endl;
             return;
         }
 
@@ -55,10 +58,7 @@ public:
         delete temp;
         count--;
 
-        if (isEmpty())
-            cout << " Went back. No pages left in history." << endl;
-        else
-            cout << " Went back. You landed on \"" << top->url << "\"." << endl;
+        cout << " Went back. You landed on \"" << top->url << "\"." << endl;
     }
 
     // currentPage() - peek at the page on top without changing anything
@@ -118,13 +118,15 @@ void runBrowserHistory() {
         cout << "5. Show History Count" << endl;
         cout << "-1. Exit" << endl;
         cout << "Enter your choice: ";
-        cin >> choice;
+        if (!(cin >> choice))
+            return;
 
         switch (choice) {
             case 1: {
                 string url;
                 cout << "Enter URL to visit: ";
-                cin >> url;
+                if (!(cin >> url))
+                    return;
                 history.visit(url);
                 break;
             }
