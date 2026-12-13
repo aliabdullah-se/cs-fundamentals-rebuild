@@ -1,75 +1,64 @@
 #include <iostream>
 using namespace std;
 
-void arrangeJobs(int duration[], int n, int cust[])
+void arrangeJobs(int durations[], int customers[], int size)
 {
-    for (int i = 0; i < n - 1; i++)
+    for (int index = 1; index < size; ++index)
     {
-        for (int j = i + 1; j < n; j++)
+        const int duration = durations[index];
+        const int customer = customers[index];
+        int position = index;
+        // Shift longer jobs only, preserving arrival order among equal durations.
+        while (position > 0 && durations[position - 1] > duration)
         {
-            if (duration[j] < duration[i])
-            {
-                int temp = duration[i];
-                duration[i] = duration[j];
-                duration[j] = temp;
-
-                int tempCust = cust[i];
-                cust[i] = cust[j];
-                cust[j] = tempCust;
-            }
+            durations[position] = durations[position - 1];
+            customers[position] = customers[position - 1];
+            --position;
         }
+        durations[position] = duration;
+        customers[position] = customer;
     }
-
-    cout << "\nOrder of service (Customer IDs): ";
-    for (int i = 0; i < n; i++)
-        cout << "C" << cust[i] << " ";
-    cout << endl;
 }
 
-int totalWaitTime(int duration[], int n)
+long long totalWaitTime(const int durations[], int size)
 {
-    int total = 0, sum = 0;
-
-    for (int i = 0; i < n - 1; i++)
+    long long elapsed = 0;
+    long long total = 0;
+    for (int index = 0; index < size; ++index)
     {
-        sum += duration[i];
-        total += sum;
+        total += elapsed;
+        elapsed += durations[index];
     }
     return total;
 }
 
 int main()
 {
-    int n;
-    int duration[100];
-    int cust[100];
-
-    do
+    constexpr int capacity = 100;
+    int durations[capacity], customers[capacity];
+    int size;
+    cout << "Enter number of customers: ";
+    if (!(cin >> size) || size < 1 || size > capacity)
     {
-        cout << "Enter number of customers: ";
-        cin >> n;
-
-        if (n <= 0)
-            cout << "Invalid input! Must be greater than 0.\n" << endl;
-
-    } while (n <= 0);
-
-    cout << "\nEnter job durations:\n";
-    for (int i = 0; i < n; i++)
-    {
-        cout << "Customer " << i + 1 << ": ";
-        cin >> duration[i];
-        cust[i] = i + 1;
+        cerr << "Enter a customer count from 1 to 100.\n";
+        return 1;
     }
 
-    arrangeJobs(duration, n, cust);
+    cout << "Enter job durations:\n";
+    for (int index = 0; index < size; ++index)
+    {
+        cout << "Customer " << index + 1 << ": ";
+        if (!(cin >> durations[index]) || durations[index] < 0)
+        {
+            cerr << "Job duration must be a nonnegative integer.\n";
+            return 1;
+        }
+        customers[index] = index + 1;
+    }
 
-    int minWait = totalWaitTime(duration, n);
-    cout << "\nMinimum Total Waiting Time: " << minWait << endl;
-
-    cout << endl;
-    system("pause");
-    return 0;
+    arrangeJobs(durations, customers, size);
+    cout << "Order of service (Customer IDs):";
+    for (int index = 0; index < size; ++index)
+        cout << " C" << customers[index];
+    cout << "\nMinimum Total Waiting Time: " << totalWaitTime(durations, size) << '\n';
 }
-
-
