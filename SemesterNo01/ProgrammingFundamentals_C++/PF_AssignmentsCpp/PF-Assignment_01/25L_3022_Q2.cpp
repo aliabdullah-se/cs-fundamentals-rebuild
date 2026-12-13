@@ -11,7 +11,11 @@ int main()
     cout << "4. Triangle (Perimeter and Type)" << endl;
     cout << "Enter a Number (1-4) for Your Required Shape. Thank You!" << endl;
 
-    cin >> choice;
+    if (!(cin >> choice))
+    {
+        cerr << "Enter a menu choice from 1 to 4.\n";
+        return 1;
+    }
 
     // 1. Square
     if (choice == 1)
@@ -70,14 +74,21 @@ int main()
     // 4. Triangle
     else if (choice == 4)
     {
-        int Side_1, Side_2, Side_3, Perimeter_Of_Triangle;
+        int Side_1, Side_2, Side_3;
         cout << "\nWelcome!! This Program Calculates the Perimeter of a Triangle" << endl;
         cout << "It also Determines the Type of Triangle" << endl;
 
         cout << "Enter the 3 Sides of Triangle: ";
-        cin >> Side_1 >> Side_2 >> Side_3;
-
-        Perimeter_Of_Triangle = Side_1 + Side_2 + Side_3;
+        if (!(cin >> Side_1 >> Side_2 >> Side_3) ||
+            Side_1 <= 0 || Side_2 <= 0 || Side_3 <= 0 ||
+            1LL * Side_1 + Side_2 <= Side_3 ||
+            1LL * Side_1 + Side_3 <= Side_2 ||
+            1LL * Side_2 + Side_3 <= Side_1)
+        {
+            cerr << "Enter three positive sides that form a triangle.\n";
+            return 1;
+        }
+        const long long Perimeter_Of_Triangle = 1LL * Side_1 + Side_2 + Side_3;
         cout << "The Perimeter of the Triangle = " << Perimeter_Of_Triangle << endl;
 
         if (Side_1 == Side_2 && Side_2 == Side_3)
