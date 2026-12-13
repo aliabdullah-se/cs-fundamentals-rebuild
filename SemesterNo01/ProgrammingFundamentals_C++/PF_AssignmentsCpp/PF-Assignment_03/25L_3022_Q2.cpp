@@ -25,16 +25,11 @@ int findKthLargest(int arr[], int n, int k)
 int main()
 {
     int n, k;
-    cout << "Enter number of elements (0-100): ";
-
-    while (true)
+    cout << "Enter number of elements (1-100): ";
+    if (!(cin >> n) || n < 1 || n > 100)
     {
-        cin >> n;
-
-        if (n < 0 || n > 100)
-            cout << "Enter a Valid Size (0-100)" << endl;
-        else
-            break;
+        cerr << "Enter a size from 1 to 100.\n";
+        return 1;
     }
 
     int arr[100]; // setting elements limits
@@ -44,11 +39,19 @@ int main()
     {
         cout << "Enter the " << i + 1 << " Value: " << endl;
 
-        cin >> arr[i];
+        if (!(cin >> arr[i]))
+        {
+            cerr << "Expected an integer array element.\n";
+            return 1;
+        }
     }
 
     cout << "Enter k: ";
-    cin >> k;
+    if (!(cin >> k) || k < 1 || k > n)
+    {
+        cerr << "Rank must be between 1 and the array size.\n";
+        return 1;
+    }
 
     cout << "The " << k << "-th largest number is: " << findKthLargest(arr, n, k);
 
