@@ -1,27 +1,42 @@
 #include <iostream>
 using namespace std;
 
-int main() {
-    int N;
+bool isPrime(long long number)
+{
+    if (number < 2)
+        return false;
+    if (number % 2 == 0)
+        return number == 2;
+
+    // A composite number has a factor at or below its square root.
+    for (long long divisor = 3; divisor <= number / divisor; divisor += 2)
+    {
+        if (number % divisor == 0)
+            return false;
+    }
+    return true;
+}
+
+int main()
+{
+    int requested;
     cout << "Enter how many prime numbers you want: ";
-    cin >> N;
-
-    int count = 0;   // count of primes found
-    int num = 2;     // number to be checked
-
-    while (count < N) {
-        int i;
-        for (i = 2; i < num; i++) {   // check divisibility
-            if (num % i == 0) {
-                break;  // not a prime number
-            }
-        }
-        if (i == num) {  // num is prime
-            cout << num << " ";
-            count++;
-        }
-        num++;
+    if (!(cin >> requested) || requested < 0)
+    {
+        cerr << "Enter a nonnegative prime count.\n";
+        return 1;
     }
 
-    return 0;
+    int printed = 0;
+    for (long long candidate = 2; printed < requested; ++candidate)
+    {
+        if (isPrime(candidate))
+        {
+            if (printed > 0)
+                cout << ' ';
+            cout << candidate;
+            ++printed;
+        }
+    }
+    cout << '\n';
 }
