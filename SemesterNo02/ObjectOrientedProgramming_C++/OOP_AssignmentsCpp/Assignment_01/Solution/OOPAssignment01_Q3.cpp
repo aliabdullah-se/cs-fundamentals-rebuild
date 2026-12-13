@@ -1,141 +1,63 @@
 #include <iostream>
+#include <vector>
 using namespace std;
 
-// Functions PROTOTYPES:
-void inputGrid(int **arr, int rowSize, int colSize);
-void displayGrid(int **arr, int rowSize, int colSize);
-int **compressedGrid(int **arr, int rowSize, int colSize, int *size);
-void displayCompressed(int **arr, int rowSize, int *sizes);
+using Grid = vector<vector<int>>;
+
+Grid compressedGrid(const Grid &grid)
+{
+    Grid compressed(grid.size());
+    for (size_t row = 0; row < grid.size(); ++row)
+    {
+        for (int value : grid[row])
+        {
+            if (value != 0)
+                compressed[row].push_back(value);
+        }
+    }
+    return compressed;
+}
+
+void displayRow(const vector<int> &row)
+{
+    for (int value : row)
+        cout << ' ' << value;
+    cout << '\n';
+}
 
 int main()
 {
     int rows, cols;
-
-    do
+    cout << "Enter the number of rows and columns: ";
+    if (!(cin >> rows >> cols) || rows <= 0 || cols <= 0)
     {
-        cout << "Enter the Number of Rows of Grid: ";
-        cin >> rows;
-        if (cin.fail() || rows <= 0)
-        {
-            cout << "Invalid input! Please enter a positive integer." << endl;
-            cin.clear();
-            cin.ignore(1000, '\n');
-            rows = 0;
-        }
-    } while (rows <= 0);
-
-    do
-    {
-        cout << "Enter the No. of Colums for the Grid: ";
-        cin >> cols;
-        if (cin.fail() || cols <= 0)
-        {
-            cout << "Invalid No of Columns! Enter Columns > 0 " << endl;
-            cin.clear();
-            cin.ignore(1000, '\n');
-            cols = 0;
-        }
-    } while (cols <= 0);
-
-    int **warehouse = new int *[rows];
-    for (int i = 0; i < rows; i++)
-    {
-        warehouse[i] = new int[cols];
+        cerr << "Grid dimensions must be positive integers.\n";
+        return 1;
     }
 
-    inputGrid(warehouse, rows, cols);
-    displayGrid(warehouse, rows, cols);
-
-    int *sizes = new int[rows];
-
-    int **compactList = compressedGrid(warehouse, rows, cols, sizes);
-
-    displayCompressed(compactList, rows, sizes);
-
-    return 0;
-}
-
-// Function Definitions:
-
-void inputGrid(int **arr, int rowSize, int colSize)
-{
-    cout << " Inputting Stage of Grid : " << endl;
-    for (int i = 0; i < rowSize; i++)
+    Grid warehouse(rows, vector<int>(cols));
+    for (int row = 0; row < rows; ++row)
     {
-        cout << "Enter " << colSize << " values for Row " << i << ":" << endl;
-        for (int j = 0; j < colSize; j++)
+        cout << "Enter " << cols << " values for row " << row << ": ";
+        for (int &value : warehouse[row])
         {
-            cout << "Pos [" << i << "][" << j << "]: ";
-            cin >> *(*(arr + i) + j);
-        }
-    }
-}
-
-void displayGrid(int **arr, int rowSize, int colSize)
-{
-    cout << " Original Grid : " << endl;
-    for (int i = 0; i < rowSize; i++)
-    {
-        for (int j = 0; j < colSize; j++)
-        {
-            cout << *(*(arr + i) + j) << "  ";
-        }
-        cout << endl;
-    }
-}
-
-int **compressedGrid(int **arr, int rowSize, int colSize, int *size)
-{
-    int **newArr = new int *[rowSize];
-
-    for (int i = 0; i < rowSize; i++)
-    {
-
-        int count = 0;
-        for (int j = 0; j < colSize; j++)
-        {
-            if (*(*(arr + i) + j) != 0)
+            if (!(cin >> value))
             {
-                count++;
-            }
-        }
-        *(size + i) = count;
-
-        if (count > 0)
-        {
-            *(newArr + i) = new int[count];
-        }
-        else
-        {
-            *(newArr + i) = NULL;
-        }
-
-        int k = 0;
-        for (int j = 0; j < colSize; j++)
-        {
-            int val = *(*(arr + i) + j);
-            if (val != 0)
-            {
-
-                *(*(newArr + i) + k) = val;
-                k++;
+                cerr << "Expected an integer inventory value.\n";
+                return 1;
             }
         }
     }
-    return newArr;
-}
 
-void displayCompressed(int **arr, int rowSize, int *sizes)
-{
-    cout << " Compressed Inventory (Jagged Array): " << endl;
-    for (int i = 0; i < rowSize; i++)
+    cout << "\nOriginal Grid\n";
+    for (const auto &row : warehouse)
+        displayRow(row);
+
+    const Grid compact = compressedGrid(warehouse);
+    cout << "\nCompressed Inventory (Jagged Array)\n";
+    for (size_t row = 0; row < compact.size(); ++row)
     {
-        cout << "Shelf " << i << " (Size " << *(sizes + i) << "): ";
-
-        for (int j = 0; j < *(sizes + i); j++)
-        {
-            cout << *(*(arr + i) + j) << " ";
-        }
-        cout << endl;
+        cout << "Shelf " << row << " (Size " << compact[row].size() << "):";
+        displayRow(compact[row]);
     }
 }
