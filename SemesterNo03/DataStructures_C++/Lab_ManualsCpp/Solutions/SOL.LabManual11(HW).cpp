@@ -1,5 +1,7 @@
 // Lab 11 - Task 4 (Take Home): Gift Voucher (Finding a Pair with a Hash Table)
 #include <iostream>
+#include <limits>
+#include <stdexcept>
 using namespace std;
 
 struct MapNode {
@@ -14,10 +16,15 @@ private:
     MapNode** table;
     int tableSize;
     // works for negative keys too
-    int hashFunc(int key) const { return ((key % tableSize) + tableSize) % tableSize; }
+    int hashFunc(int key) const {
+        const int remainder = key % tableSize;
+        return remainder < 0 ? remainder + tableSize : remainder;
+    }
 public:
     IntMap(int size);
     ~IntMap();
+    IntMap(const IntMap &) = delete;
+    IntMap &operator=(const IntMap &) = delete;
     void insert(int key, int value);          // insert at the head of the chain
     bool search(int key, int& value) const;   // true if found, value = stored index
 };
@@ -27,6 +34,8 @@ bool findPair(const int prices[], int n, int voucher, int& first, int& second);
 
 // Time: O(tableSize) average and worst
 IntMap::IntMap(int size) {
+    if (size <= 0)
+        throw invalid_argument("Hash table requires a positive bucket count");
     tableSize = size;
     table = new MapNode*[tableSize];
     for (int i = 0; i < tableSize; i++)
@@ -80,11 +89,15 @@ bool IntMap::search(int key, int& value) const {
 // so O(n) on average. Worst case O(n^2) if every price lands in the same chain.
 // Space: O(n) for the hash table.
 bool findPair(const int prices[], int n, int voucher, int& first, int& second) {
-    IntMap map(2 * n + 1);
+    if (prices == nullptr || n < 2)
+        return false;
+
+    IntMap map(n);
     for (int j = 0; j < n; j++) {
-        int need = voucher - prices[j];
+        const long long need = 1LL * voucher - prices[j];
         int i;
-        if (map.search(need, i)) {
+        if (need >= numeric_limits<int>::min() && need <= numeric_limits<int>::max() &&
+            map.search(static_cast<int>(need), i)) {
             first = i;
             second = j;
             return true;
