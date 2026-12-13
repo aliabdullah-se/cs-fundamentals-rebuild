@@ -62,15 +62,15 @@ class BST
     {
         if (temp == NULL)
         {
-            return new node(data);
+            return NULL;
         }
         else if (temp->data < data)
         {
-            temp->right = add(temp->right, data);
+            temp->right = remove(temp->right, data);
         }
         else if (temp->data > data)
         {
-            temp->left = add(temp->left, data);
+            temp->left = remove(temp->left, data);
         }
         else
         {
@@ -92,7 +92,8 @@ class BST
             {
                 node *succ = minNode(temp->right);
                 temp->data = succ->data;
-                temp->right = remove(temp->right, data);
+                // Remove the successor from its original location after copying its key.
+                temp->right = remove(temp->right, succ->data);
             }
         }
         return temp;
@@ -211,6 +212,6 @@ int main()
     ios::sync_with_stdio(false);
     cin.tie(NULL);
 
-    system("pause");
+    cout << '\n';
     return 0;
 }
