@@ -1,66 +1,47 @@
 #include <iostream>
+#include <limits>
 using namespace std;
 
-int main() 
+int main()
 {
     int rows, cols;
-
-    do 
+    cout << "Enter number of rows and columns: ";
+    if (!(cin >> rows >> cols) || rows <= 0 || cols <= 0)
     {
-        cout << "Enter number of rows: ";
-        cin >> rows;
-        if (rows > 0) 
-            break;
-        cout << "Invalid input, rows must be > 0.\n";
-    } while (true);
-
-    do {
-        cout << "Enter number of columns: ";
-        cin >> cols;
-        if (cols > 0) 
-            break;
-        cout << "Invalid input, columns must be > 0.\n";
-    } while (true);
-
-    int** grid = new int*[rows];
-    for (int i = 0; i < rows; i++)
-        grid[i] = new int[cols];
-
-    cout << "Enter grid values (0 or 1):\n";
-    for (int i = 0; i < rows; i++) {
-        for (int j = 0; j < cols; j++) 
-        {
-            cin >> grid[i][j];
-            while (grid[i][j] != 0 && grid[i][j] != 1) 
-            {
-                cout << "Invalid input, enter 0 or 1: ";
-                cin >> grid[i][j];
-            }
-        }
+        cerr << "Both dimensions must be positive integers.\n";
+        return 1;
     }
 
-    int totalTraps = 0;
-    int previousRowOnes = 0;
-    for (int i = 0; i < rows; i++) 
+    long long totalTraps = 0;
+    long long previousRowOnes = 0;
+    cout << "Enter grid values (0 or 1):\n";
+    for (int row = 0; row < rows; ++row)
     {
         int currentRowOnes = 0;
-        for (int j = 0; j < cols; j++) 
+        for (int col = 0; col < cols; ++col)
         {
-            if (grid[i][j] == 1)
-                currentRowOnes++;
+            int value;
+            if (!(cin >> value) || (value != 0 && value != 1))
+            {
+                cerr << "Each grid value must be 0 or 1.\n";
+                return 1;
+            }
+            currentRowOnes += value;
         }
-        if (currentRowOnes > 0) 
+
+        // An empty row leaves the preceding non-empty row available for pairing.
+        if (currentRowOnes > 0)
         {
-            totalTraps += previousRowOnes * currentRowOnes;
+            const long long pairs = previousRowOnes * currentRowOnes;
+            if (pairs > numeric_limits<long long>::max() - totalTraps)
+            {
+                cerr << "The trap count is too large.\n";
+                return 1;
+            }
+            totalTraps += pairs;
             previousRowOnes = currentRowOnes;
         }
     }
 
-    cout << "Total Traps = " << totalTraps << endl;
-
-    for (int i = 0; i < rows; i++)
-        delete[] grid[i];
-    delete[] grid;
-
-    return 0;
+    cout << "Total Traps = " << totalTraps << '\n';
 }
