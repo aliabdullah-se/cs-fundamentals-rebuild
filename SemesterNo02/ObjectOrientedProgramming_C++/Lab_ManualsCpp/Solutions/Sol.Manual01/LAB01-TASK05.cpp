@@ -1,36 +1,40 @@
-#include<iostream>
+#include <iostream>
+#include <limits>
 using namespace std;
 
-void cubeByPtr(int* p);
-void cubeByRef(int& r);
+bool cubeByRef(int &value)
+{
+    const long long magnitude = value < 0 ? -1LL * value : value;
+    const long long limit = value < 0 ? -1LL * numeric_limits<int>::min() : numeric_limits<int>::max();
+
+    // Check the bound by division so the check itself cannot overflow.
+    if (magnitude != 0 && magnitude > limit / magnitude / magnitude)
+        return false;
+    value = static_cast<int>(1LL * value * value * value);
+    return true;
+}
+
+bool cubeByPtr(int *value)
+{
+    return value != nullptr && cubeByRef(*value);
+}
 
 int main()
 {
-	int num_1,num_2;
-	cout << "Enter The First Number for cubes" << endl;
-	cin >> num_1;
-	cout << "Enter The Second Number for cubes" << endl;
-	cin >> num_2;
-    int *ptr = &num_2;
+    int first, second;
+    cout << "Enter two integers to cube: ";
+    if (!(cin >> first >> second))
+    {
+        cerr << "Expected two integers.\n";
+        return 1;
+    }
 
-    cubeByPtr(ptr);
-	cubeByRef(num_1);
+    if (!cubeByRef(first) || !cubeByPtr(&second))
+    {
+        cerr << "The cube is outside the integer range.\n";
+        return 1;
+    }
 
-	cout << "The Cube of Number By Pointers is : " << *ptr << endl;
-	cout << "The Cube of Number By Reference is : " << num_1<< endl;
-	system("pause");
-	return 0;
-}
-
-void cubeByPtr(int* p)
-{
-	*p = (*p)*(*p)*(*p);
-	cout << "The Cube of Values By Pointers: " << endl;
-}
-
-void cubeByRef(int& r)
-{
-	cout << "It is the cube by References: " << endl;
-    r = r * r * r;
-	
+    cout << "Cube by reference: " << first << '\n';
+    cout << "Cube by pointer: " << second << '\n';
 }
