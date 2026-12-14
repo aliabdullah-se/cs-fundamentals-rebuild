@@ -168,6 +168,7 @@ struct NodeItem
     {
         if (ptr->freq != o.ptr->freq)
             return ptr->freq < o.ptr->freq;
+        // Break frequency ties by creation order for deterministic heap comparisons.
         return ptr->order < o.ptr->order;
     }
 };
@@ -203,6 +204,7 @@ void printCodes(Node *root, const string &code)
         return;
     if (root->left == nullptr && root->right == nullptr)
     {
+        // A one-symbol tree has no edges, so its sole symbol is assigned the bit 0.
         cout << root->id << " " << (code.empty() ? "0" : code) << " " << root->freq << endl;
         return;
     }
