@@ -26,15 +26,31 @@ Node *cloneRandomList(Node *head)
     if (head == nullptr)
         return nullptr;
 
-    // Step 1: insert a clone right  after each o riginal node.
-    // A -> B -> C  becomes  A -> A' -> B -> B' -> C -> C'
+    // Step 1: insert a clone after each original node.
+    // A -> B -> C becomes A -> A' -> B -> B' -> C -> C'.
     Node *curr = head;
-    while (curr != nullptr)
+    try
     {
-        Node *cloneNode = new Node(curr->data);
-        cloneNode->next = curr->next;
-        curr->next = cloneNode;
-        curr = cloneNode->next;
+        while (curr != nullptr)
+        {
+            Node *cloneNode = new Node(curr->data);
+            cloneNode->next = curr->next;
+            curr->next = cloneNode;
+            curr = cloneNode->next;
+        }
+    }
+    catch (...)
+    {
+        // Only the prefix before curr has been woven so far.
+        Node *original = head;
+        while (original != curr)
+        {
+            Node *clone = original->next;
+            original->next = clone->next;
+            delete clone;
+            original = original->next;
+        }
+        throw;
     }
 
     // Step 2: fix the random pointers. Since curr's clone is just
