@@ -6,7 +6,7 @@ const int MAX = 100; // Defining maximum size constant for easy changes
 
 // --- Function 1: Modular Input Function ---
 // Handles input for any matrix passed to it.
-void inputMatrix(int matrix[][MAX], int rows, int cols, int matrixNumber)
+bool inputMatrix(int matrix[][MAX], int rows, int cols, int matrixNumber)
 {
     cout << "\n----------------------------------------" << endl;
     cout << "Inputting Values for Matrix " << matrixNumber << endl;
@@ -17,9 +17,11 @@ void inputMatrix(int matrix[][MAX], int rows, int cols, int matrixNumber)
         cout << "Enter " << cols << " values for Row " << i << ": ";
         for (int j = 0; j < cols; j++)
         {
-            cin >> matrix[i][j];
+            if (!(cin >> matrix[i][j]))
+                return false;
         }
     }
+    return true;
 }
 
 // --- Function 2: Side-by-Side Display Function ---
@@ -308,7 +310,11 @@ int main()
     cout << "Please Input dimensions for Matrix 1: " << endl;
     while (true)
     {
-        cin >> row_1 >> col_1;
+        if (!(cin >> row_1 >> col_1))
+        {
+            cerr << "Expected two integer dimensions for matrix 1.\n";
+            return 1;
+        }
         if (row_1 <= 0 || row_1 > MAX || col_1 <= 0 || col_1 > MAX)
             cout << "Invalid Size! Range is 1-" << MAX << ". Try again: ";
         else
@@ -319,7 +325,11 @@ int main()
     cout << "Please Input dimensions for Matrix 2: " << endl;
     while (true)
     {
-        cin >> row_2 >> col_2;
+        if (!(cin >> row_2 >> col_2))
+        {
+            cerr << "Expected two integer dimensions for matrix 2.\n";
+            return 1;
+        }
         if (row_2 <= 0 || row_2 > MAX || col_2 <= 0 || col_2 > MAX)
             cout << "Invalid Size! Range is 1-" << MAX << ". Try again: ";
         else
@@ -327,8 +337,11 @@ int main()
     }
 
     // 1. Input Values
-    inputMatrix(matrix1, row_1, col_1, 1);
-    inputMatrix(matrix2, row_2, col_2, 2);
+    if (!inputMatrix(matrix1, row_1, col_1, 1) || !inputMatrix(matrix2, row_2, col_2, 2))
+    {
+        cerr << "Expected an integer for every matrix element.\n";
+        return 1;
+    }
 
     // 2. Display Side by Side
     displaySideBySide(matrix1, row_1, col_1, matrix2, row_2, col_2);
