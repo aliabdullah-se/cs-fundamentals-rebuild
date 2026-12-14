@@ -74,6 +74,7 @@ public:
     // stops at the shared part so the other list's nodes are not freed twice
     void clear()
     {
+        // The shared tail belongs to the other list, so delete only this list's own prefix.
         while (head && head != joinPoint)
         {
             Node *t = head;
@@ -167,6 +168,8 @@ Node *findIntersection(const LinkedList &a, const LinkedList &b)
     Node *pb = b.getHead();
     int la = countNodes(pa);
     int lb = countNodes(pb);
+
+    // Align the pointers by remaining length so they reach a shared node together.
     while (la > lb)
     {
         pa = pa->next;
@@ -177,6 +180,8 @@ Node *findIntersection(const LinkedList &a, const LinkedList &b)
         pb = pb->next;
         lb--;
     }
+
+    // Compare addresses because equal values alone do not identify a shared node.
     while (pa != pb)
     {
         pa = pa->next;
