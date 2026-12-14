@@ -4,16 +4,19 @@
 using namespace std;
 
 void circularSwap(int &a, int &b, int &c) {
-    a = a + b + c;
-    b = a - (b + c);
-    c = a - (b + c);
-    a = a - (b + c);
+    const int originalA = a;
+    a = b;
+    b = c;
+    c = originalA;
 }
 
 int main() {
     int a, b, c;
     cout << "Enter three numbers: ";
-    cin >> a >> b >> c;
+    if (!(cin >> a >> b >> c)) {
+        cerr << "Enter three integers.\n";
+        return 1;
+    }
 
     cout << "Before swap: a = " << a << ", b = " << b << ", c = " << c << endl;
 
