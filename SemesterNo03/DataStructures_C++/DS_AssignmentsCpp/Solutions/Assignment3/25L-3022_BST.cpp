@@ -293,11 +293,11 @@ static void clearInput() {
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }
 
-static int readInt(const string& prompt) {
-    int value;
+static bool readInt(const string& prompt, int& value) {
     while (true) {
         cout << prompt;
-        if (cin >> value) return value;
+        if (cin >> value) return true;
+        if (cin.eof() || cin.bad()) return false;
         cout << "Invalid input. Please enter an integer.\n";
         clearInput();
     }
@@ -319,48 +319,73 @@ int main() {
              << "8. Print daily schedule\n"
              << "0. Exit\n";
 
-        choice = readInt("Enter choice: ");
+        if (!readInt("Enter choice: ", choice))
+            return 0;
 
         switch (choice) {
             case 1: {
-                int time = readInt("Departure time (minutes after midnight, 0-1439): ");
+                int time;
+                if (!readInt("Departure time (minutes after midnight, 0-1439): ", time))
+                    return 0;
                 string destination;
-                cout << "Destination (single word): ";
-                cin >> destination;
-                int seats = readInt("Number of seats: ");
+                cout << "Destination: ";
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                if (!getline(cin, destination))
+                    return 0;
+                int seats;
+                if (!readInt("Number of seats: ", seats))
+                    return 0;
                 scheduler.scheduleDeparture(time, destination, seats);
                 break;
             }
             case 2: {
-                int time = readInt("Departure time to search: ");
+                int time;
+                if (!readInt("Departure time to search: ", time))
+                    return 0;
                 scheduler.findDeparture(time);
                 break;
             }
             case 3: {
-                int time = readInt("Departure time to cancel: ");
+                int time;
+                if (!readInt("Departure time to cancel: ", time))
+                    return 0;
                 scheduler.cancelDeparture(time);
                 break;
             }
             case 4: {
-                int oldTime = readInt("Current departure time: ");
-                int newTime = readInt("New departure time: ");
+                int oldTime;
+                if (!readInt("Current departure time: ", oldTime))
+                    return 0;
+                int newTime;
+                if (!readInt("New departure time: ", newTime))
+                    return 0;
                 scheduler.rescheduleDeparture(oldTime, newTime);
                 break;
             }
             case 5: {
-                int time = readInt("Find next departure strictly after (minutes): ");
+                int time;
+                if (!readInt("Find next departure strictly after (minutes): ", time))
+                    return 0;
                 scheduler.nextDepartureAfter(time);
                 break;
             }
             case 6: {
-                int start = readInt("Start time (minutes): ");
-                int end = readInt("End time (minutes): ");
+                int start;
+                if (!readInt("Start time (minutes): ", start))
+                    return 0;
+                int end;
+                if (!readInt("End time (minutes): ", end))
+                    return 0;
                 scheduler.listDeparturesBetween(start, end);
                 break;
             }
             case 7: {
-                int time = readInt("Departure time: ");
-                int count = readInt("Number of passengers boarding: ");
+                int time;
+                if (!readInt("Departure time: ", time))
+                    return 0;
+                int count;
+                if (!readInt("Number of passengers boarding: ", count))
+                    return 0;
                 scheduler.boardPassengers(time, count);
                 break;
             }
