@@ -11,7 +11,8 @@ int main()
     do
     {
         cout << "Please Enter QN: (1 2 3 4 5 6 7 8 9 10): ";
-        cin >> questionNumber;
+        if (!(cin >> questionNumber))
+            return cin.eof() ? 0 : 1;
 
         switch (questionNumber)
         {
@@ -21,7 +22,8 @@ int main()
             do
             {
                 cout << "Please enter your Monthly Income: ";
-                cin >> monthlyIncome;
+                if (!(cin >> monthlyIncome))
+                    return 1;
                 if (monthlyIncome <= 0)
                 {
                     cout << "Error: Income must be greater than 0!!" << endl;
@@ -33,43 +35,67 @@ int main()
 
             int rentExpense;
             cout << "Expenses on Rent: ";
-            cin >> rentExpense;
+            if (!(cin >> rentExpense) || rentExpense < 0)
+            {
+                cerr << "Expenses must be nonnegative integers.\n";
+                return 1;
+            }
 
             int groceryExpense;
             cout << "Expense on Groceries: ";
-            cin >> groceryExpense;
+            if (!(cin >> groceryExpense) || groceryExpense < 0)
+            {
+                cerr << "Expenses must be nonnegative integers.\n";
+                return 1;
+            }
 
             int utilityExpense;
             cout << "Expense on Utilities: ";
-            cin >> utilityExpense;
+            if (!(cin >> utilityExpense) || utilityExpense < 0)
+            {
+                cerr << "Expenses must be nonnegative integers.\n";
+                return 1;
+            }
 
             int transportExpense;
             cout << "Expense on Transport: ";
-            cin >> transportExpense;
+            if (!(cin >> transportExpense) || transportExpense < 0)
+            {
+                cerr << "Expenses must be nonnegative integers.\n";
+                return 1;
+            }
 
             int entertainmentExpense;
             cout << "Expense on Entertainment: ";
-            cin >> entertainmentExpense;
+            if (!(cin >> entertainmentExpense) || entertainmentExpense < 0)
+            {
+                cerr << "Expenses must be nonnegative integers.\n";
+                return 1;
+            }
 
             int miscellaneousExpense;
             cout << "Enter any other expenses: ";
-            cin >> miscellaneousExpense;
+            if (!(cin >> miscellaneousExpense) || miscellaneousExpense < 0)
+            {
+                cerr << "Expenses must be nonnegative integers.\n";
+                return 1;
+            }
 
             cout << endl;
 
-            int totalMonthlyExpense = rentExpense + groceryExpense + utilityExpense + 
+            const long long totalMonthlyExpense = 1LL * rentExpense + groceryExpense + utilityExpense +
                                       transportExpense + entertainmentExpense + miscellaneousExpense;
             cout << "Your total Monthly expense is: " << totalMonthlyExpense << endl;
 
-            int balanceRemaining = monthlyIncome - totalMonthlyExpense;
+            const long long balanceRemaining = monthlyIncome - totalMonthlyExpense;
             cout << "Remaining balance: " << balanceRemaining << endl;
 
-            int rentPercent = (rentExpense * 100) / monthlyIncome;
-            int groceryPercent = (groceryExpense * 100) / monthlyIncome;
-            int utilityPercent = (utilityExpense * 100) / monthlyIncome;
-            int transportPercent = (transportExpense * 100) / monthlyIncome;
-            int entertainmentPercent = (entertainmentExpense * 100) / monthlyIncome;
-            int miscellaneousPercent = (miscellaneousExpense * 100) / monthlyIncome;
+            const long long rentPercent = 100LL * rentExpense / monthlyIncome;
+            const long long groceryPercent = 100LL * groceryExpense / monthlyIncome;
+            const long long utilityPercent = 100LL * utilityExpense / monthlyIncome;
+            const long long transportPercent = 100LL * transportExpense / monthlyIncome;
+            const long long entertainmentPercent = 100LL * entertainmentExpense / monthlyIncome;
+            const long long miscellaneousPercent = 100LL * miscellaneousExpense / monthlyIncome;
 
             cout << "\nYour expense Percentage is given below: " << endl;
             cout << "Rent: " << rentPercent << "%" << endl;
