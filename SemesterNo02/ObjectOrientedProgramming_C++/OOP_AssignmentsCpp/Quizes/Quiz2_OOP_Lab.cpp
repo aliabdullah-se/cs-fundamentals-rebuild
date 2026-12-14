@@ -11,6 +11,7 @@ int custom_strlen(const char *str)
     return length;
 }
 
+// The destination needs room for all source characters plus the terminating null.
 void custom_strcpy(char *dest, const char *src)
 {
     int i = 0;
@@ -22,6 +23,7 @@ void custom_strcpy(char *dest, const char *src)
     dest[i] = '\0';
 }
 
+// Matches a case-sensitive substring, including matches inside longer words.
 bool contains_word(const char *text, const char *word)
 {
     int textLen = custom_strlen(text);
