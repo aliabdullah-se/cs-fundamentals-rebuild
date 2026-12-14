@@ -1,6 +1,8 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <limits>
+#include <vector>
 
 using namespace std;
 
@@ -36,18 +38,19 @@ int main()
         return 1;
     }
 
-    int rows = 0;
+    vector<string> menuLines;
     string line;
     while (getline(inFile, line))
     {
-        if (trim(line) != "")
-        {
-            rows++;
-        }
+        if (!trim(line).empty())
+            menuLines.push_back(line);
     }
-
-    inFile.clear();
-    inFile.seekg(0, ios::beg);
+    if (menuLines.size() > static_cast<size_t>(numeric_limits<int>::max()))
+    {
+        cerr << "Menu has too many entries.\n";
+        return 1;
+    }
+    const int rows = static_cast<int>(menuLines.size());
 
     string **tempGrid = new string *[rows];
 
@@ -55,7 +58,7 @@ int main()
     {
         *(tempGrid + i) = new string[7];
 
-        getline(inFile, line);
+        line = menuLines[i];
 
         int col = 0;
         string currentToken = "";
@@ -185,7 +188,7 @@ int main()
     {
         string currentCuisine = *(*(menu + i) + 1);
 
-        if (currentCuisine.find(searchType) != -1)
+        if (currentCuisine.find(searchType) != string::npos)
         {
             cout << "- " << *(*(menu + i) + 2) << " (" << currentCuisine << ")\n";
             found = true;
