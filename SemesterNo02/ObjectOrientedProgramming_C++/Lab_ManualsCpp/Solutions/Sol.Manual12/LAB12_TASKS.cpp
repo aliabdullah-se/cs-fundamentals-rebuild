@@ -34,6 +34,7 @@ public:
     void setName(string n) { name = n; }
     void setAge(int a) { age = a; }
 
+    // The trainer owns the pointer array and borrows the Pokemon objects.
     void addPokemon(Pokemon* p) {
         Pokemon** newArr = new Pokemon * [pokemonCount + 1];
         for (int i = 0; i < pokemonCount; i++)
@@ -44,6 +45,7 @@ public:
         pokemonCount++;
     }
 
+    // Badges are stored by value, so a larger array receives copies of the existing badges.
     void addBadge(int id, string info) {
         Badge* newArr = new Badge[badgeCount + 1];
         for (int i = 0; i < badgeCount; i++)
