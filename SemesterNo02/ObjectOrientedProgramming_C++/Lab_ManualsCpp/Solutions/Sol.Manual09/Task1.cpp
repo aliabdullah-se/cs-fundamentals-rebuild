@@ -1,5 +1,7 @@
 #include <iostream>
 #include <string>
+#include <limits>
+#include <stdexcept>
 using namespace std;
 
 // ============================================================
@@ -68,8 +70,12 @@ public:
         return SpyAgent("Multiplied", missions * other.missions);
     }
 
-    SpyAgent operator/(const SpyAgent &other)
+    SpyAgent operator/(const SpyAgent &other) const
     {
+        if (other.missions == 0)
+            throw domain_error("Cannot divide by zero missions");
+        if (missions == numeric_limits<int>::min() && other.missions == -1)
+            throw overflow_error("Mission quotient exceeds the integer range");
         return SpyAgent("Divided", missions / other.missions);
     }
 };
