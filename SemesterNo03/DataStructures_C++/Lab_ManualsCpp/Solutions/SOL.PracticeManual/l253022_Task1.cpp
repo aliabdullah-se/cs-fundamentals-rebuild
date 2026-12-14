@@ -173,6 +173,7 @@ public:
 };
 
 // copies every value of both lists into out, then sorts and drops repeats
+// Rebuild a separate result list by copying values from both inputs.
 void buildUnion(const LinkedList &a, const LinkedList &b, LinkedList &out)
 {
     out.clear();
@@ -180,6 +181,8 @@ void buildUnion(const LinkedList &a, const LinkedList &b, LinkedList &out)
         out.append(c->data);
     for (Node *c = b.getHead(); c; c = c->next)
         out.append(c->data);
+
+    // Sorting places equal values next to each other for the duplicate-removal pass.
     out.sort();
     out.removeDuplicates();
 }
