@@ -1,24 +1,23 @@
-#include<iostream>
+#include <iostream>
 using namespace std;
 
-int* resetToZero(int* p)
+int *resetToZero(int *value)
 {
-	*p = 0;
-	return p;
+    if (value != nullptr)
+        *value = 0;
+    return value;
 }
 
 int main()
 {
-	int num;
-	cout << "Enter the Number to reset value to Zero"<<endl;
-	cin >> num;
-	
-	int * ptr = &num;
-	int * reset = resetToZero(ptr);
+    int number;
+    cout << "Enter an integer to reset: ";
+    if (!(cin >> number))
+    {
+        cerr << "Expected an integer.\n";
+        return 1;
+    }
 
-	cout << "The Resetted Value is : " << *reset <<endl;
-
-
-	system("pause");
-	return 0;
+    const int *reset = resetToZero(&number);
+    cout << "The reset value is: " << *reset << '\n';
 }
