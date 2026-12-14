@@ -1,4 +1,5 @@
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 using namespace std;
 
@@ -58,10 +59,11 @@ public:
     {
         if (this != &other)
         { // Self-assignment check
+            char *replacement = new char[other.length + 1];
+            copyStr(replacement, other.str, other.length);
             delete[] str;
+            str = replacement;
             length = other.length;
-            str = new char[length + 1];
-            copyStr(str, other.str, length);
         }
         return *this;
     }
@@ -245,8 +247,8 @@ public:
     friend istream &operator>>(istream &is, MyString &obj)
     {
         char buffer[1000]; // Temporary buffer for input
-        is.getline(buffer, 1000);
-        obj = MyString(buffer);
+        if (is.getline(buffer, 1000))
+            obj = MyString(buffer);
         return is;
     }
 };
@@ -273,13 +275,15 @@ int main()
         cout << "13. Test function call operator ()" << endl;
         cout << "14. Exit" << endl;
         cout << "Enter your choice: ";
-        cin >> choice;
-        cin.ignore(); // Clean buffer for next getline
+        if (!(cin >> choice))
+            return cin.eof() ? 0 : 1;
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
 
         if (choice == 1)
         {
             cout << "Enter string: ";
-            cin >> s1;
+            if (!(cin >> s1))
+                return 1;
         }
         else if (choice == 2)
         {
@@ -315,21 +319,24 @@ int main()
         else if (choice == 9)
         {
             cout << "Enter second string: ";
-            cin >> s2;
+            if (!(cin >> s2))
+                return 1;
             s1 += s2;
             cout << "Concatenated: " << s1 << endl;
         }
         else if (choice == 10)
         {
             cout << "Enter second string to compare: ";
-            cin >> s2;
+            if (!(cin >> s2))
+                return 1;
             cout << "Equal? " << (s1 == s2) << "\ns1 < s2? " << (s1 < s2) << endl;
         }
         else if (choice == 11)
         {
             int idx;
             cout << "Enter index: ";
-            cin >> idx;
+            if (!(cin >> idx))
+                return 1;
             try
             {
                 cout << "Char: " << s1[idx] << endl;
