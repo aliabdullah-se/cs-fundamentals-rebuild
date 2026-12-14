@@ -37,6 +37,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
         denominator = 1;
         reduce();
     }
+
+    // A zero denominator produces a diagnostic and is replaced with one.
     Rational(int n, int d)
     {
         numerator = n;
@@ -56,6 +58,8 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
         }
         reduce();
     }
+
+    // Whole numbers enter the same reduction path with a denominator of one.
     Rational(int num)
     {
         numerator = num;
@@ -72,6 +76,7 @@ public: // Public Access Modifiers Storing the class Constructors and Member fun
         numerator = numerator / commonFactor;
         denominator = denominator / commonFactor;
 
+        // Keep any negative sign in the numerator so equivalent fractions use the same form.
         if (denominator < 0)
         {
             numerator = -(numerator);
