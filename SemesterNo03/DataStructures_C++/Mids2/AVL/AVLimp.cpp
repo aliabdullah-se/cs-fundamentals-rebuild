@@ -219,6 +219,7 @@ private:
     // RECURSIVE DELETION
     // -----------------------------------
 
+    // Return the new subtree root so the caller can reconnect it after deletion or rotation.
     Node* remove(Node* r, int k)
     {
         if (r == NULL)
@@ -254,6 +255,7 @@ private:
             // CASE 3:
             // Node with two children
 
+            // The smallest key in the right subtree preserves the binary search tree ordering.
             Node* succ = minNode(r->right);
 
             // Replace with inorder successor
