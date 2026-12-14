@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <stdexcept>
 using namespace std;
 
 struct Node {
@@ -61,6 +62,8 @@ private:
 public:
     // O(V)
     FriendNetwork(int n, const string nm[]) {
+        if (n < 0 || (n > 0 && nm == nullptr))
+            throw invalid_argument("Provide names for a nonnegative student count");
         this->n = n;
         head = new Node*[n];
         names = new string[n];
@@ -69,6 +72,9 @@ public:
             names[i] = nm[i];
         }
     }
+
+    FriendNetwork(const FriendNetwork &) = delete;
+    FriendNetwork &operator=(const FriendNetwork &) = delete;
 
     // O(V + E)
     ~FriendNetwork() {
@@ -115,6 +121,10 @@ public:
 
     // O(degree of u + degree of v), both lists are sorted so one pass is enough
     void mutualFriends(int u, int v) const {
+        if (!validStudent(u) || !validStudent(v)) {
+            cout << "Invalid student index.\n";
+            return;
+        }
         cout << "Mutual friends of " << names[u] << " and " << names[v] << ":";
         bool found = false;
         Node* a = head[u];
@@ -140,6 +150,10 @@ public:
 
     // O(V + E)
     void dfs(int start) const {
+        if (!validStudent(start)) {
+            cout << "Invalid student index.\n";
+            return;
+        }
         bool* visited = new bool[n];
         for (int i = 0; i < n; i++)
             visited[i] = false;
