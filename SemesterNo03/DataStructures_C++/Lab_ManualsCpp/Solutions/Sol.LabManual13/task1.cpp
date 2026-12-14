@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <queue>
+#include <stdexcept>
 #include <string>
 using namespace std;
 
@@ -19,10 +20,13 @@ private:
     string* places;
     void insertSorted(int u, int v);
     void bfsFrom(int src, int dist[], int parent[]) const;
+    bool validPlace(int index) const { return index >= 0 && index < n; }
 
 public:
     CampusMap(int n, const string nm[]);
     ~CampusMap();
+    CampusMap(const CampusMap &) = delete;
+    CampusMap &operator=(const CampusMap &) = delete;
     void addPath(int u, int v);
     void bfs(int src) const;
     int minSteps(int src, int dst) const;
@@ -32,6 +36,8 @@ public:
 
 // Time: O(V) to set up the empty lists and copy the names
 CampusMap::CampusMap(int n, const string nm[]) {
+    if (n < 0 || (n > 0 && nm == nullptr))
+        throw invalid_argument("Provide names for a nonnegative place count");
     this->n = n;
     head = new Node*[n];
     places = new string[n];
@@ -74,6 +80,8 @@ void CampusMap::insertSorted(int u, int v) {
 // A walkway works both ways so it goes into both lists
 // Time: O(deg(u) + deg(v))
 void CampusMap::addPath(int u, int v) {
+    if (!validPlace(u) || !validPlace(v) || u == v)
+        return;
     insertSorted(u, v);
     insertSorted(v, u);
 }
@@ -81,6 +89,10 @@ void CampusMap::addPath(int u, int v) {
 // Plain BFS that prints the places in the order they get visited
 // Time: O(V + E), Space: O(V) for the visited array and the queue
 void CampusMap::bfs(int src) const {
+    if (!validPlace(src)) {
+        cout << "Invalid starting place.\n";
+        return;
+    }
     bool* visited = new bool[n]();
     queue<int> q;
     visited[src] = true;  // marked when pushed so nobody enters the queue twice
@@ -130,6 +142,8 @@ void CampusMap::bfsFrom(int src, int dist[], int parent[]) const {
 
 // Time: O(V + E) because it is just one BFS
 int CampusMap::minSteps(int src, int dst) const {
+    if (!validPlace(src) || !validPlace(dst))
+        return -1;
     int* dist = new int[n];
     int* parent = new int[n];
     bfsFrom(src, dist, parent);
@@ -142,6 +156,10 @@ int CampusMap::minSteps(int src, int dst) const {
 // Walks back from dst to src using parent, then prints it the right way round
 // Time: O(V + E) for the BFS plus O(V) to rebuild the path
 void CampusMap::printPath(int src, int dst) const {
+    if (!validPlace(src) || !validPlace(dst)) {
+        cout << "Invalid path endpoint.\n";
+        return;
+    }
     int* dist = new int[n];
     int* parent = new int[n];
     bfsFrom(src, dist, parent);
@@ -168,6 +186,10 @@ void CampusMap::printPath(int src, int dst) const {
 // Prints every place that is at most k steps away, in index order
 // Time: O(V + E) for the BFS plus O(V) for the scan
 void CampusMap::placesWithin(int src, int k) const {
+    if (!validPlace(src) || k < 0) {
+        cout << "Invalid starting place or step limit.\n";
+        return;
+    }
     int* dist = new int[n];
     int* parent = new int[n];
     bfsFrom(src, dist, parent);
