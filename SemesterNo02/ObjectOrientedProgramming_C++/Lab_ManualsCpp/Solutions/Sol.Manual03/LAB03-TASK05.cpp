@@ -2,6 +2,7 @@
 #include <memory>
 using namespace std;
 
+// The active items occupy the first size slots of the fixed-capacity array.
 void add(unique_ptr<int[]>& inv, int& size, int capacity, int itemCode)
 {
 	if (size >= capacity)
@@ -14,6 +15,7 @@ void add(unique_ptr<int[]>& inv, int& size, int capacity, int itemCode)
 	size++;
 }
 
+// The retired slot can be reused by the next add, so removal only shrinks the active range.
 void remove(int& size)
 {
 	if (size <= 0)
