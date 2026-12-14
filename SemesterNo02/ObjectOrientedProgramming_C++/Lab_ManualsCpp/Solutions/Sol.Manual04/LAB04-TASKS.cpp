@@ -4,8 +4,8 @@ using namespace std;
 class MysteryCase
 {
 public:
-	int caseID;
-	float rewardAmount;
+	int caseID = 0;
+	float rewardAmount = 0.0f;
 
 	MysteryCase()
 	{
@@ -52,6 +52,9 @@ int main()
 	MysteryCase M2(2, 5.7);
 	MysteryCase M4(M2);
 
+	cout << "\nDefault case\n";
+	M1.display();
+
 	cout << "\nCase - 2: ";
 	M2.display();
 
@@ -65,7 +68,7 @@ int main()
 		M4.display();
 
 	cout << endl << endl;
-	system("pause");
+
 
 	return 0;
 }
