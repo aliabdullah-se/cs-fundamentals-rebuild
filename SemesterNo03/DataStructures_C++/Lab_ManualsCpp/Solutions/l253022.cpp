@@ -60,6 +60,7 @@ private:
     T *data;
     int capacity;
     int frontIndex;
+    // Count records how many slots hold live elements, including when the buffer wraps.
     int count;
 
     // copying a raw array owner is unsafe, so we switch it off
@@ -400,6 +401,7 @@ void josephusTask()
         cout << endl;
 
         int out;
+        // After removing this person, the queue front is where counting resumes.
         circle.dequeue(out);
         eliminatedCount++;
         cout << "  Eliminated (out #" << eliminatedCount << "): " << out << endl;
