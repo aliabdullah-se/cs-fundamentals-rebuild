@@ -1,6 +1,7 @@
 #include <iostream>
 #include <iomanip>
 #include <string>
+#include <stdexcept>
 using namespace std;
 
 /*
@@ -23,6 +24,8 @@ private:
 public:
     // O(V^2) because every cell has to be set to 0
     RouteMap(int n, const string names[]) {
+        if (n < 0 || (n > 0 && names == nullptr))
+            throw invalid_argument("Provide names for a nonnegative city count");
         this->n = n;
         adj = new int*[n];
         cities = new string[n];
@@ -33,6 +36,9 @@ public:
             cities[i] = names[i];
         }
     }
+
+    RouteMap(const RouteMap &) = delete;
+    RouteMap &operator=(const RouteMap &) = delete;
 
     // O(V)
     ~RouteMap() {
@@ -101,6 +107,8 @@ public:
 
     // O(V^2), degree is calculated for every city
     string busiestCity() const {
+        if (n == 0)
+            return "";
         int best = 0;
         int bestDegree = degree(0);
         for (int i = 1; i < n; i++) {
@@ -115,10 +123,12 @@ public:
     }
 
     // O(k)
-    int tripLength(const int route[], int k) const {
-        int total = 0;
-        for (int i = 0; i + 1 < k; i++) {
-            int d = distance(route[i], route[i + 1]);
+    long long tripLength(const int route[], int k) const {
+        if (k < 0 || (k > 0 && (route == nullptr || !validCity(route[0]))))
+            return -1;
+        long long total = 0;
+        for (int i = 1; i < k; ++i) {
+            const int d = distance(route[i - 1], route[i]);
             if (d == -1)
                 return -1;
             total += d;
