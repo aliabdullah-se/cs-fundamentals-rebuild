@@ -1,115 +1,68 @@
 #include <iostream>
-#include <iomanip>
+#include <vector>
 using namespace std;
 
-void input(int **arr, int rows, int cols)
+using Grid = vector<vector<int>>;
+
+void printDiagonal(const Grid &grid, int row, int col)
 {
-    cout << "\nEnter Elements in [" << rows << " x " << cols << "] Grid: " << endl;
-    for (int i = 0; i < rows; i++)
+    const int cols = static_cast<int>(grid.front().size());
+    while (row >= 0 && col < cols)
     {
-        for (int j = 0; j < cols; j++)
-        {
-            cout << "Enter at [" << i << "][" << j << "]: ";
-            cin >> *(*(arr + i) + j);
-        }
+        cout << ' ' << grid[row][col];
+        --row;
+        ++col;
     }
 }
 
-void display(int **arr, int rows, int cols)
+void traverse(const Grid &grid)
 {
-    cout << "\nEntered Grid is: " << endl;
-    for (int i = 0; i < rows; i++)
-    {
-        cout << "{";
-        for (int j = 0; j < cols; j++)
-        {
-            cout << *(*(arr + i) + j);
-
-            if (j != cols - 1)
-            {
-                cout << ", ";
-            }
-        }
-        cout << "}" << endl;
-    }
-}
-
-void traverse(int **arr, int rows, int cols)
-{
-    cout << "\nTraversal diagonally:\n";
-    for (int i = 0; i < rows; i++)
-    {
-        int a = i;
-        int b = 0;
-        while (a >= 0 && b < cols)
-        {
-            cout << arr[a][b] << " ";
-            a--;
-            b++;
-        }
-    }
-
-    for (int i = 1; i < cols; i++)
-    {
-        int a = rows - 1;
-        int b = i;
-        while (a >= 0 && b < cols)
-        {
-            cout << arr[a][b] << " ";
-            a--;
-            b++;
-        }
-    }
+    const int rows = static_cast<int>(grid.size());
+    const int cols = static_cast<int>(grid.front().size());
+    cout << "Traversal diagonally:";
+    for (int row = 0; row < rows; ++row)
+        printDiagonal(grid, row, 0);
+    for (int col = 1; col < cols; ++col)
+        printDiagonal(grid, rows - 1, col);
+    cout << '\n';
 }
 
 int main()
 {
-    int rows;
-    do
+    int rows, cols;
+    cout << "Enter positive row and column counts: ";
+    if (!(cin >> rows >> cols) || rows <= 0 || cols <= 0)
     {
-        cout << "Enter number of Rows of Grid: ";
-        cin >> rows;
-
-        if (rows <= 0)
-        {
-            cout << "ERROR: Row Size must be greater than 0!!!" << endl;
-            cout << endl;
-        }
-    } while (rows <= 0);
-
-    int cols;
-    do
-    {
-        cout << "Enter number of Columns of Grid: ";
-        cin >> cols;
-
-        if (cols <= 0)
-        {
-            cout << "ERROR: Column Size must be greater than 0!!!" << endl;
-            cout << endl;
-        }
-    } while (cols <= 0);
-
-    int **grid = new int *[rows];
-
-    for (int i = 0; i < rows; i++)
-    {
-        *(grid + i) = new int[cols];
+        cerr << "Grid dimensions must be positive integers.\n";
+        return 1;
     }
 
-    input(grid, rows, cols);
-    display(grid, rows, cols);
-
-    traverse(grid, rows, cols);
-
-    for (int i = 0; i < rows; i++)
+    Grid grid(rows, vector<int>(cols));
+    cout << "Enter the grid values: ";
+    for (auto &row : grid)
     {
-        delete[] *(grid + i);
+        for (int &value : row)
+        {
+            if (!(cin >> value))
+            {
+                cerr << "Expected an integer for each grid cell.\n";
+                return 1;
+            }
+        }
     }
 
-    delete[] grid;
-    grid = nullptr;
+    cout << "Entered grid:\n";
+    for (const auto &row : grid)
+    {
+        cout << '{';
+        for (size_t col = 0; col < row.size(); ++col)
+        {
+            if (col > 0)
+                cout << ", ";
+            cout << row[col];
+        }
+        cout << "}\n";
+    }
 
-    system("pause");
-    return 0;
+    traverse(grid);
 }
