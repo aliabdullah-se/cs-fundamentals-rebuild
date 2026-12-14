@@ -107,9 +107,11 @@ public:
 };
 
 // keeps A's order and each value shows up only once in the result
+// Write the set difference A minus B to out in the order values first appear in A.
 void buildDifference(const LinkedList &a, const LinkedList &b, LinkedList &out)
 {
     out.clear();
+    // Membership in B excludes a value, and membership in out skips repeats.
     for (Node *c = a.getHead(); c; c = c->next)
     {
         if (!b.contains(c->data) && !out.contains(c->data))
