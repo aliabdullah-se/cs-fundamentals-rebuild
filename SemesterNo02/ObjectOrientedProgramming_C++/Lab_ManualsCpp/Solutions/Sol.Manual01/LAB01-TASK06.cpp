@@ -1,30 +1,26 @@
-#include<iostream>
+#include <iostream>
 using namespace std;
 
-int increment(int &num);
+long long increment(long long &number)
+{
+    number += 10;
+    return number;
+}
 
 int main()
 {
-	int num;
-	cout << "Enter A Number for Booster" << endl;
-	cin >> num;
-	cout << "The Original Value is: " << num;
-	cout << "Num :" << num << endl;
+    int input;
+    cout << "Enter an integer: ";
+    if (!(cin >> input))
+    {
+        cerr << "Expected an integer.\n";
+        return 1;
+    }
 
-	int returned =  increment(num);
-	cout << "The Value After Increment is: " << returned << endl;
-
-	cout << "Changing the Returned Number Again: " << endl;
-	returned += 20;
-	cout << "The Returned Value is: " << returned<<endl;
-
-	system("pause");
-	return 0;
+    long long number = input;
+    const long long returned = increment(number);
+    cout << "After reference increment: " << number << '\n';
+    const long long changedCopy = returned + 20;
+    cout << "Changed returned copy: " << changedCopy << '\n';
+    cout << "Original variable after changing the copy: " << number << '\n';
 }
-
-int increment(int &num)
-{
-	num += 10;
-	return num;
-}
-
