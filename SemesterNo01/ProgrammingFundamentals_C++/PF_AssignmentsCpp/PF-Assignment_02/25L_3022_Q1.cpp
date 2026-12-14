@@ -1,56 +1,27 @@
 #include <iostream>
 using namespace std;
 
+void printRow(int height, int level)
+{
+    for (int space = level; space < height; ++space)
+        cout << ' ';
+    for (long long star = 0; star < 2LL * level - 1; ++star)
+        cout << '*';
+    cout << '\n';
+}
+
 int main()
 {
-    int n;
-    
-    cout << "Enter number of lines for diamond: ";
-    cin >> n;
-    
-    // Upper half of diamond 
-    for (int i = 1; i <= n; i++)
+    int height;
+    cout << "Enter number of levels to the center of the diamond: ";
+    if (!(cin >> height) || height <= 0)
     {
-        
-        for (int s = i; s <= n - 1; s++)
-            cout << " ";
-        
-    
-        for (int j = 1; j <= i; j++)
-            cout << "*";
-        
-        
-        for (int j = 2; j <= i; j++)
-            cout << "*";
-        
-    
-        for (int s = i; s <= n - 1; s++)
-            cout << " ";
-        
-        cout << endl;
+        cerr << "Diamond height must be positive.\n";
+        return 1;
     }
-    
-    // Lower half of diamond
-    for (int i = n - 1; i >= 1; i--)
-    {
-        
-        for (int s = 1; s <= n - i; s++)
-            cout << " ";
-        
-        
-        for (int j = 1; j <= i; j++)
-            cout << "*";
-        
-    
-        for (int j = 2; j <= i; j++)
-            cout << "*";
-        
-    
-        for (int s = 1; s <= n - i; s++)
-            cout << " ";
-        
-        cout << endl;
-    }
-    
-    return 0;
+    for (int level = 1; level < height; ++level)
+        printRow(height, level);
+    printRow(height, height);
+    for (int level = height - 1; level >= 1; --level)
+        printRow(height, level);
 }
