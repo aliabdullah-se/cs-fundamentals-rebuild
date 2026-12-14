@@ -378,3 +378,42 @@
 
 //     return 0;
 // }
+
+// Runnable version of Question 3.
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    constexpr int capacity = 5;
+    int size;
+    cout << "Enter square matrix size (1-5): ";
+    if (!(cin >> size) || size < 1 || size > capacity)
+    {
+        cerr << "Matrix size must be between 1 and 5.\n";
+        return 1;
+    }
+
+    int matrix[capacity][capacity];
+    cout << "Enter the matrix elements row by row: ";
+    for (int row = 0; row < size; ++row)
+    {
+        for (int col = 0; col < size; ++col)
+        {
+            if (!(cin >> matrix[row][col]))
+            {
+                cerr << "Expected an integer for every matrix element.\n";
+                return 1;
+            }
+        }
+    }
+
+    long long mainSum = 0, antiSum = 0;
+    for (int row = 0; row < size; ++row)
+    {
+        mainSum += matrix[row][row];
+        antiSum += matrix[row][size - 1 - row];
+    }
+    cout << "Main diagonal: " << mainSum << '\n';
+    cout << "Anti-diagonal: " << antiSum << '\n';
+}
