@@ -1,32 +1,24 @@
+#include <cmath>
 #include <iostream>
 using namespace std;
 
-const double PI = 3.14159;
-
 int main()
 {
-    float radius, price;
+    constexpr double pi = 3.14159;
+    double price, radius;
+    cout << "Enter the pizza price in USD and then the radius in inches: ";
+    if (!(cin >> price >> radius) || !isfinite(price) || !isfinite(radius) ||
+        price < 0 || radius <= 0)
+    {
+        cerr << "Enter a nonnegative price and a positive radius.\n";
+        return 1;
+    }
 
-    cout << "Enter the Price First in USD and the Radius in Inches of the pizza Later " << endl;
-
-    cin >> radius >> price;
-
-    if (price < 0 || radius <= 0)
-        cout << "The Price and the Radius cannot be less than zero enter greater than 0 " << endl;
-    else
-        cin >> radius >> price;
-
-    // Computing the Area per Sq Inch
-
-    double areaOfPizza = PI * (radius) * (radius);
-
-    // Computing the Price of pizza per square inches;
-
-    double pricePerSqInch = (price) / (areaOfPizza);
-
-    cout << " The Final Price per Square inches of the Pizza is: " << endl;
-    cout << pricePerSqInch << "$" << " per sq inch" << endl;
-
-    system("pause");
-    return 0;
+    const double area = pi * radius * radius;
+    if (!isfinite(area) || area == 0 || !isfinite(price / area))
+    {
+        cerr << "The radius or price is outside the calculation range.\n";
+        return 1;
+    }
+    cout << "Price per square inch: $" << price / area << '\n';
 }
