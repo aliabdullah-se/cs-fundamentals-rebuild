@@ -601,3 +601,46 @@
 
 //     return 0;
 // }
+
+// Runnable version of Question 2.
+#include <algorithm>
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    constexpr int capacity = 1000;
+    int values[capacity], size;
+    cout << "Enter array size (1-1000): ";
+    if (!(cin >> size) || size < 1 || size > capacity)
+    {
+        cerr << "Array size must be between 1 and 1000.\n";
+        return 1;
+    }
+    cout << "Enter " << size << " integers: ";
+    for (int index = 0; index < size; ++index)
+    {
+        if (!(cin >> values[index]))
+        {
+            cerr << "Expected an integer array element.\n";
+            return 1;
+        }
+    }
+
+    long long count;
+    char direction;
+    cout << "Enter a shift count and direction (l or r): ";
+    if (!(cin >> count >> direction) || count < 0 || (direction != 'l' && direction != 'r'))
+    {
+        cerr << "Use a nonnegative count followed by l or r.\n";
+        return 1;
+    }
+    const int steps = static_cast<int>(count % size);
+    const int leftSteps = direction == 'l' ? steps : (size - steps) % size;
+    rotate(values, values + leftSteps, values + size);
+
+    cout << "Rotated array:";
+    for (int index = 0; index < size; ++index)
+        cout << ' ' << values[index];
+    cout << '\n';
+}
