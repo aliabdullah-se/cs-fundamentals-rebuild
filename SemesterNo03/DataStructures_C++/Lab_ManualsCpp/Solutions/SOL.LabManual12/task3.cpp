@@ -1,4 +1,6 @@
 #include <iostream>
+#include <memory>
+#include <stdexcept>
 #include <string>
 using namespace std;
 
@@ -21,19 +23,16 @@ class LabNetwork {
 private:
     Node** head;
     int n;
-    int cables;     // number of cables added
+    long long cables;  // number of undirected cables
     string* names;
 
     // O(degree of u)
-    void insertSorted(int u, int v) {
-        if (head[u] == nullptr || v < head[u]->v) {
-            head[u] = new Node(v, head[u]);
-            return;
-        }
-        Node* p = head[u];
-        while (p->next != nullptr && p->next->v < v)
-            p = p->next;
-        p->next = new Node(v, p->next);
+    void insertSorted(int u, Node* fresh) {
+        Node** link = &head[u];
+        while (*link != nullptr && (*link)->v < fresh->v)
+            link = &(*link)->next;
+        fresh->next = *link;
+        *link = fresh;
     }
 
     // O(V + E)
@@ -64,6 +63,8 @@ private:
 public:
     // O(V)
     LabNetwork(int n, const string nm[]) {
+        if (n < 0 || (n > 0 && nm == nullptr))
+            throw invalid_argument("Provide names for a nonnegative computer count");
         this->n = n;
         cables = 0;
         head = new Node*[n];
@@ -73,6 +74,9 @@ public:
             names[i] = nm[i];
         }
     }
+
+    LabNetwork(const LabNetwork &) = delete;
+    LabNetwork &operator=(const LabNetwork &) = delete;
 
     // O(V + E)
     ~LabNetwork() {
@@ -90,13 +94,23 @@ public:
 
     // O(degree of u + degree of v)
     void addCable(int u, int v) {
-        insertSorted(u, v);
-        insertSorted(v, u);
-        cables++;
+        if (u < 0 || u >= n || v < 0 || v >= n || u == v)
+            return;
+        for (const Node* node = head[u]; node != nullptr && node->v <= v; node = node->next) {
+            if (node->v == v)
+                return;
+        }
+
+        // Allocate both directions before changing either list.
+        auto forward = make_unique<Node>(v);
+        auto backward = make_unique<Node>(u);
+        insertSorted(u, forward.release());
+        insertSorted(v, backward.release());
+        ++cables;
     }
 
     // O(1)
-    int cableCount() const {
+    long long cableCount() const {
         return cables;
     }
 
@@ -116,6 +130,8 @@ public:
 
     // O(V + E)
     bool isConnected() const {
+        if (n == 0)
+            return false;
         bool* visited = new bool[n];
         for (int i = 0; i < n; i++)
             visited[i] = false;
@@ -135,6 +151,10 @@ public:
 
     // O(V + E)
     void unreachable() const {
+        if (n == 0) {
+            cout << "The network is empty.\n";
+            return;
+        }
         bool* visited = new bool[n];
         for (int i = 0; i < n; i++)
             visited[i] = false;
