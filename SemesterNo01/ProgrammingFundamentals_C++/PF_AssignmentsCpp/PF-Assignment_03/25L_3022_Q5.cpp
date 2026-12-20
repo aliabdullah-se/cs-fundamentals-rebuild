@@ -26,6 +26,7 @@ long long totalWaitTime(const int durations[], int size)
     long long total = 0;
     for (int index = 0; index < size; ++index)
     {
+        // This customer waits for the earlier jobs. Its own duration affects later customers.
         total += elapsed;
         elapsed += durations[index];
     }
