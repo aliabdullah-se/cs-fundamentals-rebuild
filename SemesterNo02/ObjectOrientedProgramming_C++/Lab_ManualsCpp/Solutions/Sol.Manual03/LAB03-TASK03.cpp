@@ -7,6 +7,7 @@ using Grid = vector<vector<int>>;
 void printDiagonal(const Grid &grid, int row, int col)
 {
     const int cols = static_cast<int>(grid.front().size());
+    // Moving up and right keeps the walk on one diagonal.
     while (row >= 0 && col < cols)
     {
         cout << ' ' << grid[row][col];
@@ -20,6 +21,8 @@ void traverse(const Grid &grid)
     const int rows = static_cast<int>(grid.size());
     const int cols = static_cast<int>(grid.front().size());
     cout << "Traversal diagonally:";
+
+    // Start along the left edge, then the bottom edge from column one to skip the shared corner.
     for (int row = 0; row < rows; ++row)
         printDiagonal(grid, row, 0);
     for (int col = 1; col < cols; ++col)
