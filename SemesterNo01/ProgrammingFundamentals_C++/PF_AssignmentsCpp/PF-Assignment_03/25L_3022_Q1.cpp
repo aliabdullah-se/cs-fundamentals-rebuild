@@ -3,6 +3,7 @@ using namespace std;
 
 int removeDuplicates(int values[], int size)
 {
+    // The compact prefix contains the first occurrence of each value seen so far.
     int uniqueCount = 0;
     for (int index = 0; index < size; ++index)
     {
