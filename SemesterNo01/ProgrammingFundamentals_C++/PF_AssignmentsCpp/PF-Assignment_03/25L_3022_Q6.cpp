@@ -12,6 +12,7 @@ void displayState(int path[], int length)
 
 int main()
 {
+    // Values 0 and 1 identify the two groups. Negative one marks the empty slot.
     int path[] = {0, 0, 0, -1, 1, 1, 1};
     int length = sizeof(path) / sizeof(int);
     int turn = 1;
