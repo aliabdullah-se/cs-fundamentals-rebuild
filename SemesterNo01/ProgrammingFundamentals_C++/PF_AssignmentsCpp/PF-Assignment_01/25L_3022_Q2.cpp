@@ -79,6 +79,7 @@ int main()
         cout << "It also Determines the Type of Triangle" << endl;
 
         cout << "Enter the 3 Sides of Triangle: ";
+        // All three sides must be positive, and each pair must exceed the third side.
         if (!(cin >> Side_1 >> Side_2 >> Side_3) ||
             Side_1 <= 0 || Side_2 <= 0 || Side_3 <= 0 ||
             1LL * Side_1 + Side_2 <= Side_3 ||
@@ -104,6 +105,6 @@ int main()
     {
         cout << "Error! Please Enter a Valid Number From 1-4 and Run the Program Again." << endl;
     }
-    
+
     return 0;
 }
