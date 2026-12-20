@@ -15,6 +15,7 @@ int main()
         return 1;
     }
 
+    // Seed the first coefficient. The zero-filled suffix becomes available to later rows.
     vector<uint64_t> coefficients(rows, 0);
     coefficients[0] = 1;
     for (int row = 0; row < rows; ++row)
