@@ -14,7 +14,7 @@ int main()
     cout<<"|-----------------------------------------------------------------------|"<<endl; 
     cout<<" SGPA = Sum(gradePoint x creditHours) / Sum(Total number of Credit Hours)"<<endl; 
     cout<<"|-----------------------------------------------------------------------|"<<endl; 
-    
+
     // Grades Table For reference
     cout<<"\nGrades Table For Reference:"<<endl;
     cout<<"|--------------------------------|"<<endl;
@@ -34,7 +34,7 @@ int main()
     cout<<"|      D-      |      0.67       |"<<endl;
     cout<<"|      F       |      0.00       |"<<endl;
     cout<<"|--------------------------------|"<<endl;
-    
+
     // Asking the user for how many courses
     int numCourses;
     cout<<"\nHow many courses are you taking this semester? ";
@@ -43,13 +43,13 @@ int main()
         cerr << "Enter a positive number of courses.\n";
         return 1;
     }
-    
+
     // Variables declaration
     double gradePoint, creditHour, totalGradePoints = 0, totalCreditHours = 0, sgpa;
-    
+
     cout<<"\nEnter the Grade Points and Credit Hours for "<<numCourses<<" Courses:"<<endl;
     cout<<"|--------------------------------------------------------------|"<<endl;
-    
+
     // Looping to input data for each course 
     for (int i = 0; i < numCourses; ++i)
     {
@@ -66,32 +66,32 @@ int main()
             cerr << "Credit hours must be positive.\n";
             return 1;
         }
-        
-        // Add to totals
+
+        // Weight each course by its credit hours before dividing by the credits attempted.
         totalGradePoints += (gradePoint * creditHour);
         totalCreditHours += creditHour;
     }
-    
+
     if (!isfinite(totalGradePoints) || !isfinite(totalCreditHours))
     {
         cerr << "The credit totals are too large to calculate SGPA.\n";
         return 1;
     }
     sgpa = totalGradePoints / totalCreditHours;
-    
+
     // Display Results
     cout<<"\n|--------------------------|"<<endl;
     cout<<"Your Results are as follows"<<endl;
     cout<<"|--------------------------|"<<endl;
-    
+
     cout<<"\nTotal Grade Points = "<<totalGradePoints<<endl;
     cout<<"Total Credit Hours = "<<totalCreditHours<<endl;
     cout<<"|----------------------------------|"<<endl;
-    
+
     cout<<"\nYour SGPA is = "<<sgpa<<endl;
     cout<<"|----------------------------------|"<<endl;
-    
+
     cout<<"\nThank You for using this Program!"<<endl;
-    
+
     return 0;
 }
