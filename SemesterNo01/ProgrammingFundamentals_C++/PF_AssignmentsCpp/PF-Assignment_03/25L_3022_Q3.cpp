@@ -12,6 +12,7 @@ void mergeArrays(const int a[], int n1, const int b[], int n2, int result[])
         else
             result[k++] = b[j++];
     }
+    // After one input ends, the remaining sorted suffix can be copied in order.
     while (i < n1)
         result[k++] = a[i++];
     while (j < n2)
