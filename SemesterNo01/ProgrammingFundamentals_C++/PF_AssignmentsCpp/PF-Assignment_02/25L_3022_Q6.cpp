@@ -49,6 +49,7 @@ int main()
             return 1;
         }
 
+        // The one-based menu maps to a zero-based price array. Add-ons are charged per cup.
         int unitPrice = prices[choice - 1];
         if (sugar == 'Y' || sugar == 'y')
             unitPrice += 30;
