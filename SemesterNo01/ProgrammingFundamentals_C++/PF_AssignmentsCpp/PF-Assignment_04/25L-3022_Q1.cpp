@@ -98,7 +98,7 @@ void multiplicationOfMatrices(int mMatrix1[][MAX], int mRow_1, int mCol_1, int m
         {
             resultantMatrix[i][j] = 0; // Initialize
 
-            // Loop k: The "Connector"
+            // Pair a row from the first matrix with a column from the second.
             for (int k = 0; k < mCol_1; k++)
             {
                 resultantMatrix[i][j] += mMatrix1[i][k] * mMatrix2[k][j];
