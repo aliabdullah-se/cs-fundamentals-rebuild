@@ -10,6 +10,7 @@ void printConvolution(const int input[], int sizeInput, const int filter[], int 
     }
 
     cout << "Output:";
+    // Emit each complete window that fits. This gives sizeInput - sizeFilter + 1 outputs with no padding.
     for (int start = 0; start <= sizeInput - sizeFilter; ++start)
     {
         long long sum = 0;
