@@ -11,11 +11,11 @@
 //     cout<<"======================================================="<<endl;
 //     cout<<"This Program prints a multiplication table of a Number"<<endl;
 //     cout<<"======================================================="<<endl;
- 
+
 //     cout<<"Enter the number for table"<<endl;
 
 //     cin>>num;  
-    
+
 //     cout<<"Enter the Range For the table"<<endl;
 
 //     cin>>rang;
@@ -23,7 +23,7 @@
 //     while(i <= rang)
 //     {
 //          result  = num * i;
-         
+
 //          cout<<num << " x " << i << " = " << result << endl;   
 
 //          i++;
@@ -42,7 +42,7 @@ int main()
     cout<<"======================================================="<<endl;
     cout<<"This Program prints a multiplication table of a Number"<<endl;
     cout<<"======================================================="<<endl;
- 
+
     cout<<"Enter the number for table"<<endl;
 
     if (!(cin >> num))
@@ -50,7 +50,7 @@ int main()
         cerr << "Enter an integer for the table.\n";
         return 1;
     }
-    
+
     cout<<"Enter the Range For the table"<<endl;
 
     if (!(cin >> rang) || rang <= 0)
@@ -59,11 +59,12 @@ int main()
         return 1;
     }
 
+    // Use a wide counter so each product is evaluated as long long.
     for (long long i = 1; i <= rang; ++i)
     {
         const long long result = num * i;
         cout << num << " x " << i << " = " << result << '\n';
     }
-    
+
     return 0;
 }
