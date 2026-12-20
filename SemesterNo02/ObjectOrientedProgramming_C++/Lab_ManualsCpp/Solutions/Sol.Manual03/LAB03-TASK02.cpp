@@ -4,6 +4,7 @@
 #include <vector>
 using namespace std;
 
+// One unique pointer owns each row. Every row has the same length as the row count.
 using Grid = vector<unique_ptr<int[]>>;
 
 void display(const Grid &grid)
@@ -55,6 +56,7 @@ int main()
                 return 1;
             }
         }
+        // Hand ownership of the completed row to the grid.
         grid.push_back(move(values));
     }
 
