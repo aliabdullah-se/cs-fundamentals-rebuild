@@ -12,6 +12,8 @@ A collection of my university coding assignments, labs, and practice exercises. 
 | 2 | [Object-Oriented Programming](SemesterNo02/ObjectOrientedProgramming_C%2B%2B) | Classes, constructors, pointers, and object ownership |
 | 3 | [Data Structures](SemesterNo03/DataStructures_C%2B%2B) | Lists, stacks, queues, trees, and standard-library exercises |
 
+Use the [Programming Fundamentals exercise index](SemesterNo01/ProgrammingFundamentals_C%2B%2B/README.md) to find the first-semester handouts and assignments.
+
 ## Build and run an example
 
 From the repository root in Git Bash, use a C++17 compiler to build one source file at a time. Each runnable exercise has its own `main`.
