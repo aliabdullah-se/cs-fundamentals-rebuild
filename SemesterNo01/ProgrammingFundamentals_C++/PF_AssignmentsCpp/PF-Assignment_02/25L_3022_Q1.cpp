@@ -1,6 +1,7 @@
 #include <iostream>
 using namespace std;
 
+// Each row has 2 * level - 1 stars and height - level leading spaces.
 void printRow(int height, int level)
 {
     for (int space = level; space < height; ++space)
