@@ -9,10 +9,10 @@ int main() {
     cout << "========================================" << endl;
     cout << "Enter a 5-digit zip code to find the city and province" << endl;
     cout << endl;
-    
+
     //  Declaring variables
     string zipCode;
-    
+
     //  A Message about zip codes
     cout << "Examples of zip codes:" << endl;
     cout << "75xxx → Karachi, Sindh" << endl;
@@ -20,7 +20,7 @@ int main() {
     cout << "51xxx → Islamabad, Federal Capital" << endl;
     cout << "42xxx → Faisalabad, Punjab" << endl;
     cout << endl;
-    
+
     //  Getting input from user
     cout << "Enter 5-digit zip code: ";
     if (!(cin >> zipCode) || zipCode.size() != 5 ||
@@ -29,22 +29,22 @@ int main() {
         return 1;
     }
     cout << endl;
-    
+
     //  Validating zip code (should be 5 digits)
 
-    
-    //  Extracting first two digits
+
+    // Keep all five input characters for display and convert only the lookup prefix.
     const int firstTwoDigits = (zipCode[0] - '0') * 10 + (zipCode[1] - '0');
-    
+
     cout << "Zip Code: " << zipCode << endl;
     cout << "First two digits: " << firstTwoDigits << endl;
     cout << endl;
-    
+
     //  Identifying city and province using if-else statements
     cout << "========================================" << endl;
     cout << "           LOCATION DETAILS" << endl;
     cout << "========================================" << endl;
-    
+
     // Sindh Province Cities
     if (firstTwoDigits == 75) {
         cout << "City: Karachi" << endl;
@@ -56,7 +56,7 @@ int main() {
         cout << "Province: Sindh" << endl;
         cout << "Description: Second largest city of Sindh province" << endl;
     }
-    
+
     // Punjab Province Cities
     else if (firstTwoDigits == 54) {
         cout << "City: Lahore" << endl;
@@ -78,35 +78,35 @@ int main() {
         cout << "Province: Punjab" << endl;
         cout << "Description: Industrial city in central Punjab" << endl;
     }
-    
+
     // Federal Capital
     else if (firstTwoDigits == 51 || firstTwoDigits == 44) {
         cout << "City: Islamabad" << endl;
         cout << "Province: Federal Capital Territory" << endl;
         cout << "Description: Capital city of Pakistan" << endl;
     }
-    
+
     // Khyber Pakhtunkhwa Cities
     else if (firstTwoDigits == 25) {
         cout << "City: Peshawar" << endl;
         cout << "Province: Khyber Pakhtunkhwa" << endl;
         cout << "Description: Provincial capital and gateway to Afghanistan" << endl;
     }
-    
+
     // Balochistan Cities
     else if (firstTwoDigits == 87) {
         cout << "City: Quetta" << endl;
         cout << "Province: Balochistan" << endl;
         cout << "Description: Provincial capital and fruit garden of Pakistan" << endl;
     }
-    
+
     // Azad Kashmir
     else if (firstTwoDigits == 13) {
         cout << "City: Muzaffarabad" << endl;
         cout << "Province: Azad Jammu & Kashmir" << endl;
         cout << "Description: Capital of Azad Kashmir" << endl;
     }
-    
+
     // If zip code doesn't match any known pattern then we will use the else statement
     else {
         cout << "City: Unknown" << endl;
@@ -125,8 +125,8 @@ int main() {
         cout << "87 → Quetta, Balochistan" << endl;
         cout << "13 → Muzaffarabad, Azad Kashmir" << endl;
     }
-    
+
     cout << "========================================" << endl;
-    
+
     return 0;
 }
