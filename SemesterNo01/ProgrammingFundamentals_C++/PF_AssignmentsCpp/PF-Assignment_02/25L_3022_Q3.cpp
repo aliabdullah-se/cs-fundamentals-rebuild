@@ -5,7 +5,7 @@ using namespace std;
 
 int main() {
     int inputNum, dimension, depth, sideLen, topRow, leftCol, rightCol, bottomRow, startVal, currentVal, totalDigits, spacing, i, j;
-    
+
     do {
         cout << "Enter a perfect square number: ";
         if (!(cin >> inputNum)) {
@@ -13,7 +13,7 @@ int main() {
             return 1;
         }
         cout << endl;
-        
+
         if (inputNum <= 0) {
             cout << "Invalid Input!" << endl;
         } else {
@@ -23,30 +23,31 @@ int main() {
             }
         }
     } while (inputNum <= 0 || inputNum != dimension * dimension);
-    
+
     totalDigits = inputNum;
     spacing = 0;
     while (totalDigits > 0) {
         spacing += 1;
         totalDigits = totalDigits / 10;
     }
-    
+
     for (i = 0; i < dimension; i++) {
         for (j = 0; j < dimension; j++) {
+            // The nearest edge determines the ring that contains this cell.
             depth = i;
-            
+
             if (j < depth) {
                 depth = j;
             }
-            
+
             if (dimension - 1 - i < depth) {
                 depth = dimension - 1 - i;
             }
-            
+
             if (dimension - 1 - j < depth) {
                 depth = dimension - 1 - j;
             }
-            
+
             startVal = 1;
             for (int k = 0; k < depth; k++) {
                 sideLen = dimension - 2 * k;
@@ -58,13 +59,13 @@ int main() {
                 }
                 startVal += increment;
             }
-            
+
             sideLen = dimension - 2 * depth;
             topRow = depth;
             leftCol = depth;
             rightCol = depth + sideLen - 1;
             bottomRow = rightCol;
-            
+
             if (sideLen == 1) {
                 currentVal = startVal;
             } else if (i == topRow) {
@@ -80,11 +81,11 @@ int main() {
                 int position = 3 * (sideLen - 1) + (bottomRow - i);
                 currentVal = startVal + position;
             }
-            
+
             cout << setw(spacing + 1) << currentVal;
         }
         cout << endl;
     }
-    
+
     return 0;
 }
