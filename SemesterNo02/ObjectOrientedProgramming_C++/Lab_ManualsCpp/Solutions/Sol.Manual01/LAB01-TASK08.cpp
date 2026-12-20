@@ -3,6 +3,7 @@ using namespace std;
 
 int main()
 {
+    // The owner is responsible for deletion. The observer reads the same allocation.
     int *owner = new int(100);
     int *observer = owner;
     cout << "Observed value: " << *observer << '\n';
@@ -15,6 +16,8 @@ int main()
     cout << "Original value: " << *replacement << '\n';
     delete replacement;
     replacement = nullptr;
+
+    // Reusing the pointer variable starts a new allocation with its own lifetime.
     replacement = new int(300);
     cout << "Replacement value: " << *replacement << '\n';
     delete replacement;
