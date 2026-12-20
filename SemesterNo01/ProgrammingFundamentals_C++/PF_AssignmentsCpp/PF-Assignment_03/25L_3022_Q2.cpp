@@ -19,6 +19,7 @@ int findKthLargest(int arr[], int n, int k)
         }
     }
 
+    // The caller passes k as a one-based rank in the now-sorted array.
     return arr[k - 1]; // k-th largest
 }
 
