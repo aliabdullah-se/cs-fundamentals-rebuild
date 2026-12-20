@@ -5,6 +5,7 @@ int main()
 {
     char ch;
     cout << "Enter a single character: ";
+    // Read one byte directly so spaces and tabs can reach the classifier.
     if (!cin.get(ch) || ch == '\n')
     {
         cerr << "Enter one character before pressing Enter.\n";
