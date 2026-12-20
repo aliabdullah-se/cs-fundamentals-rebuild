@@ -17,6 +17,7 @@ void searchPattern(const char text[], const char pattern[])
     const int patternLength = getLen(pattern);
     bool found = false;
 
+    // Try each valid start, so a previous match can overlap the next one.
     for (int start = 0; start <= textLength - patternLength; ++start)
     {
         int matched = 0;
