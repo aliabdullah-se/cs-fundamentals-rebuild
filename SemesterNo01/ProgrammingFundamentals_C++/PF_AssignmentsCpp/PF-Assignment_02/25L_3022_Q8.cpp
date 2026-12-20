@@ -28,6 +28,7 @@ int main()
     }
 
     int printed = 0;
+    // Continue checking candidates until the requested number of primes has been printed.
     for (long long candidate = 2; printed < requested; ++candidate)
     {
         if (isPrime(candidate))
