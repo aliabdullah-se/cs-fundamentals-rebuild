@@ -7,7 +7,9 @@ using namespace std;
 void resizeInventory(unique_ptr<int[]> &items, int count, int newCapacity)
 {
     auto resized = make_unique<int[]>(newCapacity);
+    // Copy the active item codes. The caller has checked that they fit the new capacity.
     copy_n(items.get(), count, resized.get());
+    // Install the new array. The local pointer releases the previous array when it leaves scope.
     items.swap(resized);
 }
 
