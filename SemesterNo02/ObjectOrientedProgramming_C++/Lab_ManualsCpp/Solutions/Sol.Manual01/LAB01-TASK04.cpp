@@ -1,6 +1,7 @@
 #include <iostream>
 using namespace std;
 
+// Reset the caller's integer and return the input address for inspecting the same object.
 int *resetToZero(int *value)
 {
     if (value != nullptr)
