@@ -29,6 +29,7 @@ string decompress(const string &encoded)
     size_t cursor = 0;
     while (cursor < encoded.size())
     {
+        // Consume the literal before scanning the count so a digit can also be the payload.
         const char character = encoded[cursor++];
         const size_t delimiter = encoded.find(';', cursor);
         if (delimiter == string::npos)
