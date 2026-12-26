@@ -10,6 +10,7 @@ class ArrayStack
     std::size_t count = 0;
 
 public:
+    // Count identifies both the next free slot and the number of values currently on the stack.
     bool push(int value)
     {
         if (count == capacity)
