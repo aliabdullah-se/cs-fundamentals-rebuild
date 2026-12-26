@@ -4,6 +4,7 @@ using namespace std;
 
 bool cubeByRef(int &value)
 {
+    // Widen before negating so the magnitude of the minimum int is representable.
     const long long magnitude = value < 0 ? -1LL * value : value;
     const long long limit = value < 0 ? -1LL * numeric_limits<int>::min() : numeric_limits<int>::max();
 
