@@ -136,6 +136,7 @@ public:
                 a = a->next;
                 b = b->next;
             }
+            // The smaller ID cannot match this or any later entry in the opposite list.
             else if (a->v < b->v) {
                 a = a->next;
             }
