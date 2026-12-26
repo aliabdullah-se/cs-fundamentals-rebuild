@@ -13,6 +13,7 @@ int main()
 
 	const int * ptr_1 = &a;
 	int * const ptr_2 = &b;
+	// With const on both sides of the star, the address is fixed and c is read-only through ptr_3.
 	const int * const ptr_3 = &c;
 
 	cout << "All and Addresses are :" << endl;
