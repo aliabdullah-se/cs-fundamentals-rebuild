@@ -4,6 +4,7 @@ int digitSum(long long number)
 {
     if (number < 10)
         return static_cast<int>(number);
+    // Add the last digit now and recurse on the shorter prefix.
     return static_cast<int>(number % 10) + digitSum(number / 10);
 }
 
