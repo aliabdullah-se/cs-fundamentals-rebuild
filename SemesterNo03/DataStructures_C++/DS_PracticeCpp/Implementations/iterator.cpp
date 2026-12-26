@@ -40,6 +40,7 @@ struct NodeRange
     Node *head;
 
     Iterator begin() const { return Iterator(head); }
+    // Advancing past the last node reaches the same null position as this sentinel.
     Iterator end() const { return Iterator(); }
 };
 
