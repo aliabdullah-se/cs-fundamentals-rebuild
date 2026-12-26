@@ -131,6 +131,7 @@ public:
 };
 
 //  HUMANALIENCOMBO (DERIVED FROM HUMAN AND ALIEN) Omnitrix objects
+// Both inheritance paths share the virtual Character base, including its name and age.
 class HumanAlienCombo : public Human, public Alien {
 private:
     int omnitrixID;
