@@ -26,6 +26,7 @@ public:
 	// 	cout << "Default - Parametrized Constructor Called" << endl;
 	// }
 
+	// This constructor initializes a new case from the fields of an existing one.
 	MysteryCase(const MysteryCase &obj)
 	{
 		caseID = obj.caseID;
