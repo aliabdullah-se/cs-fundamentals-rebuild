@@ -26,6 +26,7 @@ public:
         {
             if (entry.first == key)
             {
+                // Replace the matching value in place so the bucket retains one entry for this key.
                 entry.second = value;
                 return;
             }
