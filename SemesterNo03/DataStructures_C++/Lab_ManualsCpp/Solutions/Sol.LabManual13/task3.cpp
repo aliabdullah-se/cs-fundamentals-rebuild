@@ -162,6 +162,7 @@ int CoursePlanner::semesterPlan() const {
     int semesters = 0;
     int placed = 0;
     while (!q.empty()) {
+        // Snapshot the queue so courses unlocked in this round wait for the next semester.
         int size = q.size();  // courses that can be taken this semester
         semesters++;
         plan += "Semester " + to_string(semesters) + ":";
