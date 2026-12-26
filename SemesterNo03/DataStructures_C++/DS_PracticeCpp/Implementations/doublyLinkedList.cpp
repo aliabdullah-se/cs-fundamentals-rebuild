@@ -42,6 +42,7 @@ public:
     {
         if (head == nullptr)
             return std::nullopt;
+        // The new head has no predecessor. Removing the sole node also clears tail.
         Node *removed = head;
         head = head->next;
         if (head != nullptr)
