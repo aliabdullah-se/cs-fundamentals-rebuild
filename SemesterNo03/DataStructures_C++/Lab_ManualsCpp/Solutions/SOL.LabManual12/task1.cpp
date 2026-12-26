@@ -49,6 +49,7 @@ public:
     }
 
     // O(1)
+    // Zero represents a missing road in the matrix, so stored road lengths must be positive.
     bool addRoad(int u, int v, int km) {
         if (!validCity(u) || !validCity(v) || u == v || km <= 0 || adj[u][v] != 0)
             return false;
