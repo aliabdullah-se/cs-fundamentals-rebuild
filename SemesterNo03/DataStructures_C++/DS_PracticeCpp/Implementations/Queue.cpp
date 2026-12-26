@@ -242,6 +242,8 @@ public:
             rear = newNode;
         }
     }
+
+    // When the last node leaves, clear both endpoint pointers so the next enqueue starts fresh.
     void dequeue()
     {
         if (isEmpty())
