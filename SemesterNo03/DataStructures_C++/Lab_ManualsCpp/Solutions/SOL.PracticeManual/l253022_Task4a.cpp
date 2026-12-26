@@ -126,6 +126,7 @@ bool makeIntersection(LinkedList &a, LinkedList &b, int k)
         kth = kth->next;
     if (!kth)
         return false;
+    // B borrows the suffix beginning here. A owns the shared nodes.
     b.attachTo(kth);
     return true;
 }
