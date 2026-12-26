@@ -47,6 +47,7 @@ public:
             return;
         }
 
+        // Link the new tail back to head before moving the tail pointer.
         tail->next = new Node{value, head};
         tail = tail->next;
     }
