@@ -24,6 +24,7 @@ int fillIsland(const char grid[ROWS][COLS + 1], bool visited[ROWS][COLS], int r,
         const auto [row, col] = pending.top();
         pending.pop();
         ++size;
+        // Only edge-sharing neighbors join this island. Corner contact forms a separate island.
         visit(row - 1, col);
         visit(row + 1, col);
         visit(row, col - 1);
