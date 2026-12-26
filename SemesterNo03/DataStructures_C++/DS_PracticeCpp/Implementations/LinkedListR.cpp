@@ -34,6 +34,7 @@ public:
             tail = head;
     }
 
+    // Link through tail when the list has nodes. The first node becomes both endpoints.
     void Push_Back(int data)
     {
         Node *newNode = new Node{data};
