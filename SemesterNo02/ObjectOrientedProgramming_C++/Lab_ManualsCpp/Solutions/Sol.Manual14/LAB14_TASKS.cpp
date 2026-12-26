@@ -22,6 +22,7 @@ T GetMin(T a, T b) {
 
 // Two-type template (for Task 1d)
 template <class T, class U>
+// Convert the second argument to T for comparison and return a result of that type.
 T GetMax(T a, U b) {
     return (a > (T)b) ? a : (T)b;
 }
