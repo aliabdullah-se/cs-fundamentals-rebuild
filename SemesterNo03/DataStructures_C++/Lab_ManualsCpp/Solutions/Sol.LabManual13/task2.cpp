@@ -52,6 +52,7 @@ int shortestEscape(const char maze[ROWS][COLS + 1],
             if (dist[nr][nc] != -1) continue;                            // already reached
 
             dist[nr][nc] = dist[r][c] + 1;
+            // Store the predecessor coordinates for tracing the route from the exit back to the start.
             parentR[nr][nc] = r;
             parentC[nr][nc] = c;
             q.push(make_pair(nr, nc));
