@@ -62,6 +62,7 @@ public:
         }
         else
         {
+            // This variant searches from head to demonstrate a linear-time append.
             Node *temp = head;
 
             while (temp->next != NULL)
