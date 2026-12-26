@@ -36,6 +36,7 @@ private:
     }
 
     // O(V + E)
+    // Each cable appears in both adjacency lists. Parent identifies the reverse of the current DFS edge.
     bool cycleDFS(int u, int parent, bool visited[]) const {
         visited[u] = true;
         for (Node* p = head[u]; p != nullptr; p = p->next) {
