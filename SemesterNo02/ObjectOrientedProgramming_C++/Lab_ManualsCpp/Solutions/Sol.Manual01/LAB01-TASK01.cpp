@@ -18,6 +18,7 @@ int main()
     
 	cout << "The Addresses of both variables is: " << endl;
 
+	// The address-of operator supplies each variable's storage location to the output stream.
 	cout << "Address of firstnum: " << &firstnum <<endl;
 	cout << "Address of secnum: " << &secnum <<endl;
 	cout << "Address of sum: " << &sum <<endl;
