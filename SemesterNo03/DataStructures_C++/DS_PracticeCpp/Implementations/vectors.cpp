@@ -13,6 +13,7 @@ int main()
     num.push_back(20);
     num.push_back(30);
 
+   // Size counts the three appended elements. The range loop visits each of their values.
    int n = num.size();
 
    cout<<n;
