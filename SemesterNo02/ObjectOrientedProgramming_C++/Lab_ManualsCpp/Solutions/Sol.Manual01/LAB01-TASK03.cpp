@@ -3,6 +3,7 @@ using namespace std;
 
 void swap(int &a, int &b)
 {
+	// The algorithm temporarily stores the sum in a, so it must fit in an int.
 	a = a + b;
 	b = a - b;
 	a = a - b;
