@@ -202,6 +202,7 @@ int main()
             merged.display();
             break;
         case 4:
+            // Detach both input chains before the merged list adopts the spliced result.
             merged.adopt(spliceMerge(a.release(), b.release()));
             cout << "Merged: ";
             merged.display();
