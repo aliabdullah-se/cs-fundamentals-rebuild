@@ -52,6 +52,7 @@ public:
     }
 
     // ─── Mutator Functions (Setters) ────────────────────────────────────────
+    // Validate the new energy before assigning it so invalid values preserve the last valid reading.
     void setEnergyLevel(int energy)
     {
         if (energy >= 0 && energy <= 100)
