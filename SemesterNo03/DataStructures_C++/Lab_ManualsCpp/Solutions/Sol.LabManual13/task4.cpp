@@ -98,6 +98,7 @@ bool RivalryGraph::makeTeams() const {
                     team[v] = 1 - team[u];  // opposite team of the one we came from
                     q.push(v);
                 } else if (team[v] == team[u]) {
+                    // A same-team edge contradicts alternation and exposes an odd cycle.
                     cout << "Not possible: " << names[u] << " and " << names[v]
                          << " would be in the same team" << endl;
                     delete[] team;
