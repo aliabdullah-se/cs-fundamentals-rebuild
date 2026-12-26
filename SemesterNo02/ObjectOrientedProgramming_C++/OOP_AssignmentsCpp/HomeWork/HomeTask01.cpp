@@ -59,6 +59,7 @@ void getInput(char *str, int maxSize)
 void display(char *str)
 {
     char *ptr = str;
+    // The terminator marks the end of the stored text, so the walk needs no separate length.
     while (*ptr != '\0')
     {
         cout << *ptr;
