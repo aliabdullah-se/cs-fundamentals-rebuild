@@ -133,6 +133,7 @@ void CampusMap::bfsFrom(int src, int dist[], int parent[]) const {
             int v = p->v;
             if (dist[v] == -1) {
                 dist[v] = dist[u] + 1;
+                // Mark the first predecessor so the same BFS can later reconstruct a shortest route.
                 parent[v] = u;
                 q.push(v);
             }
