@@ -34,6 +34,7 @@ class Queue{
         {
             front = 0;
         }
+        // Wrap the rear back to slot zero after the last array position.
         rear = (rear+1)%size;
 		arr[rear] = data;
         count++;
