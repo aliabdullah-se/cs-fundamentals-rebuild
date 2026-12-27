@@ -5,6 +5,8 @@ int main()
 {
     char ch;
     cout << "Enter a single character: ";
+    // Formatted extraction skips leading whitespace. Entering a space alone
+    // leaves this prompt waiting for a non-whitespace character.
     cin >> ch;
 
     // Check if it's a number (0-9)
