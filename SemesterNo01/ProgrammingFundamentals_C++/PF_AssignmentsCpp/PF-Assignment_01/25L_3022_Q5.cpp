@@ -40,7 +40,8 @@ int main() {
     cout << "First two digits: " << firstTwoDigits << endl;
     cout << endl;
 
-    //  Identifying city and province using if-else statements
+    // Codes with the same first two digits take the same branch. The
+    // result is a regional hint and cannot validate an individual address.
     cout << "========================================" << endl;
     cout << "           LOCATION DETAILS" << endl;
     cout << "========================================" << endl;
