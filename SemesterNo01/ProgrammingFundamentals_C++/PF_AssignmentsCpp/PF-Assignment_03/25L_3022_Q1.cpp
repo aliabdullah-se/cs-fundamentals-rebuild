@@ -10,6 +10,8 @@ int removeDuplicates(int values[], int size)
         int existing = 0;
         while (existing < uniqueCount && values[existing] != values[index])
             ++existing;
+        // uniqueCount never exceeds index, so a new value can be copied
+        // into the prefix without disturbing the unread suffix.
         if (existing == uniqueCount)
             values[uniqueCount++] = values[index];
     }
