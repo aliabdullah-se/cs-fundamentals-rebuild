@@ -45,6 +45,7 @@ cout<<"Would you like to add sugar? (y/n): ";
 cin>>addSugar;
 cout<<"Would you like to add whipped cream? (y/n): ";
 cin>>addWhippedCream;
+// Each selected extra adds a flat charge to the order, even for multiple cups.
 if (addSugar=='y' || addSugar=='Y') 
 {
    bill += 20;
