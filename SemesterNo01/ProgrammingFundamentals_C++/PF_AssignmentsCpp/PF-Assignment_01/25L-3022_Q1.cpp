@@ -49,7 +49,8 @@ int main() {
         num5 = temp;
     }
     
-    // Compare num1 and num2 again
+    // The first pass moved the largest input to num5. Each later pass
+    // can stop one position earlier as the sorted suffix grows.
     if (num1 > num2) {
         temp = num1;
         num1 = num2;
