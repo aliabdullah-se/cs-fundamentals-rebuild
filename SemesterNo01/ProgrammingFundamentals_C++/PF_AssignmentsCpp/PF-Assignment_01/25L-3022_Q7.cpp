@@ -12,7 +12,8 @@ int main() {
     // Storing original number for palindrome check
     original_number = number;
     
-    // Extracting808800 each digit using division and modulo
+    // The remainder gives the units digit. Each division exposes the next
+    // digit to its left, so digit1 is the rightmost and digit8 the leftmost.
     int digit1 = number % 10;          // Last digit
     number = number / 10;
     
