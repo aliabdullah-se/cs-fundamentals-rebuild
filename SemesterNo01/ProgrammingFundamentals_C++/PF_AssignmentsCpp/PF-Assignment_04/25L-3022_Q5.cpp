@@ -38,6 +38,8 @@ string decompress(const string &encoded)
         size_t count;
         const char *end = encoded.data() + delimiter;
         const auto result = from_chars(encoded.data() + cursor, end, count);
+        // from_chars can parse a numeric prefix successfully. Requiring the
+        // end pointer to reach the delimiter rejects counts such as 12x.
         if (result.ec != errc{} || result.ptr != end || count == 0)
             throw invalid_argument("Run count must be a positive decimal number");
 
