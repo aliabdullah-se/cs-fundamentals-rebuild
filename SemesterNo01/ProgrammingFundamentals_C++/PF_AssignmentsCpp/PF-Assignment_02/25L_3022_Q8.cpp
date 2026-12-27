@@ -9,6 +9,8 @@ bool isPrime(long long number)
         return number == 2;
 
     // A composite number has a factor at or below its square root.
+    // For positive divisors this quotient check is equivalent to testing
+    // divisor squared against number, without overflowing the square.
     for (long long divisor = 3; divisor <= number / divisor; divisor += 2)
     {
         if (number % divisor == 0)
