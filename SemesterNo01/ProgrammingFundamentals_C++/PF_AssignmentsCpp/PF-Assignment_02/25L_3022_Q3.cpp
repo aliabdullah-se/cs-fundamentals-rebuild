@@ -48,6 +48,8 @@ int main() {
                 depth = dimension - 1 - j;
             }
 
+            // Skip all outer rings to get the first value on this ring.
+            // Each side contributes sideLen - 1 cells to avoid counting corners twice.
             startVal = 1;
             for (int k = 0; k < depth; k++) {
                 sideLen = dimension - 2 * k;
