@@ -20,6 +20,8 @@ int main()
         cerr << "Diamond height must be positive.\n";
         return 1;
     }
+    // Both loops exclude the widest level. Printing it separately yields
+    // one center row even for a diamond of height one.
     for (int level = 1; level < height; ++level)
         printRow(height, level);
     printRow(height, height);
