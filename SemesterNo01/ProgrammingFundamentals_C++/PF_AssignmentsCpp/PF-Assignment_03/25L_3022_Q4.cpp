@@ -7,6 +7,8 @@ int longestOnesAfterRemoval(const int numbers[], int size)
     int left = 0;
     int zeros = 0;
     int longest = 0;
+    // Both boundaries move only forward. Across all iterations the inner
+    // loop can advance left at most size times.
     for (int right = 0; right < size; ++right)
     {
         if (numbers[right] == 0)
