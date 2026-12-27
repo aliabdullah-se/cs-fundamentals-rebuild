@@ -21,6 +21,8 @@ void searchPattern(const char text[], const char pattern[])
     for (int start = 0; start <= textLength - patternLength; ++start)
     {
         int matched = 0;
+        // The outer bound leaves room for the entire pattern. Checking matched
+        // first also stops the comparison before reading its terminator.
         while (matched < patternLength && text[start + matched] == pattern[matched])
             ++matched;
         if (matched == patternLength)
