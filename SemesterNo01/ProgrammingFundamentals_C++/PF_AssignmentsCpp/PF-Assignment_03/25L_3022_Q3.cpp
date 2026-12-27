@@ -7,6 +7,8 @@ void mergeArrays(const int a[], int n1, const int b[], int n2, int result[])
     int i = 0, j = 0, k = 0;
     while (i < n1 && j < n2)
     {
+        // Taking from a on equality preserves the original order of equal
+        // values when a and b are consecutive runs of the same input.
         if (a[i] <= b[j])
             result[k++] = a[i++];
         else
