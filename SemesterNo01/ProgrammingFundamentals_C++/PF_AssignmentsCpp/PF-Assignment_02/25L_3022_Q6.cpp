@@ -55,6 +55,8 @@ int main()
             unitPrice += 30;
         if (cream == 'Y' || cream == 'y')
             unitPrice += 50;
+        // The leading 1LL widens the multiplication before it runs. Assigning
+        // an int product to a long long afterward would be too late for large orders.
         const long long price = 1LL * unitPrice * quantity;
         // All prices are multiples of five rupees, so the 20% tax is exact.
         const long long tax = price / 5;
