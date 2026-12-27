@@ -105,7 +105,8 @@ int main()
         cout<<"Course 9 - Credit Hours: ";
         cin>>creditHour9;
 
-        // Calculating Total Grade Points and Total Credit Hours
+        // Weight each grade by its credit hours so a three-credit course
+        // contributes three times as much as a one-credit course at the same grade.
         totalGradePoints = (gradePoint1 * creditHour1) +
                            (gradePoint2 * creditHour2) + 
                            (gradePoint3 * creditHour3) + 
