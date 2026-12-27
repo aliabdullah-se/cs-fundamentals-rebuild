@@ -5,6 +5,8 @@ using namespace std;
 int main() {
     string input;
     cout << "Enter an 8-digit number: ";
+    // Check the original token before conversion. A numeric read would
+    // discard leading zeros and could accept a sign as part of the input.
     if (!(cin >> input) || input.size() != 8 || input.front() == '0' ||
         input.find_first_not_of("0123456789") != string::npos) {
         cerr << "Enter a positive eight-digit integer.\n";
