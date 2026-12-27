@@ -16,7 +16,8 @@ int main()
     float gpa;
     string grade;
 
-    // Logic Of Program
+    // The upper limit is exclusive. For example, 89.5 stays in the band
+    // starting at 86, while exactly 90 enters the top band.
     {
         if (marks >= 90)
         {
