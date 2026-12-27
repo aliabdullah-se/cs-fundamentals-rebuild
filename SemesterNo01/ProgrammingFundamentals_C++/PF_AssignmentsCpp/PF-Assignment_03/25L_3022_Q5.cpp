@@ -5,6 +5,8 @@ void arrangeJobs(int durations[], int customers[], int size)
 {
     for (int index = 1; index < size; ++index)
     {
+        // Save both fields before shifting. The duration and customer arrays
+        // must undergo the same moves to keep each job attached to its owner.
         const int duration = durations[index];
         const int customer = customers[index];
         int position = index;
