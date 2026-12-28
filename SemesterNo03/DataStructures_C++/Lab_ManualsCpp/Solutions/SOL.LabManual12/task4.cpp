@@ -25,6 +25,8 @@ int fillIsland(const char grid[ROWS][COLS + 1], bool visited[ROWS][COLS], int r,
         pending.pop();
         ++size;
         // Only edge-sharing neighbors join this island. Corner contact forms a separate island.
+        // Only shared edges connect land cells. Two isolated diagonal marks
+        // therefore form two islands even though their corners touch.
         visit(row - 1, col);
         visit(row + 1, col);
         visit(row, col - 1);
