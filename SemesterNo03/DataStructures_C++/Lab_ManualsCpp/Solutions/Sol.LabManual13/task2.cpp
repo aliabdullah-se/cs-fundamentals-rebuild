@@ -51,6 +51,8 @@ int shortestEscape(const char maze[ROWS][COLS + 1],
             if (maze[nr][nc] == '#') continue;                           // wall
             if (dist[nr][nc] != -1) continue;                            // already reached
 
+            // Every move costs one step. FIFO order makes the first distance final,
+            // so marking the cell now also prevents duplicate queue entries.
             dist[nr][nc] = dist[r][c] + 1;
             // Store the predecessor coordinates for tracing the route from the exit back to the start.
             parentR[nr][nc] = r;
