@@ -131,6 +131,8 @@ void CampusMap::bfsFrom(int src, int dist[], int parent[]) const {
         q.pop();
         for (Node* p = head[u]; p != nullptr; p = p->next) {
             int v = p->v;
+            // When two routes have equal length, the first discovery fixes the
+            // parent. Sorted adjacency lists make that choice reproducible.
             if (dist[v] == -1) {
                 dist[v] = dist[u] + 1;
                 // Mark the first predecessor so the same BFS can later reconstruct a shortest route.
