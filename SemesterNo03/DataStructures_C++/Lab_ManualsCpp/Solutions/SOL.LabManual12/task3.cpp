@@ -29,6 +29,8 @@ private:
     // O(degree of u)
     void insertSorted(int u, Node* fresh) {
         Node** link = &head[u];
+        // The cursor points to the slot that owns the next node. It starts at
+        // the list head and can move to a next field without a separate head case.
         while (*link != nullptr && (*link)->v < fresh->v)
             link = &(*link)->next;
         fresh->next = *link;
