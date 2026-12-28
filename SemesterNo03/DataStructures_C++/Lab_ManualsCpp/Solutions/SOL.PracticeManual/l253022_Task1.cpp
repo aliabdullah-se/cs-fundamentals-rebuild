@@ -55,6 +55,8 @@ private:
     static Node *splitMiddle(Node *h)
     {
         Node *slow = h;
+        // Starting fast one step ahead leaves slow on the first node of a
+        // two-node list. Splitting there makes both recursive inputs smaller.
         Node *fast = h->next;
         while (fast && fast->next)
         {
