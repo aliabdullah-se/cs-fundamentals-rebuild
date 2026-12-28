@@ -182,6 +182,8 @@ Node *findIntersection(const LinkedList &a, const LinkedList &b)
     }
 
     // Compare addresses because equal values alone do not identify a shared node.
+    // Equal values can occur in unrelated nodes. After alignment, the
+    // first equal address is the join or the common null end of disjoint lists.
     while (pa != pb)
     {
         pa = pa->next;
