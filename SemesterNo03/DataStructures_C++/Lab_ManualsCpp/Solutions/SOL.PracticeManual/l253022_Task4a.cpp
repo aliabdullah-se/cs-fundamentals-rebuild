@@ -93,6 +93,8 @@ public:
         else
             tail->next = target;
         joinPoint = target;
+        // The joined suffix contributes to the visible length even though
+        // clear stops at joinPoint and leaves those nodes to their owner.
         size = 0;
         for (Node *c = head; c; c = c->next)
             size++;
