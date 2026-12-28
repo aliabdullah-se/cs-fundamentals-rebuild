@@ -40,6 +40,8 @@ private:
             return;
         }
         Node* p = head[u];
+        // Stop one node before the insertion point. The same splice handles
+        // both a gap between friends and an append at the tail.
         while (p->next != nullptr && p->next->v < v)
             p = p->next;
         p->next = new Node(v, p->next);
