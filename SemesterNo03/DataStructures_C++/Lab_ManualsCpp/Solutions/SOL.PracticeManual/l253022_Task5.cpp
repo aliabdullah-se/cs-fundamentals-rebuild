@@ -147,6 +147,8 @@ Node *spliceMerge(Node *a, Node *b)
         }
         t = t->next;
     }
+    // The remaining chain is already ordered and starts at or above the
+    // last chosen key, so one link completes the merge without copying nodes.
     t->next = a ? a : b;
     return dummy.next;
 }
