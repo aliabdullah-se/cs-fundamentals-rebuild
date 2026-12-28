@@ -1,8 +1,8 @@
-# University Coding Tasks
+# CS Fundamentals Rebuild
 
 A collection of my university coding assignments, labs, and practice exercises. I use the lab manuals and solutions to review the concepts and strengthen my programming fundamentals.
 
-**Student** Ali Abdullah Â· **Roll number** 25L-3022
+**Student** Ali Abdullah · **Roll number** 25L-3022
 
 ## Coursework
 
@@ -34,3 +34,15 @@ Several practice files contain more than one demo. Select the variant with a com
 | `Sol.LabManual13.cpp` | Library records | `-DSERVICE_RECORD_DEMO` for vehicle service records |
 | `LinkedList.cpp` | Linked list with insertion, removal, and search | `-DLINKED_LIST_DEMO=1` or `-DLINKED_LIST_DEMO=2` for the earlier examples |
 | `WaqasRanaQueue.cpp` | Circular array queue | `-DLINKED_QUEUE_DEMO` for the linked queue |
+
+## Compare two queue implementations
+
+Build the same source twice in Git Bash. Run both executables and follow the built-in enqueue and dequeue examples in each main function. Compare how the array reuses slots with how the linked version handles its last node.
+
+```bash
+src=SemesterNo03/DataStructures_C++/DS_PracticeCpp/Implementations/WaqasRanaQueue.cpp
+g++ -std=c++17 "$src" -o array-queue.exe
+g++ -std=c++17 -DLINKED_QUEUE_DEMO "$src" -o linked-queue.exe
+```
+
+[Sol.LabManual13.cpp](SemesterNo01/ProgrammingFundamentals_C%2B%2B/Lab_ManualsCpp/Solution%20Manuals/Sol.LabManual13.cpp) · [LinkedList.cpp](SemesterNo03/DataStructures_C%2B%2B/DS_PracticeCpp/Implementations/LinkedList.cpp) · [WaqasRanaQueue.cpp](SemesterNo03/DataStructures_C%2B%2B/DS_PracticeCpp/Implementations/WaqasRanaQueue.cpp)
