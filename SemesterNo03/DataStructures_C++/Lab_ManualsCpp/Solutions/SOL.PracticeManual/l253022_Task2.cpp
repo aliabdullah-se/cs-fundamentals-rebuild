@@ -114,6 +114,8 @@ void buildDifference(const LinkedList &a, const LinkedList &b, LinkedList &out)
     // Membership in B excludes a value, and membership in out skips repeats.
     for (Node *c = a.getHead(); c; c = c->next)
     {
+        // The first test excludes values shared with B. The second collapses
+        // repetitions within A while preserving the first surviving occurrence.
         if (!b.contains(c->data) && !out.contains(c->data))
             out.append(c->data);
     }
