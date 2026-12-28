@@ -83,6 +83,8 @@ bool RivalryGraph::makeTeams() const {
 
     // The outer loop covers players that the first BFS could not reach
     for (int s = 0; s < n; s++) {
+        // Each disconnected group can swap its two teams independently.
+        // A fresh seed is needed even after the first group passes the check.
         if (team[s] != -1) continue;
 
         team[s] = 0;
