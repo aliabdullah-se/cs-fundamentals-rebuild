@@ -132,6 +132,8 @@ bool CoursePlanner::studyOrder() const {
         q.pop();
         order += " " + courses[u];
         count++;
+        // Each outgoing edge satisfies one prerequisite. Only the transition
+        // to zero makes the dependent course eligible for the queue.
         for (Node* p = head[u]; p != nullptr; p = p->next) {
             in[p->v]--;
             if (in[p->v] == 0) q.push(p->v);
