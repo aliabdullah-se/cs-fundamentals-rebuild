@@ -1,4 +1,4 @@
-// 
+// recursive Palinderome Check Redefined by me
 
 #include <iostream>
 using namespace std;
@@ -18,7 +18,7 @@ int main()
     int right = (str.length() - 1);
 
     cout<<"Enter a Valid String in the String Function"<<endl;
-    cin.getline(cin , str);
+    getline(cin , str);
     
     // Checking the Palinderome of a String;
     int checkPalinderome = isPalinderome(str, left , right);
@@ -54,6 +54,6 @@ bool isPalinderome(string str, int left, int right)
 
     // Recursive Step:
     
-    isPalinderome(str, (left + 1) , (right - 1));
+    return  isPalinderome(str, (left + 1) , (right - 1));
 
 }
