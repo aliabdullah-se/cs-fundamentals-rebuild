@@ -188,8 +188,9 @@ int main()
           cout << "Invalid input. Enter a non-negative number: ";
           cin >> size; 
         }
-        else{
-break;
+        else
+        {
+            break;
         }
     }
     
