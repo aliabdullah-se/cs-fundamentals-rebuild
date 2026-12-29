@@ -15,3 +15,8 @@
 # Local editor settings and Code Runner scratch files
 .vscode/
 tempCodeRunnerFile.cpp
+
+# These three lab executables were built without the usual .exe suffix.
+/SemesterNo01/ProgrammingFundamentals_C++/Lab_ManualsCpp/Solution Manuals/SOL.LabManual08
+/SemesterNo01/ProgrammingFundamentals_C++/Lab_ManualsCpp/Solution Manuals/SOL.LabManual09
+/SemesterNo01/ProgrammingFundamentals_C++/Lab_ManualsCpp/Solution Manuals/SOL.LabManual10
