@@ -129,4 +129,54 @@
 //     return 0;
 // }
 
+// #include <iostream>
+// #include <string>
+// using namespace std;
 
+// void hanoi(int n, char from, char to, char aux)
+// {
+//     if (n == 0)
+//         return;
+
+//     // Step 1: Move n-1 disks from source to auxiliary
+//     hanoi(n-1, from , aux , to);
+
+//     // Step 2: Move the largest disk
+//     cout << "Move disk " << n
+//          << " from " << from
+//          << " to " << to << endl;
+
+//     // Step 3: Move n-1 disks from auxiliary to destination
+//     hanoi(n-1, aux , to , from);
+// }
+
+// int main()
+// {
+//     ios_base::sync_with_stdio(false);
+//     cin.tie(NULL);
+
+//     hanoi(3, 'A', 'C', 'B');
+//     return 0;
+// }
+
+// Dynamic Programming with backtracking : Generation of Subsets:
+
+#include<iostream>
+#include<cstring>
+#include<string>
+#include<stility>
+
+using namespace std;
+
+generateSubsets()
+{
+
+}
+
+
+int main()
+{
+
+
+    return 0;
+}
