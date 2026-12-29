@@ -50,6 +50,10 @@
 
 
 #include<iostream>
+#include<cstring>
+#include<iomanip>
+#include<string>
+
 using namespace std;
 
 // Power Recursion
@@ -60,13 +64,41 @@ int power (int x, int n)
     {
         return 1;
     }
-    return x * power(x , n-1)
+    return x * power(x , n-1);
 }
+
+// digital sub recurrsion:
+
+int sumDigits(int n);
+
+// Palindromic Recursion
+
+bool isPalindrome(string str , int left , int right);
 
 int main()
 {
 
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
+
+   cout << power(5,2) <<" ";
+
+    cout << sumDigits(1234);
 
     system("pause");
     return 0;
+}
+
+int sumDigits(int n)
+{
+    if (n == 0)
+        return 0;
+
+    return (n % 10) + sumDigits(n / 10);
+}
+
+bool isPalindrome(string str , int left , int right)
+{
+
 }
