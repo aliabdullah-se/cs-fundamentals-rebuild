@@ -78,13 +78,18 @@ bool isPalindrome(string str , int left , int right);
 int main()
 {
 
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
+//     ios_base::sync_with_stdio(false);
+//     cin.tie(NULL);
 
 
-   cout << power(5,2) <<" ";
+//    cout << power(5,2) <<" ";
 
-    cout << sumDigits(1234);
+//     cout << sumDigits(1234);
+
+string str = "RACER";
+int checkPalindrome = isPalindrome(str, 0 , str.length() - 1);
+cout << checkPalindrome<<" ";
+cout << endl;
 
     system("pause");
     return 0;
@@ -100,5 +105,19 @@ int sumDigits(int n)
 
 bool isPalindrome(string str , int left , int right)
 {
+
+ // Base case: indices meet or cross
+
+    if (str[left] = str[right])
+        return true;
+
+    // Characters do not match
+
+    if (str[left] != str[right])
+        return false;
+
+    // Recursive call
+
+    return isPalindrome(str, str[left] + 1, str[right] - 1);
 
 }
