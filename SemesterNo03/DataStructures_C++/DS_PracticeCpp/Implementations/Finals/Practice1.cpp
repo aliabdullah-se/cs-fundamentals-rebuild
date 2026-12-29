@@ -86,9 +86,12 @@ int main()
 
 //     cout << sumDigits(1234);
 
-string str = "RACER";
+string str = "RECER";
+
 int checkPalindrome = isPalindrome(str, 0 , str.length() - 1);
+
 cout << checkPalindrome<<" ";
+
 cout << endl;
 
     system("pause");
@@ -108,7 +111,7 @@ bool isPalindrome(string str , int left , int right)
 
  // Base case: indices meet or cross
 
-    if (str[left] = str[right])
+    if (left >= right)
         return true;
 
     // Characters do not match
@@ -118,6 +121,6 @@ bool isPalindrome(string str , int left , int right)
 
     // Recursive call
 
-    return isPalindrome(str, str[left] + 1, str[right] - 1);
+    return isPalindrome(str, left + 1, right - 1);
 
 }
