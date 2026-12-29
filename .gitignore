@@ -6,6 +6,11 @@
 *.out
 *.obj
 *.pdb
+*.ilk
+*.idb
+*.pch
+*.gch
+*.ipch
 
 # Local editor settings and Code Runner scratch files
 .vscode/
