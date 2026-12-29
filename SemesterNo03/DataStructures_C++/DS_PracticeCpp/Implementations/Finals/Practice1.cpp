@@ -1,86 +1,47 @@
-#include <iostream>
-#include <string>
-using namespace std;
 
-bool isPalindrome(string str, int left, int right);
-
-int main()
-{
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-    do
-    {
-        string str;
-
-        cout << "Enter a string: " << endl;
-        getline(cin, str);
-
-        // Calculate indices AFTER taking input
-        int left = 0;
-        int right = static_cast<int>(str.length()) - 1;
-
-        bool checkPalindrome = isPalindrome(str, left, right);
-
-        if (!checkPalindrome)
-        {
-            cout << "The string is not a palindrome" << endl;
-        }
-        else
-        {
-            cout << "The string is a palindrome" << endl;
-        }
-
-    } while (cin);
-
-    system("pause");
-    
-    return 0;
-}
-
-bool isPalindrome(string str, int left, int right)
-{
-    if (left >= right)
-        return true;
-
-    if (str[left] != str[right])
-        return false;
-
-    return isPalindrome(str, left + 1, right - 1);
-}
-
-
+// Lab Manual 06 : Recurrsion 
 
 
 // #include <iostream>
 // #include <string>
 // using namespace std;
 
-// bool isPalindrome(const string& str, int left, int right);
+// bool isPalindrome(string str, int left, int right);
 
 // int main()
 // {
-//     string str;
-
-//     while (true)
+//     ios_base::sync_with_stdio(false);
+//     cin.tie(NULL);
+//     do
 //     {
-//         cout << "Enter a string (empty line to quit): " << endl;
+//         string str;
 
-//         // Stop if input fails or the line is empty
-//         if (!getline(cin, str) || str.empty())
-//             break;
+//         cout << "Enter a string: " << endl;
+//         getline(cin, str);
 
+//         // Calculate indices AFTER taking input
+//         int left = 0;
 //         int right = static_cast<int>(str.length()) - 1;
 
-//         if (isPalindrome(str, 0, right))
-//             cout << "The string is a palindrome" << endl;
-//         else
-//             cout << "The string is not a palindrome" << endl;
-//     }
+//         bool checkPalindrome = isPalindrome(str, left, right);
 
+//         if (!checkPalindrome)
+//         {
+//             cout << "The string is not a palindrome" << endl;
+//         }
+//         else
+//         {
+//             cout << "The string is a palindrome" << endl;
+//         }
+
+//     } while (cin);
+
+//     system("pause");
+    
 //     return 0;
 // }
 
-// bool isPalindrome(const string& str, int left, int right)
+// bool isPalindrome(string str, int left, int right)
 // {
 //     if (left >= right)
 //         return true;
@@ -90,3 +51,51 @@ bool isPalindrome(string str, int left, int right)
 
 //     return isPalindrome(str, left + 1, right - 1);
 // }
+
+
+
+
+// // #include <iostream>
+// // #include <string>
+// // using namespace std;
+
+// // bool isPalindrome(const string& str, int left, int right);
+
+// // int main()
+// // {
+// //     string str;
+
+// //     while (true)
+// //     {
+// //         cout << "Enter a string (empty line to quit): " << endl;
+
+// //         // Stop if input fails or the line is empty
+// //         if (!getline(cin, str) || str.empty())
+// //             break;
+
+// //         int right = static_cast<int>(str.length()) - 1;
+
+// //         if (isPalindrome(str, 0, right))
+// //             cout << "The string is a palindrome" << endl;
+// //         else
+// //             cout << "The string is not a palindrome" << endl;
+// //     }
+
+// //     return 0;
+// // }
+
+// // bool isPalindrome(const string& str, int left, int right)
+// // {
+// //     if (left >= right)
+// //         return true;
+
+// //     if (str[left] != str[right])
+// //         return false;
+
+// //     return isPalindrome(str, left + 1, right - 1);
+// // }
+
+
+
+
+// Reversing a string using recursion;
