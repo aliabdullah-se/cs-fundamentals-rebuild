@@ -1,126 +1,59 @@
-// Recurrsion:
+// 
 
-// #include <iostream>
-// using namespace std;
-
-// void countdown(int n)
-// {
-//     if (n == 0)
-//     {
-//         return ;
-//     }
-// cout<< n << " ";
-
-//      countdown(n - 1);
-
-// cout<< n << " ";
-
-// }
-
-// int main()
-// {
-
-//     countdown(3);
-    
-//     system("pause");
-//     return 0;
-// }
-
-// #include <iostream>
-// using namespace std;
-
-// int factorial (int n)
-// {
-//     if (n == 0)
-//     {
-//         return 1;
-//     }
-
-//     return n * factorial (n - 1);
-// }
-
-// int main() {
-    
-//    int factorialnum = factorial(5);
-
-//    cout<< factorialnum;
-    
-//     return 0;
-// }
-
-
-#include<iostream>
-#include<cstring>
-#include<iomanip>
-#include<string>
-
+#include <iostream>
 using namespace std;
 
-// Power Recursion
+// valid Palindrome:
 
-int power (int x, int n)
+bool isPalinderome(string str, int left, int right);
+
+int main() 
 {
-    if (n == 0)
+ 
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
+    string str;
+    int left = 0;
+    int right = (str.length() - 1);
+
+    cout<<"Enter a Valid String in the String Function"<<endl;
+    cin.getline(cin , str);
+    
+    // Checking the Palinderome of a String;
+    int checkPalinderome = isPalinderome(str, left , right);
+
+    if (checkPalinderome == 0)
     {
-        return 1;
+        cout<< "The String is Not a Palinderome" << " " << endl;
     }
-    return x * power(x , n-1);
-}
+    else 
+    {
+        cout<<"The String is a Palinderome"<<endl;
+    }
 
-// digital sub recurrsion:
-
-int sumDigits(int n);
-
-// Palindromic Recursion
-
-bool isPalindrome(string str , int left , int right);
-
-int main()
-{
-
-//     ios_base::sync_with_stdio(false);
-//     cin.tie(NULL);
-
-
-//    cout << power(5,2) <<" ";
-
-//     cout << sumDigits(1234);
-
-string str = "RECER";
-
-int checkPalindrome = isPalindrome(str, 0 , str.length() - 1);
-
-cout << checkPalindrome<<" ";
-
-cout << endl;
-
-    system("pause");
+    system ("pause");
     return 0;
 }
 
-int sumDigits(int n)
+bool isPalinderome(string str, int left, int right)
 {
-    if (n == 0)
-        return 0;
-
-    return (n % 10) + sumDigits(n / 10);
-}
-
-bool isPalindrome(string str , int left , int right)
-{
-
- // Base case: indices meet or cross
+    // True Case: (Is Palinderome String)
 
     if (left >= right)
+    {
         return true;
+    }
 
-    // Characters do not match
+    // False Case: (Not is Palinderome String)
 
     if (str[left] != str[right])
+    {
         return false;
+    }
 
-    // Recursive call
-
-    return isPalindrome(str, left + 1, right - 1);
+    // Recursive Step:
+    
+    isPalinderome(str, (left + 1) , (right - 1));
 
 }
