@@ -15,8 +15,7 @@ int main()
         cout << "Enter a string: " << endl;
         getline(cin, str);
 
-        Calculate indices AFTER taking input
-        int left = 0;
+        Calculate indices AFTER taking input int left = 0;
         int right = static_cast<int>(str.length()) - 1;
 
         bool checkPalindrome = isPalindrome(str, left, right);
@@ -33,7 +32,7 @@ int main()
     } while (cin);
 
     system("pause");
-    
+
     return 0;
 }
 
@@ -47,9 +46,6 @@ bool isPalindrome(string str, int left, int right)
 
     return isPalindrome(str, left + 1, right - 1);
 }
-
-
-
 
 #include <iostream>
 #include <string>
@@ -65,9 +61,7 @@ int main()
     {
         cout << "Enter a string (empty line to quit): " << endl;
 
-        Stop if input fails or the line is empty
-        if (!getline(cin, str) || str.empty())
-            break;
+        Stop if input fails or the line is empty if (!getline(cin, str) || str.empty()) break;
 
         int right = static_cast<int>(str.length()) - 1;
 
@@ -85,7 +79,7 @@ int main()
     } while (cin);
 
     system("pause");
-    
+
     return 0;
 }
 
@@ -99,7 +93,6 @@ bool isPalindrome(string str, int left, int right)
 
     return isPalindrome(str, left + 1, right - 1);
 }
-
 
 #include <iostream>
 #include <utility>
@@ -159,23 +152,48 @@ int main()
     return 0;
 }
 
-Dynamic Programming with backtracking : Generation of Subsets:
+        // Dynamic Programming with backtracking : Generation of Subsets:
 
-#include<iostream>
-#include<cstring>
-#include<string>
-#include<stility>
+#include <iostream>
+#include <cstring>
+#include <string>
+#include <stility>
 
 using namespace std;
+
+const int size = INT_MAX;
 
 generateSubsets()
 {
 
 }
 
-
+void clearMemory(int *arr[])
+{
+    delete[] arr;
+}
 int main()
 {
+    //Declaring a dynamic Array;
+    int size = 0;
+    cout<<"Enter the size of the dynamic array"<<" "<<endl;
+    
+    //Input Validation:
+    while(true)
+    { 
+        if(size < 0 || cin.fail())
+        {
+          cin.clear();
+          cin.ignore(numeric_limits<streamsize>::max(),'\n');
+          cout << "Invalid input. Enter a non-negative number: ";
+          cin >> size; 
+        }
+        else{
+break;
+        }
+    }
+    
+    int arr* = new int [size];
 
 
     return 0;
