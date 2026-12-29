@@ -157,45 +157,40 @@ int main()
 #include <iostream>
 #include <cstring>
 #include <string>
-#include <stility>
+#include <utility>
 
 using namespace std;
 
-const int size = INT_MAX;
-
-generateSubsets()
+void subsets(int arr[], int n, int index,
+             int current[], int size)
 {
+    // Base case
+    if (index == n)
+    {
+        cout << "{ ";
 
+        for (int i = 0; i < size; i++)
+            cout << current[i] << " ";
+
+        cout << "}" << endl;
+~        return;
+    }
+
+    // Include the current element
+    current[size] = arr[index];
+
+    subsets(arr, n, _____, current, _____);
+
+    // Exclude the current element
+    subsets(arr, n, _____, current, _____);
 }
 
-void clearMemory(int *arr[])
-{
-    delete[] arr;
-}
 int main()
 {
-    //Declaring a dynamic Array;
-    int size = 0;
-    cout<<"Enter the size of the dynamic array"<<" "<<endl;
-    
-    //Input Validation:
-    while(true)
-    { 
-        if(size < 0 || cin.fail())
-        {
-          cin.clear();
-          cin.ignore(numeric_limits<streamsize>::max(),'\n');
-          cout << "Invalid input. Enter a non-negative number: ";
-          cin >> size; 
-        }
-        else
-        {
-            break;
-        }
-    }
-    
-    int arr* = new int [size];
+    int arr[] = {1, 2, 3};
+    int current[3];
 
+    subsets(arr, 3, 0, current, 0);
 
     return 0;
 }
