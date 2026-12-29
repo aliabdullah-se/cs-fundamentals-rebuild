@@ -464,7 +464,15 @@
 #include <iostream>
 using namespace std;
 
-int main() {
-    
-    return 0;
+class Arraylist
+{
+     int size;
+     int capacity;
+     int *arr;
+     
+};
+
+int main()
+{
+
 }
