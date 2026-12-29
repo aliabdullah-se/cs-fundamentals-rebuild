@@ -26,3 +26,8 @@ tempCodeRunnerFile.cpp
 ~$*.doc
 ~$*.xlsx
 ~$*.pptx
+
+# Local desktop metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
