@@ -1,7 +1,12 @@
-*.exe
+# Windows executables (*.exe), including mixed-case extensions on Linux.
+*.[eE][xX][eE]
+
+# C++ compiler and linker output
 *.o
 *.out
 *.obj
-tempCodeRunnerFile.cpp
-.vscode/
 *.pdb
+
+# Local editor settings and Code Runner scratch files
+.vscode/
+tempCodeRunnerFile.cpp
