@@ -55,13 +55,13 @@
 // #include <string>
 // using namespace std;
 
-// bool isPalindrome(const string& str, int left, int right);
+// bool isPalindrome(string str, int left, int right);
 
 // int main()
 // {
-//     string str;
-
-//     while (true)
+//     ios_base::sync_with_stdio(false);
+//     cin.tie(NULL);
+//     do
 //     {
 //         cout << "Enter a string (empty line to quit): " << endl;
 
@@ -71,16 +71,25 @@
 
 //         int right = static_cast<int>(str.length()) - 1;
 
-//         if (isPalindrome(str, 0, right))
-//             cout << "The string is a palindrome" << endl;
-//         else
-//             cout << "The string is not a palindrome" << endl;
-//     }
+//         bool checkPalindrome = isPalindrome(str, left, right);
 
+//         if (!checkPalindrome)
+//         {
+//             cout << "The string is not a palindrome" << endl;
+//         }
+//         else
+//         {
+//             cout << "The string is a palindrome" << endl;
+//         }
+
+//     } while (cin);
+
+//     system("pause");
+    
 //     return 0;
 // }
 
-// bool isPalindrome(const string& str, int left, int right)
+// bool isPalindrome(string str, int left, int right)
 // {
 //     if (left >= right)
 //         return true;
