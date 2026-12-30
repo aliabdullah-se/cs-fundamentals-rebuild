@@ -31,3 +31,35 @@ tempCodeRunnerFile.cpp
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Local executables and desktop files
+[Dd]esktop.ini
+*.lnk
+
+# Editor state and temporary files
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+.idea/workspace.xml
+.vs/
+*.suo
+*.user
+
+# Office and LibreOffice lock files
+~$*
+.~lock.*#
+
+# Local builds and compiler output
+/build/
+*.dmp
+*.dll
+*.a
+*.lib
+*.exp
+*.sln.docstates
+
+# Project-specific local output
+a.out
+*.log
