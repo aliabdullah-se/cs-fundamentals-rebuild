@@ -1,5 +1,7 @@
 # CS Fundamentals Rebuild
 
+![Semester 1 · C++ fundamentals  /  Semester 2 · Classes and objects  /  Semester 3 · Data structures](.github/images/guide.svg)
+
 A collection of my university coding assignments, labs, and practice exercises. I use the lab manuals and solutions to review the concepts and strengthen my programming fundamentals.
 
 **Student** Ali Abdullah · **Roll number** 25L-3022
@@ -34,6 +36,12 @@ Several practice files contain more than one demo. Select the variant with a com
 | `Sol.LabManual13.cpp` | Library records | `-DSERVICE_RECORD_DEMO` for vehicle service records |
 | `LinkedList.cpp` | Linked list with insertion, removal, and search | `-DLINKED_LIST_DEMO=1` or `-DLINKED_LIST_DEMO=2` for the earlier examples |
 | `WaqasRanaQueue.cpp` | Circular array queue | `-DLINKED_QUEUE_DEMO` for the linked queue |
+
+## Pick a practice exercise
+
+- **Stacks.** Start with [validParenthesis.cpp](SemesterNo03/DataStructures_C%2B%2B/Mids2/Stacks/validParenthesis.cpp). Compare `([])` with `([)]`. Which closing character first disagrees with the top of the stack?
+- **Vectors.** In [STL1_Vectors.cpp](SemesterNo03/DataStructures_C%2B%2B/StandardTemplateLibrary/STL1_Vectors.cpp), compare fill construction with an initializer list. Predict what each loop prints.
+- **Queues.** Build the array and linked versions below. Watch the front and rear markers when the final item leaves.
 
 ## Compare two queue implementations
 
