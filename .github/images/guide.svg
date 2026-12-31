@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="142" viewBox="0 0 1000 142" role="img" aria-labelledby="title">
+<title id="title">Semester 1 · C++ fundamentals  /  Semester 2 · Classes and objects  /  Semester 3 · Data structures</title>
+<rect width="1000" height="142" rx="16" fill="#0e2233"/>
+<path d="M32 1H968" stroke="#8bdbff" stroke-width="2" opacity=".7"/>
+<g transform="translate(34 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#8bdbff" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M7 7L2 12L7 17M17 7L22 12L17 17M14 4L10 20" fill="none" stroke="#8bdbff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Semester 1</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">C++ fundamentals</text></g>
+<path d="M301 38V104" stroke="#405369"/>
+</g>
+<g transform="translate(362 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#8bdbff" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21V19Q4 14 12 14Q20 14 20 19V21" fill="none" stroke="#8bdbff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Semester 2</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Classes and objects</text></g>
+<path d="M301 38V104" stroke="#405369"/>
+</g>
+<g transform="translate(690 0)">
+<rect y="41" width="60" height="60" rx="17" fill="#8bdbff" opacity=".1"/>
+<path transform="translate(12 53) scale(1.5)" d="M9 2H15V8H9ZM2 16H8V22H2ZM16 16H22V22H16ZM12 8V12M5 16V12H19V16" fill="none" stroke="#8bdbff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Segoe UI, Arial, sans-serif"><text x="79" y="65" font-size="23" font-weight="700" fill="#f6faff">Semester 3</text>
+<text x="79" y="93" font-size="18" fill="#bbcfdf">Data structures</text></g>
+</g>
+</svg>
