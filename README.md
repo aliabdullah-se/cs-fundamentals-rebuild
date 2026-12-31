@@ -12,9 +12,9 @@ A collection of my university coding assignments, labs, and practice exercises. 
 | --- | --- | --- |
 | 1 | [Programming Fundamentals](SemesterNo01/ProgrammingFundamentals_C%2B%2B) | C++ basics, input validation, loops, arrays, and file handling |
 | 2 | [Object-Oriented Programming](SemesterNo02/ObjectOrientedProgramming_C%2B%2B) | Classes, constructors, pointers, and object ownership |
-| 3 | [Data Structures](SemesterNo03/DataStructures_C%2B%2B) | Lists, stacks, queues, trees, and standard-library exercises |
+| 3 | [Data Structures](SemesterNo03/DataStructures_C%2B%2B) | Lists, stacks, queues, trees, heaps, hash tables, and graphs |
 
-Use the [Programming Fundamentals exercise index](SemesterNo01/ProgrammingFundamentals_C%2B%2B/README.md) to find the first-semester handouts and assignments.
+Each course has an exercise index: [Programming Fundamentals](SemesterNo01/ProgrammingFundamentals_C%2B%2B/README.md), [Object-Oriented Programming](SemesterNo02/ObjectOrientedProgramming_C%2B%2B/README.md), and [Data Structures](SemesterNo03/DataStructures_C%2B%2B/README.md).
 
 ## Build and run an example
 
