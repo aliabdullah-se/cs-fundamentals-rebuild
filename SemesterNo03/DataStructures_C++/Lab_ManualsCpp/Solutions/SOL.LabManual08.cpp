@@ -56,6 +56,7 @@ private:
         newRoot->left = node;
         node->right = movedSubtree;
 
+        // Update the demoted node first because the new root's height depends on it.
         updateHeight(node);
         updateHeight(newRoot);
         return newRoot;
