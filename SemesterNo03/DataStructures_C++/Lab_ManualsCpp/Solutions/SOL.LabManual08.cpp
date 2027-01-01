@@ -19,6 +19,7 @@ private:
     Node<T>* root;
 
     int height(Node<T>* node) const {
+        // Counting an empty subtree as -1 gives a leaf height zero, measured in edges.
         return node == nullptr ? -1 : node->height;
     }
 
