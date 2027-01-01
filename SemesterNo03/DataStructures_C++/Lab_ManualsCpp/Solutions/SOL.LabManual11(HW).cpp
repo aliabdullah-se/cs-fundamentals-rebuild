@@ -48,6 +48,8 @@ IntMap::~IntMap() {
         MapNode* cur = table[i];
         while (cur != nullptr) {
             MapNode* temp = cur;
+            // Advance the traversal before freeing the current node so the next link is still
+            // readable.
             cur = cur->next;
             delete temp;
         }
