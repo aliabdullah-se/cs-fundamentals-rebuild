@@ -14,6 +14,7 @@ public:
         size = 0;
         ptr = nullptr;
     }
+
     explicit myArray(int size)
     {
         if (size < 0)
@@ -21,6 +22,7 @@ public:
         this->size = size;
         ptr = new int[size]{};
     }
+
     myArray(const int *arr, int size)
     {
         // A null source is valid for an empty range because the loop never
@@ -34,6 +36,7 @@ public:
             *(ptr + i) = *(arr + i);
         }
     }
+
     myArray(const myArray &obj)
     {
         size = obj.size;
@@ -43,6 +46,7 @@ public:
             *(ptr + i) = *(obj.ptr + i);
         }
     }
+
     myArray &operator=(const myArray &obj)
     {
         if (this == &obj)
@@ -56,6 +60,7 @@ public:
         swap(ptr, copy.ptr);
         return *this;
     }
+
     int &operator[](const int i)
     {
         if (i < 0 || i >= size)
@@ -89,6 +94,7 @@ public:
         }
         return temp;
     }
+
     myArray &operator+=(const myArray &obj)
     {
         if (size == obj.size)
@@ -100,6 +106,7 @@ public:
         }
         return *this;
     }
+
     myArray operator+(const myArray &obj) const
     {
         myArray temp = *this;
