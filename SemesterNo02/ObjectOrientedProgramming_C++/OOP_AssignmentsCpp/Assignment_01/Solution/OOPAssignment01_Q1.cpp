@@ -14,7 +14,8 @@ string trim(string s)
     int start = 0;
     int end = length - 1;
 
-    while (start < length && (*(ptr + start) == ' ' || *(ptr + start) == '\t' || *(ptr + start) == '\r'))
+    while (start < length &&
+           (*(ptr + start) == ' ' || *(ptr + start) == '\t' || *(ptr + start) == '\r'))
     {
         start++;
     }
@@ -175,7 +176,8 @@ int main()
 
     for (int i = 0; i < rows; i++)
     {
-        string outLine = *(*(menu + i) + 0) + " | " + *(*(menu + i) + 2) + " | " + *(*(menu + i) + 3) + " RS | " + *(*(menu + i) + 4) + "\n";
+        string outLine = *(*(menu + i) + 0) + " | " + *(*(menu + i) + 2) + " | " +
+                         *(*(menu + i) + 3) + " RS | " + *(*(menu + i) + 4) + "\n";
         outFile << outLine;
         cout << outLine;
     }
