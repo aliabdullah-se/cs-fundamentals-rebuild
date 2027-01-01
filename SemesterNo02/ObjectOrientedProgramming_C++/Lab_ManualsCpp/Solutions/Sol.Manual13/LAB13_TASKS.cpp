@@ -33,8 +33,13 @@ public:
         age = a;
     }
 
-    string getName() { return name; }
-    int getAge() { return age; }
+    string getName() {
+        return name;
+    }
+
+    int getAge() {
+        return age;
+    }
 
     void displayCharacterInfo() {
         cout << "Name: " << name << endl;
@@ -71,8 +76,13 @@ public:
         personality = per;
     }
 
-    string getNationality() { return nationality; }
-    string getPersonality() { return personality; }
+    string getNationality() {
+        return nationality;
+    }
+
+    string getPersonality() {
+        return personality;
+    }
 
     void displayHumanTraits() {
         cout << "=== Human Information ===" << endl;
@@ -86,7 +96,7 @@ public:
     }
 };
 
-//  ALIEN (DERIVED FROM CHARACTER) 
+//  ALIEN (DERIVED FROM CHARACTER)
 class Alien : virtual public Character {
 private:
     string planetOrigin;
@@ -115,8 +125,13 @@ public:
         specialPower = power;
     }
 
-    string getPlanetOrigin() { return planetOrigin; }
-    string getSpecialPower() { return specialPower; }
+    string getPlanetOrigin() {
+        return planetOrigin;
+    }
+
+    string getSpecialPower() {
+        return specialPower;
+    }
 
     void displayAlienTraits() {
         cout << "=== Alien Information ===" << endl;
@@ -126,7 +141,8 @@ public:
     }
 
     void usePower() {
-        cout << getName() << " uses " << specialPower << " to unleash a blazing attack!" << endl;
+        cout << getName() << " uses " << specialPower << " to unleash a blazing attack!"
+             << endl;
     }
 };
 
@@ -143,9 +159,8 @@ public:
         omnitrixVersion = "Unknown";
     }
 
-    HumanAlienCombo(string n, int a, string nat, string per,
-        string planet, string power,
-        int id, string version)
+    HumanAlienCombo(string n, int a, string nat, string per, string planet, string power,
+                    int id, string version)
         : Character(n, a), Human(n, a, nat, per), Alien(n, a, planet, power) {
         setOmnitrixID(id);
         setOmnitrixVersion(version);
@@ -163,8 +178,13 @@ public:
         omnitrixVersion = version;
     }
 
-    int getOmnitrixID() { return omnitrixID; }
-    string getOmnitrixVersion() { return omnitrixVersion; }
+    int getOmnitrixID() {
+        return omnitrixID;
+    }
+
+    string getOmnitrixVersion() {
+        return omnitrixVersion;
+    }
 
     void activateOmnitrix() {
         cout << "Omnitrix activated - transformation sequence initiated!" << endl;
@@ -188,7 +208,7 @@ public:
 };
 
 //MAIN function:
- int main() {
+int main() {
 
     // Human objects Only
     try {
@@ -201,8 +221,7 @@ public:
         h2.displayHumanTraits();
         h2.think();
         cout << endl;
-    }
-    catch (const exception& e) {
+    } catch (const exception& e) {
         cout << "Error: " << e.what() << endl;
     }
 
@@ -217,21 +236,19 @@ public:
         a2.displayAlienTraits();
         a2.usePower();
         cout << endl;
-    }
-    catch (const exception& e) {
+    } catch (const exception& e) {
         cout << "Error: " << e.what() << endl;
     }
 
     // Hybrid objects only;
     try {
-        HumanAlienCombo ben("Ben Tennyson Hybrid", 16, "American", "Brave",
-            "Pyros", "Fire Manipulation", 1001, "V2.5");
+        HumanAlienCombo ben("Ben Tennyson Hybrid", 16, "American", "Brave", "Pyros",
+                            "Fire Manipulation", 1001, "V2.5");
         ben.displayHybridProfile();
         ben.displayAbilities();
         ben.activateOmnitrix();
         cout << endl;
-    }
-    catch (const exception& e) {
+    } catch (const exception& e) {
         cout << "Error: " << e.what() << endl;
     }
 
@@ -239,23 +256,19 @@ public:
     cout << "=== Exception Handling Demo ===" << endl;
     try {
         Human h3("", 16, "American", "Brave");
-    }
-    catch (const exception& e) {
+    } catch (const exception& e) {
         cout << "Error: " << e.what() << endl;
     }
 
     try {
         Alien a3("Heatblast", -5, "Pyros", "Fire Manipulation");
-    }
-    catch (const exception& e) {
+    } catch (const exception& e) {
         cout << "Error: " << e.what() << endl;
     }
 
     try {
-        HumanAlienCombo b2("Ben", 16, "American", "Brave",
-            "Pyros", "Fire", -99, "V1");
-    }
-    catch (const exception& e) {
+        HumanAlienCombo b2("Ben", 16, "American", "Brave", "Pyros", "Fire", -99, "V1");
+    } catch (const exception& e) {
         cout << "Error: " << e.what() << endl;
     }
 
