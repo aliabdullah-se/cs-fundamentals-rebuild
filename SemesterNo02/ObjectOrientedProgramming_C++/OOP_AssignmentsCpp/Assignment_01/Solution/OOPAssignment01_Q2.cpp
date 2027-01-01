@@ -51,85 +51,85 @@ int main()
 
         switch (choice)
         {
-        case 1:
-            cout << "Enter Item ID: ";
-            cin >> inputId;
-            cout << "Enter Item Name: ";
-            cin >> inputName;
-            addItem(&cart, inputId, inputName);
-            break;
-        case 2:
-            cout << "Enter Item ID to Remove: ";
-            cin >> inputId;
-            removeItem(&cart, inputId);
-            break;
-        case 3:
-        {
-            string attrName, attrValue;
-            cout << "Enter Item ID: ";
-            cin >> inputId;
-            cout << "Enter Attribute Name: ";
-            cin >> attrName;
-            cout << "Enter Attribute Value: ";
-            cin >> attrValue;
-            addAttribute(&cart, inputId, attrName, attrValue);
-            break;
-        }
-        case 4:
-        {
-            string attrName;
-            cout << "Enter Item ID: ";
-            cin >> inputId;
-            cout << "Enter Attribute Name to Remove: ";
-            cin >> attrName;
-            removeAttribute(cart, inputId, attrName);
-            break;
-        }
-        case 5:
-            cout << "Enter Item ID: ";
-            cin >> inputId;
-            getItemInfo(cart, inputId);
-            break;
-        case 6:
-        {
-            string attrName;
-            cout << "Enter Attribute to Sort By: ";
-            cin >> attrName;
-            sortCartByAttr(cart, attrName);
-            break;
-        }
-        case 7:
-        {
-            string attrName;
-            cout << "Enter Price Attribute Name: ";
-            cin >> attrName;
-            totalCartValue(cart, attrName);
-            break;
-        }
-        case 8:
-        {
-            string attrName;
-            cout << "Enter Price Attribute Name: ";
-            cin >> attrName;
-            avgCartValue(cart, attrName);
-            break;
-        }
-        case 9:
-        {
-            string attrName, attrValue;
-            cout << "Enter Attribute Name: ";
-            cin >> attrName;
-            cout << "Enter Attribute Value: ";
-            cin >> attrValue;
-            filterByAttribute(cart, attrName, attrValue);
-            break;
-        }
-        case 10:
-            clearCart(&cart);
-            break;
-        case 0:
-            cout << "\nThank you for using Shopping Cart System!" << endl;
-            break;
+            case 1:
+                cout << "Enter Item ID: ";
+                cin >> inputId;
+                cout << "Enter Item Name: ";
+                cin >> inputName;
+                addItem(&cart, inputId, inputName);
+                break;
+            case 2:
+                cout << "Enter Item ID to Remove: ";
+                cin >> inputId;
+                removeItem(&cart, inputId);
+                break;
+            case 3:
+            {
+                string attrName, attrValue;
+                cout << "Enter Item ID: ";
+                cin >> inputId;
+                cout << "Enter Attribute Name: ";
+                cin >> attrName;
+                cout << "Enter Attribute Value: ";
+                cin >> attrValue;
+                addAttribute(&cart, inputId, attrName, attrValue);
+                break;
+            }
+            case 4:
+            {
+                string attrName;
+                cout << "Enter Item ID: ";
+                cin >> inputId;
+                cout << "Enter Attribute Name to Remove: ";
+                cin >> attrName;
+                removeAttribute(cart, inputId, attrName);
+                break;
+            }
+            case 5:
+                cout << "Enter Item ID: ";
+                cin >> inputId;
+                getItemInfo(cart, inputId);
+                break;
+            case 6:
+            {
+                string attrName;
+                cout << "Enter Attribute to Sort By: ";
+                cin >> attrName;
+                sortCartByAttr(cart, attrName);
+                break;
+            }
+            case 7:
+            {
+                string attrName;
+                cout << "Enter Price Attribute Name: ";
+                cin >> attrName;
+                totalCartValue(cart, attrName);
+                break;
+            }
+            case 8:
+            {
+                string attrName;
+                cout << "Enter Price Attribute Name: ";
+                cin >> attrName;
+                avgCartValue(cart, attrName);
+                break;
+            }
+            case 9:
+            {
+                string attrName, attrValue;
+                cout << "Enter Attribute Name: ";
+                cin >> attrName;
+                cout << "Enter Attribute Value: ";
+                cin >> attrValue;
+                filterByAttribute(cart, attrName, attrValue);
+                break;
+            }
+            case 10:
+                clearCart(&cart);
+                break;
+            case 0:
+                cout << "\nThank you for using Shopping Cart System!" << endl;
+                break;
         }
 
     } while (choice != 0);
@@ -530,6 +530,7 @@ void sortCartByAttr(string **cart, string attrName)
     cout << "Items in Cart:\n";
     for (int i = 1; i < g_rows; i++)
     {
-        cout << *(*(cart + i) + 0) << " - " << *(*(cart + i) + 1) << " - " << *(*(cart + i) + colIndex) << endl;
+        cout << *(*(cart + i) + 0) << " - " << *(*(cart + i) + 1) << " - "
+             << *(*(cart + i) + colIndex) << endl;
     }
 }
