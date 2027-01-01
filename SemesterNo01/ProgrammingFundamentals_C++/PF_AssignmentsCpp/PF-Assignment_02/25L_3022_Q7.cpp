@@ -14,7 +14,7 @@
 
 //     cout<<"Enter the number for table"<<endl;
 
-//     cin>>num;  
+//     cin>>num;
 
 //     cout<<"Enter the Range For the table"<<endl;
 
@@ -24,7 +24,7 @@
 //     {
 //          result  = num * i;
 
-//          cout<<num << " x " << i << " = " << result << endl;   
+//          cout<<num << " x " << i << " = " << result << endl;
 
 //          i++;
 //     }
@@ -32,18 +32,18 @@
 // }
 
 //In For Loop
-#include<iostream>
+#include <iostream>
 using namespace std;
 
 int main()
 {
     int num, rang;
 
-    cout<<"======================================================="<<endl;
-    cout<<"This Program prints a multiplication table of a Number"<<endl;
-    cout<<"======================================================="<<endl;
+    cout << "=======================================================" << endl;
+    cout << "This Program prints a multiplication table of a Number" << endl;
+    cout << "=======================================================" << endl;
 
-    cout<<"Enter the number for table"<<endl;
+    cout << "Enter the number for table" << endl;
 
     if (!(cin >> num))
     {
@@ -51,7 +51,7 @@ int main()
         return 1;
     }
 
-    cout<<"Enter the Range For the table"<<endl;
+    cout << "Enter the Range For the table" << endl;
 
     if (!(cin >> rang) || rang <= 0)
     {
