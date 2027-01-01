@@ -102,6 +102,7 @@ private:
         } else if (node->data < data) {
             node->right = insert(node->right, data);
         } else {
+            // Neither value sorts before the other. Keep the existing record for this key.
             return node;
         }
 
