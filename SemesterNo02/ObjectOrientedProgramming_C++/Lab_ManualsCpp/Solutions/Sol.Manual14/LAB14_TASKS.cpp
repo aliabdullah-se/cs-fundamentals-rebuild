@@ -5,9 +5,7 @@
 #include <limits>
 using namespace std;
 
-
 // TASK 1 - Function Templates: GetMax and GetMin
-
 
 // Single-type template
 template <class T>
@@ -32,14 +30,13 @@ T GetMin(T a, U b) {
     return (a < (T)b) ? a : (T)b;
 }
 
-
 // TASK 2 - Class Template: Pair
-
 
 template <class T>
 class Pair {
 private:
     T values[2];
+
 public:
     // Default constructor (needed for Task 5)
     Pair() {
@@ -83,8 +80,10 @@ template <class T>
 class Container {
 private:
     T element;
+
 public:
     Container(T arg) : element(arg) {}
+
     T increase();
 };
 
@@ -98,8 +97,10 @@ template <>
 class Container<char> {
 private:
     char element;
+
 public:
     Container(char arg) : element(arg) {}
+
     char uppercase();
 };
 
@@ -119,6 +120,7 @@ template <class T, int N>
 class Sequence {
 private:
     T memblock[N];
+
 public:
     void setmember(int x, T value);
     T getmember(int x);
@@ -141,14 +143,17 @@ T Sequence<T, N>::getmember(int x) {
 class ArrayIndexOutOfBoundsException : public exception {
 private:
     string msg;
+
 public:
     ArrayIndexOutOfBoundsException(int index) {
         msg = "Yikes! Tom grabbed index " + to_string(index) +
               " but the shelf only has 5 slots (0-4)! Jerry is safe!";
     }
+
     void printMessage() const {
         cout << "[ArrayIndexOutOfBoundsException] " << msg << endl;
     }
+
     const char* what() const noexcept override {
         return msg.c_str();
     }
@@ -170,8 +175,10 @@ int getElementAtIndex(int index) {
 class TrapPowerException : public exception {
 private:
     string message;
+
 public:
     TrapPowerException(string msg) : message(msg) {}
+
     const char* what() const noexcept override {
         return message.c_str();
     }
@@ -227,7 +234,8 @@ int main() {
     // TASK 1e - Two-type without explicit (may cause ambiguity)
     // ----------------------------------------------------------
     cout << "\n========== TASK 1e: Two-Type Without Explicit ==========" << endl;
-    cout << "(Explicit types kept to avoid ambiguity - Tom is confused by mixed types!)" << endl;
+    cout << "(Explicit types kept to avoid ambiguity - Tom is confused by mixed types!)"
+         << endl;
 
     // ----------------------------------------------------------
     // TASK 2 - Pair class template
@@ -306,9 +314,7 @@ int main() {
     // ----------------------------------------------------------
     cout << "\n========== TASK 7: Kitchen Mixing Disaster ==========" << endl;
     {
-        auto add = [](double a, double b) -> double {
-            return a + b;
-        };
+        auto add = [](double a, double b) -> double { return a + b; };
 
         double a, b;
         cout << "Enter two numbers to add (enter letters to trigger disaster): ";
@@ -317,7 +323,8 @@ int main() {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             try {
-                throw invalid_argument("Non-numeric ingredient detected! Jerry's recipe is ruined!");
+                throw invalid_argument(
+                    "Non-numeric ingredient detected! Jerry's recipe is ruined!");
             } catch (const invalid_argument& e) {
                 cout << "Exception caught: " << e.what() << endl;
             }
@@ -404,10 +411,10 @@ int main() {
             if (power < 0 || power > 100) {
                 throw TrapPowerException(
                     "BOOM! Trap power " + to_string(power) +
-                    " is out of range! Must be between 0 and 100. Tom blew up the house!"
-                );
+                    " is out of range! Must be between 0 and 100. Tom blew up the house!");
             }
-            cout << "Trap power " << power << " is safe. Jerry set the trap successfully!" << endl;
+            cout << "Trap power " << power << " is safe. Jerry set the trap successfully!"
+                 << endl;
         } catch (const TrapPowerException& e) {
             cout << "TrapPowerException: " << e.what() << endl;
         }
