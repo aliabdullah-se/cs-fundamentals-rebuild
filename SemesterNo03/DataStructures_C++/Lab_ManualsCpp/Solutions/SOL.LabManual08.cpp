@@ -146,6 +146,8 @@ private:
 
             Node<T>* successor = findMinNode(node->right);
             node->data = successor->data;
+            // Remove the original successor after copying it so the subtree retains just one
+            // instance of the key.
             node->right = remove(node->right, successor->data);
         }
 
