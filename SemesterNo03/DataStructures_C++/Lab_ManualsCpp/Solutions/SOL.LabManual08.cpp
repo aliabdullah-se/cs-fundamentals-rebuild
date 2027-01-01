@@ -139,6 +139,8 @@ private:
             node->right = remove(node->right, data);
         } else {
             if (node->left == nullptr || node->right == nullptr) {
+                // Return the surviving child directly. This also handles a leaf by returning
+                // null.
                 Node<T>* child = node->left != nullptr ? node->left : node->right;
                 delete node;
                 return child;
