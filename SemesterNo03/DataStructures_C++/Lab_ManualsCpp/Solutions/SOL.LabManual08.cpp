@@ -192,6 +192,8 @@ private:
     bool checkBalanced(Node<T>* node) const {
         if (node == nullptr) return true;
 
+        // This check trusts stored heights. It detects an excessive balance factor but does
+        // not recompute heights from scratch.
         int balance = getBalanceFactor(node);
         if (balance < -1 || balance > 1) return false;
 
