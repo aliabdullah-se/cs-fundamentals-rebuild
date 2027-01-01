@@ -175,6 +175,8 @@ private:
 
     void printSideways(Node<T>* node, int depth) const {
         if (node == nullptr) return;
+        // Print the right subtree first to place larger keys above their parent in the
+        // sideways view.
         printSideways(node->right, depth + 1);
 
         for (int i = 0; i < depth * 4; i++) {
