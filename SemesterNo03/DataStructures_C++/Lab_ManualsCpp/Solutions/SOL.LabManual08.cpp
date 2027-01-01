@@ -70,6 +70,8 @@ private:
         int balance = getBalanceFactor(node);
 
         if (balance > 1) {
+            // A left-heavy node with a right-heavy child needs two rotations. Straighten the
+            // child first.
             if (getBalanceFactor(node->left) < 0) {
                 cout << "Rotation: LR at " << node->data << endl;
                 node->left = rotateLeft(node->left);
