@@ -149,6 +149,8 @@ private:
             node->right = remove(node->right, successor->data);
         }
 
+        // Deletion can reduce the height of several ancestors. Recheck each one on the way
+        // back up.
         return rebalance(node);
     }
 
