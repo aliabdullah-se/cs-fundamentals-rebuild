@@ -77,7 +77,10 @@ public:
     }
 
     // Member Functions
-    int lengthOfString() const { return length; }
+    int lengthOfString() const
+    {
+        return length;
+    }
 
     int countWords() const
     {
@@ -209,7 +212,10 @@ public:
         return true;
     }
 
-    bool operator!=(const MyString &other) const { return !(*this == other); }
+    bool operator!=(const MyString &other) const
+    {
+        return !(*this == other);
+    }
 
     bool operator<(const MyString &other) const
     {
@@ -224,9 +230,20 @@ public:
         return length < other.length;
     }
 
-    bool operator>(const MyString &other) const { return other < *this; }
-    bool operator<=(const MyString &other) const { return !(*this > other); }
-    bool operator>=(const MyString &other) const { return !(*this < other); }
+    bool operator>(const MyString &other) const
+    {
+        return other < *this;
+    }
+
+    bool operator<=(const MyString &other) const
+    {
+        return !(*this > other);
+    }
+
+    bool operator>=(const MyString &other) const
+    {
+        return !(*this < other);
+    }
 
     char &operator[](int index)
     {
