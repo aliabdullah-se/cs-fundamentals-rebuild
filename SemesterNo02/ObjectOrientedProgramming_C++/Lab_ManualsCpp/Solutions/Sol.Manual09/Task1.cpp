@@ -34,8 +34,15 @@ public:
         cout << "Agent: " << name << " | Missions: " << missions << endl;
     }
 
-    int getMissions() { return missions; }
-    string getName() { return name; }
+    int getMissions()
+    {
+        return missions;
+    }
+
+    string getName()
+    {
+        return name;
+    }
 
     // ---- Unary Operators (Member Functions) ----
 
