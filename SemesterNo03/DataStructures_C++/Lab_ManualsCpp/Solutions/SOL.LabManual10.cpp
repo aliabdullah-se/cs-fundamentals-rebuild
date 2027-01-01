@@ -10,9 +10,20 @@ private:
     int currSize;
     int capacity;
 
-    inline int parent(int i) const { return (i - 1) / 2; }
-    inline int left(int i) const { return 2 * i + 1; }
-    inline int right(int i) const { return 2 * i + 2; }
+    inline int parent(int i) const
+    {
+        return (i - 1) / 2;
+    }
+
+    inline int left(int i) const
+    {
+        return 2 * i + 1;
+    }
+
+    inline int right(int i) const
+    {
+        return 2 * i + 2;
+    }
 
     // O(log n)
     void heapifyUp(int idx)
@@ -66,9 +77,20 @@ public:
     MinHeap &operator=(const MinHeap &) = delete;
 
     // O(1)
-    bool isEmpty() const { return currSize == 0; }
-    bool isFull() const { return currSize == capacity; }
-    int size() const { return currSize; }
+    bool isEmpty() const
+    {
+        return currSize == 0;
+    }
+
+    bool isFull() const
+    {
+        return currSize == capacity;
+    }
+
+    int size() const
+    {
+        return currSize;
+    }
 
     // O(log n)
     bool insert(const T &value)
@@ -146,7 +168,9 @@ class Student
 public:
     int rollNo;
     double cgpa;
+
     Student(int r = 0, double g = 0.0) : rollNo(r), cgpa(g) {}
+
     bool operator<(const Student &other) const
     {
         // Reverse the grade comparison so the highest CGPA leaves the min-heap first. Ties
@@ -162,6 +186,7 @@ class TextClass
 public:
     string id;
     unsigned freq;
+
     TextClass(const string &s = "", unsigned f = 0) : id(s), freq(f) {}
 };
 
@@ -171,14 +196,18 @@ struct Node
     unsigned freq;
     int order;
     Node *left, *right;
-    Node(string i, unsigned f, int o)
-        : id(i), freq(f), order(o), left(nullptr), right(nullptr) {}
+
+    Node(string i, unsigned f, int o) : id(i), freq(f), order(o), left(nullptr), right(nullptr)
+    {
+    }
 };
 
 struct NodeItem
 {
     Node *ptr;
+
     NodeItem(Node *p = nullptr) : ptr(p) {}
+
     bool operator<(const NodeItem &o) const
     {
         if (ptr->freq != o.ptr->freq)
@@ -267,8 +296,7 @@ void sortAndPrint(int arr[], int n)
 
 void task1()
 {
-    cout << endl
-         << "Task 1: Template MinHeap" << endl;
+    cout << endl << "Task 1: Template MinHeap" << endl;
     MinHeap<int> h(10);
     int data[] = {9, 4, 7, 1, 8, 2};
     h.buildHeap(data, 6);
@@ -304,8 +332,7 @@ void task1()
 
 void task2a()
 {
-    cout << endl
-         << "Task 2 Part (a): heapSort" << endl;
+    cout << endl << "Task 2 Part (a): heapSort" << endl;
     int a1[] = {5, 2, 9, 1, 5, 6};
     int a2[] = {3, 2, 1};
     int a3[] = {7};
@@ -327,8 +354,7 @@ void task2a()
 
 void task2b()
 {
-    cout << endl
-         << "Task 2 Part (b): Students in merit order" << endl;
+    cout << endl << "Task 2 Part (b): Students in merit order" << endl;
     Student list[] = {Student(101, 3.2), Student(102, 3.9), Student(103, 3.5),
                       Student(104, 3.9), Student(105, 2.8)};
     int n = 5;
@@ -350,13 +376,12 @@ void task2b()
 
 void task3()
 {
-    cout << endl
-         << "Task 3: Huffman Coding" << endl;
-    TextClass ex1[] = {TextClass("a", 5), TextClass("b", 9), TextClass("c", 12),
+    cout << endl << "Task 3: Huffman Coding" << endl;
+    TextClass ex1[] = {TextClass("a", 5),  TextClass("b", 9),  TextClass("c", 12),
                        TextClass("d", 13), TextClass("e", 16), TextClass("f", 45)};
     TextClass ex2[] = {TextClass("x", 7)};
-    TextClass ex3[] = {TextClass("A", 1), TextClass("B", 1),
-                       TextClass("C", 2), TextClass("D", 4)};
+    TextClass ex3[] = {TextClass("A", 1), TextClass("B", 1), TextClass("C", 2),
+                       TextClass("D", 4)};
 
     cout << "Example 1" << endl;
     runHuffman(ex1, 6);
@@ -388,8 +413,7 @@ int main()
     int choice;
     do
     {
-        cout << endl
-             << "Lab 10: Heaps and Huffman Coding" << endl;
+        cout << endl << "Lab 10: Heaps and Huffman Coding" << endl;
         cout << "1. Task 1: Template MinHeap" << endl;
         cout << "2. Task 2 (a): heapSort" << endl;
         cout << "3. Task 2 (b): Students in merit order" << endl;
@@ -399,23 +423,23 @@ int main()
 
         switch (choice)
         {
-        case 1:
-            task1();
-            break;
-        case 2:
-            task2a();
-            break;
-        case 3:
-            task2b();
-            break;
-        case 4:
-            task3();
-            break;
-        case 0:
-            cout << "Goodbye" << endl;
-            break;
-        default:
-            cout << "Invalid choice, try again" << endl;
+            case 1:
+                task1();
+                break;
+            case 2:
+                task2a();
+                break;
+            case 3:
+                task2b();
+                break;
+            case 4:
+                task3();
+                break;
+            case 0:
+                cout << "Goodbye" << endl;
+                break;
+            default:
+                cout << "Invalid choice, try again" << endl;
         }
     } while (choice != 0);
     return 0;
