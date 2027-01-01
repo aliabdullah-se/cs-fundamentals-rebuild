@@ -40,8 +40,15 @@ public:
         cout << "Agent: " << name << " | Missions: " << missions << endl;
     }
 
-    int getMissions() { return missions; }
-    string getName() { return name; }
+    int getMissions()
+    {
+        return missions;
+    }
+
+    string getName()
+    {
+        return name;
+    }
 
     // ============================================================
     //   TASK 2 - Unary & Binary Operators as Friend Functions
@@ -170,17 +177,39 @@ SpyAgent operator/(const SpyAgent &a, const SpyAgent &b)
 //   TASK 4 - Comparison Operator Definitions
 // ============================================================
 
-bool operator==(const SpyAgent &a, const SpyAgent &b) { return a.missions == b.missions; }
-bool operator!=(const SpyAgent &a, const SpyAgent &b) { return a.missions != b.missions; }
-bool operator>(const SpyAgent &a, const SpyAgent &b) { return a.missions > b.missions; }
+bool operator==(const SpyAgent &a, const SpyAgent &b)
+{
+    return a.missions == b.missions;
+}
+
+bool operator!=(const SpyAgent &a, const SpyAgent &b)
+{
+    return a.missions != b.missions;
+}
+
+bool operator>(const SpyAgent &a, const SpyAgent &b)
+{
+    return a.missions > b.missions;
+}
 
 // ============================================================
 //   TASK 6 - Additional Comparison Operator Definitions
 // ============================================================
 
-bool operator<(const SpyAgent &a, const SpyAgent &b) { return a.missions < b.missions; }
-bool operator<=(const SpyAgent &a, const SpyAgent &b) { return a.missions <= b.missions; }
-bool operator>=(const SpyAgent &a, const SpyAgent &b) { return a.missions >= b.missions; }
+bool operator<(const SpyAgent &a, const SpyAgent &b)
+{
+    return a.missions < b.missions;
+}
+
+bool operator<=(const SpyAgent &a, const SpyAgent &b)
+{
+    return a.missions <= b.missions;
+}
+
+bool operator>=(const SpyAgent &a, const SpyAgent &b)
+{
+    return a.missions >= b.missions;
+}
 
 // ============================================================
 //   TASK 7 - int + SpyAgent (Friend Function Definition)
@@ -228,8 +257,7 @@ public:
     // << Output Operator
     friend ostream &operator<<(ostream &out, const SpyLog &log)
     {
-        out << "Agent: " << log.agentName
-            << " | Operation: " << log.operation
+        out << "Agent: " << log.agentName << " | Operation: " << log.operation
             << " | Clearance: " << log.clearance;
         return out;
     }
@@ -238,8 +266,7 @@ public:
 void printLog(const SpyLog &log)
 {
     cout << "Pink Panther is processing log..." << endl;
-    cout << "Agent: " << log.agentName
-         << " | Operation: " << log.operation
+    cout << "Agent: " << log.agentName << " | Operation: " << log.operation
          << " | Clearance: " << log.clearance << endl;
 }
 
@@ -253,8 +280,8 @@ public:
     void showAgentDetails(SpyAgent &agent)
     {
         // Direct access to SpyAgent private members via friend class
-        cout << "[SpyHQ Access] Agent Name: " << agent.name
-             << " | Missions: " << agent.missions << endl;
+        cout << "[SpyHQ Access] Agent Name: " << agent.name << " | Missions: " << agent.missions
+             << endl;
     }
 };
 
