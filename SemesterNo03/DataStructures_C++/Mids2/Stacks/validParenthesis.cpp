@@ -10,22 +10,22 @@ bool hasBalancedBrackets(const std::string &text)
     {
         switch (character)
         {
-        case '(':
-            expected.push(')');
-            break;
-        case '[':
-            expected.push(']');
-            break;
-        case '{':
-            expected.push('}');
-            break;
-        case ')':
-        case ']':
-        case '}':
-            if (expected.empty() || expected.top() != character)
-                return false;
-            expected.pop();
-            break;
+            case '(':
+                expected.push(')');
+                break;
+            case '[':
+                expected.push(']');
+                break;
+            case '{':
+                expected.push('}');
+                break;
+            case ')':
+            case ']':
+            case '}':
+                if (expected.empty() || expected.top() != character)
+                    return false;
+                expected.pop();
+                break;
         }
     }
     // A prefix such as "([]" has no mismatched closing bracket, but the stack still holds the
