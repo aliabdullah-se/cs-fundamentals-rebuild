@@ -200,6 +200,8 @@ private:
 
     void clear(Node<T>* node) {
         if (node == nullptr) return;
+        // Destroy children before their parent so both links remain available throughout the
+        // recursive calls.
         clear(node->left);
         clear(node->right);
         delete node;
