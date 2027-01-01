@@ -34,6 +34,8 @@ bool findPair(const int prices[], int n, int voucher, int& first, int& second);
 
 // Time: O(tableSize) average and worst
 IntMap::IntMap(int size) {
+    // Zero buckets would make the remainder in hashFunc undefined, even for a single
+    // insertion.
     if (size <= 0)
         throw invalid_argument("Hash table requires a positive bucket count");
     tableSize = size;
