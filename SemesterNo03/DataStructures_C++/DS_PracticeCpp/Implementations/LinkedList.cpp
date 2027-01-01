@@ -15,6 +15,7 @@ class SinglyLinkedList
     public:
         int data;
         Node *next;
+
         Node()
         {
             data = 0;
@@ -72,6 +73,7 @@ public:
             temp->next = newNode;
         }
     }
+
     void pop_front(int target)
     {
         if (head == NULL)
@@ -89,19 +91,17 @@ public:
     void pop_back()
     {
         Node *temp = head;
-        if(head == NULL)
+        if (head == NULL)
         {
-            cout<<"Empty Nothing to delete"<<endl;
+            cout << "Empty Nothing to delete" << endl;
         }
         else
         {
-        while(temp->next->next!=NULL)
-        {
-            temp = temp -> next;
-
-        }
-         delete temp;
-
+            while (temp->next->next != NULL)
+            {
+                temp = temp->next;
+            }
+            delete temp;
         }
     }
 
@@ -124,6 +124,7 @@ public:
         cout << " NULL" << endl;
     }
 };
+
 int main()
 {
 
@@ -159,6 +160,7 @@ class LinkedList
             data = 0;
             next = NULL;
         }
+
         Node(int data, Node *next = NULL)
         {
             this->data = data;
@@ -183,9 +185,11 @@ public:
             head = tail = newNode;
             return;
         }
-        else{
-        newNode->next = head;
-        head = newNode;}
+        else
+        {
+            newNode->next = head;
+            head = newNode;
+        }
     }
 
     void push_back(int data)
@@ -196,19 +200,19 @@ public:
             head = tail = newNode;
             return;
         }
-        else{
-        tail->next = newNode;
-        tail = newNode;
+        else
+        {
+            tail->next = newNode;
+            tail = newNode;
         }
     }
 
     void pop_front()
     {
-        if(head == NULL)
+        if (head == NULL)
         {
-            cout<<"LL is Empty \n"<<endl;
+            cout << "LL is Empty \n" << endl;
         }
-
     }
 
     void print_list()
@@ -256,6 +260,7 @@ public:
             data = 0;
             next = NULL;
         }
+
         node(int data)
         {
             this->data = data;
@@ -412,6 +417,7 @@ public:
         insertion->next = previous->next;
         previous->next = insertion;
     }
+
     // Search for the first matching value.
 
     int search(int key)
@@ -468,19 +474,17 @@ int main()
     L1.print_list();
 
     cout << endl;
-     
-   
-   
-   
+
     // Search for the value inserted above.
     int searchedValue = L1.search(999);
 
-    if(searchedValue == -1)
+    if (searchedValue == -1)
     {
-        cout<<"Data Not found"<<endl;
+        cout << "Data Not found" << endl;
     }
-    else{
-        cout<<"Data Found in linked list"<<endl;
+    else
+    {
+        cout << "Data Found in linked list" << endl;
     }
 
     return 0;
