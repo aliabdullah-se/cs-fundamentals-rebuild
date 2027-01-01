@@ -320,6 +320,8 @@ public:
     }
 
     int size() const {
+        // Size walks the whole tree on each call. Reading the cached root height below takes
+        // constant time.
         return countNodes(root);
     }
 
