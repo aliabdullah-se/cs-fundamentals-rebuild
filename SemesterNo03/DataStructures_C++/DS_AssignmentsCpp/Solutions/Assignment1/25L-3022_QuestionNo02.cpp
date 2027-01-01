@@ -130,14 +130,15 @@ void verifyClone(Node *origHead, Node *cloneHead)
     {
         if (o == c)
         {
-            cout << "  FAIL at index " << index << ": clone node shares address with original." << endl;
+            cout << "  FAIL at index " << index << ": clone node shares address with original."
+                 << endl;
             ok = false;
         }
 
         if (o->data != c->data)
         {
-            cout << "  FAIL at index " << index << ": data mismatch (" << o->data
-                 << " vs " << c->data << ")." << endl;
+            cout << "  FAIL at index " << index << ": data mismatch (" << o->data << " vs "
+                 << c->data << ")." << endl;
             ok = false;
         }
 
@@ -155,7 +156,8 @@ void verifyClone(Node *origHead, Node *cloneHead)
             }
             if (c->random == o->random)
             {
-                cout << "  FAIL at index " << index << ": clone's random still points into original list." << endl;
+                cout << "  FAIL at index " << index
+                     << ": clone's random still points into original list." << endl;
                 ok = false;
             }
         }
@@ -188,8 +190,7 @@ void freeList(Node *head)
 
 void test1_GeneralCase()
 {
-    cout << endl
-         << " TEST 1: General case (5 nodes) " << endl;
+    cout << endl << " TEST 1: General case (5 nodes) " << endl;
     Node *n0 = new Node(1);
     Node *n1 = new Node(2);
     Node *n2 = new Node(3);
@@ -222,8 +223,7 @@ void test1_GeneralCase()
 
 void test2_AllRandomNull()
 {
-    cout << endl
-         << " TEST 2: All random = NULL " << endl;
+    cout << endl << " TEST 2: All random = NULL " << endl;
     Node *n0 = new Node(10);
     Node *n1 = new Node(20);
     Node *n2 = new Node(30);
@@ -244,8 +244,7 @@ void test2_AllRandomNull()
 
 void test3_RandomPointsToSelf()
 {
-    cout << endl
-         << " TEST 3: Single node, random -> self " << endl;
+    cout << endl << " TEST 3: Single node, random -> self " << endl;
     Node *n0 = new Node(99);
     n0->next = nullptr;
     n0->random = n0; // this node's random points back to itself
@@ -273,8 +272,7 @@ void test3_RandomPointsToSelf()
 
 void test4_EmptyList()
 {
-    cout << endl
-         << " TEST 4: Empty list (head = NULL) " << endl;
+    cout << endl << " TEST 4: Empty list (head = NULL) " << endl;
     Node *head = nullptr;
     Node *clone = cloneRandomList(head);
     if (clone == nullptr)
@@ -304,8 +302,5 @@ int main()
     test3_RandomPointsToSelf();
     test4_EmptyList();
 
-
     return 0;
-
-  
 }
