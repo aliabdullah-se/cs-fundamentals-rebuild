@@ -251,6 +251,8 @@ public:
 
     T findMin() const {
         Node<T>* node = findMinNode(root);
+        // An empty lookup returns a default value, which may also be a valid key. Check tree
+        // size to distinguish the two.
         if (node == nullptr) {
             cout << "Tree is empty." << endl;
             return T();
