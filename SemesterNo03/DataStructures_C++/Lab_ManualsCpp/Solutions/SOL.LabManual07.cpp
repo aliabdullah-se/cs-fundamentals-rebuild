@@ -63,11 +63,9 @@ public:
 
             if (value < current->data) {
                 current = current->left;
-            }
-            else if (value > current->data) {
+            } else if (value > current->data) {
                 current = current->right;
-            }
-            else {
+            } else {
                 delete newNode;
                 return; // Ignore duplicate values
             }
@@ -75,8 +73,7 @@ public:
 
         if (value < parent->data) {
             parent->left = newNode;
-        }
-        else {
+        } else {
             parent->right = newNode;
         }
     }
@@ -88,11 +85,9 @@ public:
         while (current != NULL) {
             if (value == current->data) {
                 return true;
-            }
-            else if (value < current->data) {
+            } else if (value < current->data) {
                 current = current->left;
-            }
-            else {
+            } else {
                 current = current->right;
             }
         }
@@ -110,8 +105,7 @@ public:
 
             if (value < current->data) {
                 current = current->left;
-            }
-            else {
+            } else {
                 current = current->right;
             }
         }
@@ -143,18 +137,15 @@ public:
 
         if (current->left != NULL) {
             child = current->left;
-        }
-        else {
+        } else {
             child = current->right;
         }
 
         if (parent == NULL) {
             root = child;
-        }
-        else if (parent->left == current) {
+        } else if (parent->left == current) {
             parent->left = child;
-        }
-        else {
+        } else {
             parent->right = child;
         }
 
@@ -377,11 +368,9 @@ public:
         while (current != NULL) {
             if (current->data == value) {
                 return true;
-            }
-            else if (value < current->data) {
+            } else if (value < current->data) {
                 current = current->left;
-            }
-            else {
+            } else {
                 current = current->right;
             }
         }
@@ -401,11 +390,9 @@ public:
         while (current != NULL) {
             if (a < current->data && b < current->data) {
                 current = current->left;
-            }
-            else if (a > current->data && b > current->data) {
+            } else if (a > current->data && b > current->data) {
                 current = current->right;
-            }
-            else {
+            } else {
                 return current;
             }
         }
@@ -440,15 +427,13 @@ public:
 
         if (search(35)) {
             cout << "Search 35: Found" << endl;
-        }
-        else {
+        } else {
             cout << "Search 35: Not found" << endl;
         }
 
         if (search(90)) {
             cout << "Search 90: Found" << endl;
-        }
-        else {
+        } else {
             cout << "Search 90: Not found" << endl;
         }
 
@@ -492,8 +477,7 @@ public:
 
         if (answer == -1) {
             cout << "Invalid k: no such element." << endl;
-        }
-        else {
+        } else {
             cout << k << "th smallest element: " << answer << endl;
         }
     }
@@ -520,10 +504,8 @@ public:
         Node* answer = lowestCommonAncestor(a, b);
 
         if (answer == NULL) {
-            cout << "LCA cannot be found because at least one key is missing."
-                 << endl;
-        }
-        else {
+            cout << "LCA cannot be found because at least one key is missing." << endl;
+        } else {
             cout << "Lowest common ancestor: " << answer->data << endl;
         }
     }
@@ -552,22 +534,19 @@ void runTask4() {
 
     if (checker.isValidBST(valid)) {
         cout << "Tree 1: Valid BST" << endl;
-    }
-    else {
+    } else {
         cout << "Tree 1: Invalid BST" << endl;
     }
 
     if (checker.isValidBST(invalidOne)) {
         cout << "Tree 2: Valid BST" << endl;
-    }
-    else {
+    } else {
         cout << "Tree 2: Invalid BST" << endl;
     }
 
     if (checker.isValidBST(invalidTwo)) {
         cout << "Tree 3: Valid BST" << endl;
-    }
-    else {
+    } else {
         cout << "Tree 3: Invalid BST" << endl;
     }
 
@@ -610,22 +589,17 @@ int main() {
         if (choice == 2) {
             BST tree;
             tree.runTask2();
-        }
-        else if (choice == 3) {
+        } else if (choice == 3) {
             BST tree;
             tree.runTask3();
-        }
-        else if (choice == 4) {
+        } else if (choice == 4) {
             runTask4();
-        }
-        else if (choice == 5) {
+        } else if (choice == 5) {
             BST tree;
             tree.runTask5();
-        }
-        else if (choice == 0) {
+        } else if (choice == 0) {
             cout << "Program ended." << endl;
-        }
-        else {
+        } else {
             cout << "Invalid choice. Select 2, 3, 4, 5 or 0." << endl;
         }
 
