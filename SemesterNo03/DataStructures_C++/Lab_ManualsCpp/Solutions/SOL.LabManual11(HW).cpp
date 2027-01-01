@@ -59,6 +59,8 @@ IntMap::~IntMap() {
 void IntMap::insert(int key, int value) {
     int index = hashFunc(key);
     MapNode* newNode = new MapNode(key, value);
+    // Insert at the head of a chain. If a price repeats, lookup encounters its most recent
+    // index first.
     newNode->next = table[index];
     table[index] = newNode;
 }
