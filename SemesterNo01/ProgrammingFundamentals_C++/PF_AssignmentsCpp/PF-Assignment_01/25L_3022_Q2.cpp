@@ -21,7 +21,8 @@ int main()
     if (choice == 1)
     {
         int side, Area_of_Square, Perimeter_of_Square;
-        cout << "\nWelcome!! This Program Calculates the Area and Perimeter of a Square" << endl;
+        cout << "\nWelcome!! This Program Calculates the Area and Perimeter of a Square"
+             << endl;
 
         cout << "Enter the Side of Square: ";
         cin >> side;
@@ -37,7 +38,8 @@ int main()
     else if (choice == 2)
     {
         int length, width, Area_of_Rect, Perimeter_of_Rect;
-        cout << "\nWelcome!! This Program Calculates the Area and Perimeter of a Rectangle" << endl;
+        cout << "\nWelcome!! This Program Calculates the Area and Perimeter of a Rectangle"
+             << endl;
 
         cout << "Enter the Length and Width of the Rectangle: ";
         cin >> length >> width;
@@ -59,7 +61,8 @@ int main()
     {
         const float pi = 3.14;
         float radius, Area_of_Circle, Circum_of_Circle;
-        cout << "\nWelcome!! This Program Calculates the Area and Circumference of a Circle" << endl;
+        cout << "\nWelcome!! This Program Calculates the Area and Circumference of a Circle"
+             << endl;
 
         cout << "Enter the Radius of Circle: ";
         cin >> radius;
@@ -82,10 +85,8 @@ int main()
         // All three sides must be positive, and each pair must exceed the third side.
         // Equality gives a flat triangle. Widen each sum before comparing so two large
         // positive sides cannot overflow an int.
-        if (!(cin >> Side_1 >> Side_2 >> Side_3) ||
-            Side_1 <= 0 || Side_2 <= 0 || Side_3 <= 0 ||
-            1LL * Side_1 + Side_2 <= Side_3 ||
-            1LL * Side_1 + Side_3 <= Side_2 ||
+        if (!(cin >> Side_1 >> Side_2 >> Side_3) || Side_1 <= 0 || Side_2 <= 0 || Side_3 <= 0 ||
+            1LL * Side_1 + Side_2 <= Side_3 || 1LL * Side_1 + Side_3 <= Side_2 ||
             1LL * Side_2 + Side_3 <= Side_1)
         {
             cerr << "Enter three positive sides that form a triangle.\n";
@@ -105,7 +106,8 @@ int main()
     // Invalid choice
     else
     {
-        cout << "Error! Please Enter a Valid Number From 1-4 and Run the Program Again." << endl;
+        cout << "Error! Please Enter a Valid Number From 1-4 and Run the Program Again."
+             << endl;
     }
 
     return 0;
