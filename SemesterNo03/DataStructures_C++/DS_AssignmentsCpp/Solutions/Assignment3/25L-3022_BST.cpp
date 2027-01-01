@@ -13,14 +13,14 @@ private:
         Node* right;
 
         Node(int time, const string& dest, int seats)
-            : departureTime(time), destination(dest), seatsAvailable(seats),
-              left(nullptr), right(nullptr) {}
+            : departureTime(time), destination(dest), seatsAvailable(seats), left(nullptr),
+              right(nullptr) {}
     };
 
     Node* root;
 
-    Node* insertNode(Node* node, int time, const string& destination,
-                     int seats, bool& inserted) {
+    Node* insertNode(Node* node, int time, const string& destination, int seats,
+                     bool& inserted) {
         if (node == nullptr) {
             inserted = true;
             return new Node(time, destination, seats);
@@ -39,20 +39,24 @@ private:
     Node* findNode(int time) const {
         Node* current = root;
         while (current != nullptr) {
-            if (time == current->departureTime) return current;
+            if (time == current->departureTime)
+                return current;
             current = (time < current->departureTime) ? current->left : current->right;
         }
         return nullptr;
     }
 
     Node* minimumNode(Node* node) const {
-        if (node == nullptr) return nullptr;
-        while (node->left != nullptr) node = node->left;
+        if (node == nullptr)
+            return nullptr;
+        while (node->left != nullptr)
+            node = node->left;
         return node;
     }
 
     Node* deleteNode(Node* node, int time, bool& removed) {
-        if (node == nullptr) return nullptr;
+        if (node == nullptr)
+            return nullptr;
 
         if (time < node->departureTime) {
             node->left = deleteNode(node->left, time, removed);
@@ -84,14 +88,15 @@ private:
     }
 
     void printRecord(const Node* node) const {
-        cout << "Time: " << node->departureTime
-             << " minutes (" << formatTime(node->departureTime) << ")"
+        cout << "Time: " << node->departureTime << " minutes ("
+             << formatTime(node->departureTime) << ")"
              << ", Destination: " << node->destination
              << ", Seats available: " << node->seatsAvailable << '\n';
     }
 
     void printInorder(Node* node, bool& printed) const {
-        if (node == nullptr) return;
+        if (node == nullptr)
+            return;
         printInorder(node->left, printed);
         printRecord(node);
         printed = true;
@@ -99,7 +104,8 @@ private:
     }
 
     void printRange(Node* node, int start, int end, bool& printed) const {
-        if (node == nullptr) return;
+        if (node == nullptr)
+            return;
 
         // When this departure is at the lower bound, all earlier departures fall outside the
         // window. The current record still qualifies.
@@ -116,7 +122,8 @@ private:
     }
 
     void destroy(Node* node) {
-        if (node == nullptr) return;
+        if (node == nullptr)
+            return;
         destroy(node->left);
         destroy(node->right);
         delete node;
@@ -174,8 +181,10 @@ public:
             return;
         }
         Node* found = findNode(time);
-        if (found == nullptr) cout << "No departure found at " << formatTime(time) << ".\n";
-        else printRecord(found);
+        if (found == nullptr)
+            cout << "No departure found at " << formatTime(time) << ".\n";
+        else
+            printRecord(found);
     }
 
     void cancelDeparture(int time) {
@@ -217,7 +226,8 @@ public:
         if (removed) {
             bool inserted = false;
             root = insertNode(root, newTime, destination, seats, inserted);
-            if (inserted) cout << "Departure rescheduled successfully.\n";
+            if (inserted)
+                cout << "Departure rescheduled successfully.\n";
             else {
                 // This branch should not occur because the new time was checked first.
                 bool restore = false;
@@ -240,8 +250,10 @@ public:
             }
         }
 
-        if (candidate == nullptr) cout << "No upcoming shuttle.\n";
-        else printRecord(candidate);
+        if (candidate == nullptr)
+            cout << "No upcoming shuttle.\n";
+        else
+            printRecord(candidate);
     }
 
     void listDeparturesBetween(int start, int end) const {
@@ -256,7 +268,8 @@ public:
 
         bool printed = false;
         printRange(root, start, end, printed);
-        if (!printed) cout << "No departures in this interval.\n";
+        if (!printed)
+            cout << "No departures in this interval.\n";
     }
 
     void boardPassengers(int time, int count) {
@@ -298,8 +311,10 @@ static void clearInput() {
 static bool readInt(const string& prompt, int& value) {
     while (true) {
         cout << prompt;
-        if (cin >> value) return true;
-        if (cin.eof() || cin.bad()) return false;
+        if (cin >> value)
+            return true;
+        if (cin.eof() || cin.bad())
+            return false;
         cout << "Invalid input. Please enter an integer.\n";
         clearInput();
     }
