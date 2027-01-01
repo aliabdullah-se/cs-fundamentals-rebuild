@@ -81,13 +81,15 @@ void displaySideBySide(int m1[][MAX], int r1, int c1, int m2[][MAX], int r2, int
 }
 
 // --- Function 3: Matrix Multiplication ---
-void multiplicationOfMatrices(int mMatrix1[][MAX], int mRow_1, int mCol_1, int mMatrix2[][MAX], int mRow_2, int mCol_2, int resultantMatrix[][MAX])
+void multiplicationOfMatrices(int mMatrix1[][MAX], int mRow_1, int mCol_1, int mMatrix2[][MAX],
+                              int mRow_2, int mCol_2, int resultantMatrix[][MAX])
 {
     // Validation
     if (mCol_1 != mRow_2)
     {
         cout << "\n[Error] Multiplication Not Possible!" << endl;
-        cout << "Columns of Matrix 1 (" << mCol_1 << ") != Rows of Matrix 2 (" << mRow_2 << ")." << endl;
+        cout << "Columns of Matrix 1 (" << mCol_1 << ") != Rows of Matrix 2 (" << mRow_2 << ")."
+             << endl;
         return;
     }
 
@@ -123,7 +125,8 @@ void multiplicationOfMatrices(int mMatrix1[][MAX], int mRow_1, int mCol_1, int m
 }
 
 // --- Function 4: Matrix Addition ---
-void additionOfMatrices(int aMatrix_1[][MAX], int aRow_1, int aCol_1, int aMatrix_2[][MAX], int aRow_2, int aCol_2, int aResult[][MAX])
+void additionOfMatrices(int aMatrix_1[][MAX], int aRow_1, int aCol_1, int aMatrix_2[][MAX],
+                        int aRow_2, int aCol_2, int aResult[][MAX])
 {
     cout << "\n----------------------------------------" << endl;
     cout << "Addition of Matrices (Matrix 1 + Matrix 2)" << endl;
@@ -158,7 +161,8 @@ void additionOfMatrices(int aMatrix_1[][MAX], int aRow_1, int aCol_1, int aMatri
 }
 
 // --- Function 5: Matrix Subtraction ---
-void subtractionOfMatrices(int sMatrix_1[][MAX], int sRow_1, int sCol_1, int sMatrix_2[][MAX], int sRow_2, int sCol_2, int sResult[][MAX])
+void subtractionOfMatrices(int sMatrix_1[][MAX], int sRow_1, int sCol_1, int sMatrix_2[][MAX],
+                           int sRow_2, int sCol_2, int sResult[][MAX])
 {
     cout << "\n----------------------------------------" << endl;
     cout << "Subtraction of Matrices (Matrix 1 - Matrix 2)" << endl;
@@ -166,7 +170,8 @@ void subtractionOfMatrices(int sMatrix_1[][MAX], int sRow_1, int sCol_1, int sMa
 
     if (sRow_1 != sRow_2 || sCol_1 != sCol_2)
     {
-        cout << "[Error] Subtraction Not Possible! Matrices must be the exact same size." << endl;
+        cout << "[Error] Subtraction Not Possible! Matrices must be the exact same size."
+             << endl;
         return;
     }
     else
@@ -230,7 +235,8 @@ void calculateDeterminant(int matrix[][MAX], int rows, int cols, int matrixNumbe
         int h = matrix[2][1];
         int i = matrix[2][2];
 
-        determinant = a * ((e * i) - (f * h)) - b * ((d * i) - (f * g)) + c * ((d * h) - (e * g));
+        determinant =
+            a * ((e * i) - (f * h)) - b * ((d * i) - (f * g)) + c * ((d * h) - (e * g));
     }
     else
     {
