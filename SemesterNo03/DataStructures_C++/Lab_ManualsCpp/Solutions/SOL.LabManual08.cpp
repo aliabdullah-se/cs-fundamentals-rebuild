@@ -368,6 +368,7 @@ public:
         : id(warriorID), name(warriorName), chiPower(power) {}
 
     bool operator<(const Warrior& other) const {
+        // A warrior's ID determines tree order even if the name or power changes.
         return id < other.id;
     }
 
