@@ -179,29 +179,22 @@
 //     return 0;
 // }
 
-
-
-
 // LinkedList Implementation
 #include <iostream>
 using namespace std;
 
-class Queue
-{
-    class Node
-    {
+class Queue {
+    class Node {
     public:
         int data;
         Node *next;
 
-        Node()
-        {
+        Node() {
             data = 0;
             next = NULL;
         }
 
-        Node(int data, Node *next = NULL)
-        {
+        Node(int data, Node *next = NULL) {
             this->data = data;
             this->next = next;
         }
@@ -211,50 +204,41 @@ class Queue
     Node *rear;
 
 public:
-    Queue()
-    {
+    Queue() {
         front = rear = NULL;
     }
+
     Queue(const Queue &) = delete;
     Queue &operator=(const Queue &) = delete;
 
-    ~Queue()
-    {
+    ~Queue() {
         while (!isEmpty())
             dequeue();
     }
 
-    bool isEmpty() const
-    {
+    bool isEmpty() const {
         return front == NULL;
     }
 
-    void enqueue(int data)
-    {
+    void enqueue(int data) {
         Node *newNode = new Node(data);
-        if (isEmpty())
-        {
+        if (isEmpty()) {
             front = rear = newNode;
-        }
-        else
-        {
+        } else {
             rear->next = newNode;
             rear = newNode;
         }
     }
 
     // When the last node leaves, clear both endpoint pointers so the next enqueue starts fresh.
-    void dequeue()
-    {
-        if (isEmpty())
-        {
+    void dequeue() {
+        if (isEmpty()) {
             cerr << "Queue UnderFlow" << endl;
             return;
         }
         // The last node belongs to both endpoints. Leaving rear set would let the next enqueue
         // follow a freed pointer.
-        if (front == rear)
-        {
+        if (front == rear) {
             delete front;
             front = rear = NULL;
             return;
@@ -264,26 +248,22 @@ public:
         delete temp;
     }
 
-    void display() const
-    {
-        if (isEmpty())
-        {
+    void display() const {
+        if (isEmpty()) {
             cerr << "Queue UnderFlow" << endl;
             return;
         }
         Node *temp = front;
         cout << "Queue [";
-        while (temp != rear)
-        {
+        while (temp != rear) {
             cout << temp->data << " , ";
             temp = temp->next;
         }
-        cout << temp->data << "]\n"; 
+        cout << temp->data << "]\n";
     }
 };
 
-int main()
-{
+int main() {
     Queue queue;
     queue.enqueue(10);
     queue.enqueue(20);
