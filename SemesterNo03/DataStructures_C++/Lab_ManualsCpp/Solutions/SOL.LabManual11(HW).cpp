@@ -68,6 +68,8 @@ bool IntMap::search(int key, int& value) const {
     MapNode* cur = table[hashFunc(key)];
     while (cur != nullptr) {
         if (cur->key == key) {
+            // Write the output only on a match. A failed search leaves the caller's index
+            // unchanged.
             value = cur->value;
             return true;
         }
