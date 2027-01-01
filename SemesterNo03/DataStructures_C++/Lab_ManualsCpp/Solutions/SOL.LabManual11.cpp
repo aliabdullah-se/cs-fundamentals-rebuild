@@ -100,7 +100,9 @@ public:
         return false;
     }
 
-    int size() const { return count; }
+    int size() const {
+        return count;
+    }
 
     void display() const {
         for (int i = 0; i < tableSize; i++) {
@@ -124,6 +126,7 @@ enum State { EMPTY, OCCUPIED, DELETED };
 struct Slot {
     int plate;
     State state;
+
     Slot() : plate(0), state(EMPTY) {}
 };
 
@@ -151,7 +154,9 @@ public:
         slots = new Slot[capacity];
     }
 
-    ~ParkingLot() { delete[] slots; }
+    ~ParkingLot() {
+        delete[] slots;
+    }
 
     // Average O(1), worst O(capacity)
     int find(int plate) const {
@@ -529,8 +534,8 @@ void electionMenu(VoteCounter& election) {
 void showVoucherResult(const int prices[], int n, int voucher) {
     int first, second;
     if (findPair(prices, n, voucher, first, second)) {
-        cout << "Buy item " << first << " (Rs. " << prices[first] << ") and item "
-             << second << " (Rs. " << prices[second] << ")\n";
+        cout << "Buy item " << first << " (Rs. " << prices[first] << ") and item " << second
+             << " (Rs. " << prices[second] << ")\n";
     } else {
         cout << "No two items match the voucher\n";
     }
@@ -606,8 +611,8 @@ void runManualExamples() {
 
     cout << "\nTask 3: Election Vote Counter\n";
     VoteCounter election(5);
-    const char* votes[] = {"Ayesha", "Bilal", "Ayesha", "Hira", "Bilal",
-                           "Ayesha", "Danish", "Hira", "Bilal", "Ayesha"};
+    const char* votes[] = {"Ayesha", "Bilal",  "Ayesha", "Hira",  "Bilal",
+                           "Ayesha", "Danish", "Hira",   "Bilal", "Ayesha"};
     for (int i = 0; i < 10; i++)
         election.addVote(votes[i]);
     election.display();
@@ -652,14 +657,29 @@ int main() {
         choice = readInt("Choice: ");
 
         switch (choice) {
-            case 1: libraryMenu(library); break;
-            case 2: parkingMenu(linear, "Linear Probing"); break;
-            case 3: parkingMenu(quadratic, "Quadratic Probing"); break;
-            case 4: electionMenu(election); break;
-            case 5: voucherMenu(); break;
-            case 6: runManualExamples(); break;
-            case 0: cout << "Goodbye!\n"; break;
-            default: cout << "Invalid choice.\n";
+            case 1:
+                libraryMenu(library);
+                break;
+            case 2:
+                parkingMenu(linear, "Linear Probing");
+                break;
+            case 3:
+                parkingMenu(quadratic, "Quadratic Probing");
+                break;
+            case 4:
+                electionMenu(election);
+                break;
+            case 5:
+                voucherMenu();
+                break;
+            case 6:
+                runManualExamples();
+                break;
+            case 0:
+                cout << "Goodbye!\n";
+                break;
+            default:
+                cout << "Invalid choice.\n";
         }
     } while (choice != 0);
     return 0;
