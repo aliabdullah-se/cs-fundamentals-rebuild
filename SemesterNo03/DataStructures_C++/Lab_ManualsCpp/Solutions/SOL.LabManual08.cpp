@@ -39,6 +39,8 @@ private:
 
     Node<T>* rotateRight(Node<T>* node) {
         Node<T>* newRoot = node->left;
+        // The middle subtree has keys between the two pivots. It becomes the old root's left
+        // branch.
         Node<T>* movedSubtree = newRoot->right;
 
         newRoot->right = node;
